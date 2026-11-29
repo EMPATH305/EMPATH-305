@@ -163,10 +163,34 @@
     }
   }
 
+  function setupReadingNotes() {
+    const room = document.querySelector('.reading-room');
+    const description = room?.querySelector('.desc-wrap');
+    if (!description) return;
+    const moveNote = () => {
+      const note = room.querySelector('#collective-date-whisper');
+      if (!note) return false;
+      // Keep occasional date copy inside the measured reading area so the
+      // existing star layout reserves space for its actual translated height.
+      if (note.parentElement !== description) description.appendChild(note);
+      if (room.id === 'room-m') requestAnimationFrame(() => {
+        window.resizeCanvas?.('m');
+        window.drawStars?.();
+      });
+      return true;
+    };
+    if (moveNote()) return;
+    const observer = new MutationObserver(() => {
+      if (moveNote()) observer.disconnect();
+    });
+    observer.observe(description.parentElement, { childList: true });
+  }
+
   function init() {
     document.body.classList.add('aw-ready');
     setupNoise();
     setupHomePresentation();
+    setupReadingNotes();
     setupRoomStages();
     setupHeroParallax();
     setupMagneticButtons();

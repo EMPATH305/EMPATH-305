@@ -51,7 +51,7 @@
 .reading-surface .tts-btn:hover { color: var(--reading-paper); border-color: var(--reading-accent); }
 /* The canvas remains the interactive sky; the layout reserves its safe region. */
 #room-m.reading-room { --reading-accent: var(--reading-m); min-height: 1000px; padding: 0; }
-#room-m .room-content { position: relative; z-index: 1; width: min(480px, calc(100% - 48px)); margin-left: clamp(24px, 4vw, 56px); padding-top: calc(128px + env(safe-area-inset-top, 0px)); padding-bottom: var(--reading-s8); }
+#room-m .room-content { position: relative; z-index: 1; width: min(480px, calc(100% - 48px)); margin-left: clamp(24px, 4vw, 56px); padding-top: calc(160px + env(safe-area-inset-top, 0px)); padding-bottom: var(--reading-s8); }
 #room-m #star-canvas { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 #room-m #star-loading { position: absolute; top: 45%; left: 64%; width: 260px; max-width: calc(100% - 48px); text-align: center; transform: translate(-50%, -50%); color: var(--reading-muted); font-size: var(--reading-sm); pointer-events: none; }
 #room-m .m-input-wrap { width: 100%; margin-top: var(--reading-s6); padding-top: var(--reading-s3); border-top: 1px solid var(--reading-line); }
@@ -72,7 +72,7 @@
 #room-m .data-state-title { font-size: var(--reading-body); margin-bottom: var(--reading-s2); }
 #room-m .data-state-copy { color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.8; }
 #room-m .data-state-retry { min-height: 48px; margin-top: var(--reading-s3); padding: var(--reading-s1) var(--reading-s2); color: var(--reading-paper); background: transparent; border: 1px solid var(--reading-line); border-radius: var(--reading-radius); font-size: var(--reading-sm); }
-#room-m .collective-date-whisper { margin: var(--reading-s3) 0 0; color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.9; }
+.reading-surface .collective-date-whisper { grid-column: 1 / -1; margin: var(--reading-s3) 0 0; color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.9; }
 #room-m .presence-spark { visibility: hidden; min-height: 24px; margin-top: var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); line-height: 1.8; }
 #room-m .presence-spark.show { visibility: visible; }
 #room-m .presence-spark .spark-icon { display: none; }

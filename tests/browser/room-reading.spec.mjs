@@ -61,14 +61,20 @@ for(const room of ['m','h'])for(const width of [320,375,768,1440]){
       await expect(page.locator('#room-m .presence-spark')).toHaveCount(1);
       expect((await page.evaluate(readingAudit)).issues).toEqual([]);
       await page.evaluate(()=>{
-        window.starMessages.splice(0,window.starMessages.length,...Array.from({length:80},(_,i)=>({id:`fixture-${i}`,text:`Test memory ${i}`,brightness:3,colorIdx:i%6,relX:.5,relY:.5})));
+        window.starMessages.splice(0,window.starMessages.length,...Array.from({length:80},(_,i)=>({id:`fixture-${i}`,text:`Test memory ${i}`,brightness:3,colorIdx:i%6,relX:.08+(i%10)*.093,relY:.08+Math.floor(i/10)*.12})));
         document.querySelectorAll('#room-m .data-state,#star-loading').forEach(el=>el.hidden=true);
         window.resizeCanvas('m');window.drawStars();window.updateMStats();
       });
       await expect.poll(()=>page.evaluate(()=>{
-        if (!window.starMessages.some(s=>s.id==='fixture-0')) window.starMessages.splice(0,window.starMessages.length,...Array.from({length:80},(_,i)=>({id:`fixture-${i}`,text:`Test memory ${i}`,brightness:3,colorIdx:i%6,relX:.5,relY:.5})));
+        if (!window.starMessages.some(s=>s.id==='fixture-0')) window.starMessages.splice(0,window.starMessages.length,...Array.from({length:80},(_,i)=>({id:`fixture-${i}`,text:`Test memory ${i}`,brightness:3,colorIdx:i%6,relX:.08+(i%10)*.093,relY:.08+Math.floor(i/10)*.12})));
         window.drawStars();return window.starMessages.filter(s=>Number.isFinite(s.x)).length;
       })).toBe(width<=768?12:80);
+      await page.evaluate(()=>window.updateMStats());
+      await expect(page.locator('#m-count')).toHaveText('80');
+      await expect(page.locator('.desc-wrap #collective-date-whisper')).toBeVisible();
+      const tagTop=await page.locator('#room-m .room-tag').evaluate(el=>el.getBoundingClientRect().top);
+      const navBottom=await page.locator('body > nav').evaluate(el=>el.getBoundingClientRect().bottom);
+      expect(tagTop).toBeGreaterThan(navBottom);
       await page.locator('#m-input').fill('A remembered moment.');
       await expect(page.locator('#m-char')).toHaveText('20 / 500');
       await page.locator('#m-input').fill('');
@@ -97,6 +103,7 @@ for(const room of ['m','h'])for(const width of [320,375,768,1440]){
     await page.evaluate(()=>window.switchLang('en'));
     expect((await page.evaluate(readingAudit)).issues).toEqual([]);
     await expect(page.locator('#toast')).not.toHaveClass(/show/);
+    await expect(page.locator('#toast')).toHaveCSS('opacity','0');
     if([375,1440].includes(width))await info.attach(`room-${room}-${width}-english.png`,{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
     await page.evaluate(()=>window.toggleHSP());
     expect((await page.evaluate(readingAudit)).issues).toEqual([]);

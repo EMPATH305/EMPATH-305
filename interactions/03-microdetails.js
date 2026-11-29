@@ -96,7 +96,7 @@
       '#g-v-count','#g-e-count','#g-m-count','#g-p-count','#g-t-count',
       '#h-e-count','#h-m-count','#h-p-count','#h-a-count','#h-t-count'
     ].join(',');
-    const counters = Array.from(document.querySelectorAll(selector));
+    const counters = Array.from(document.querySelectorAll(selector)).filter(counter => !counter.closest('.reading-surface'));
     const values = new WeakMap();
     const internal = new WeakSet();
     const animations = new WeakMap();

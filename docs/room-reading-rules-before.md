@@ -93,29 +93,29 @@ nav:not(:where(.home-surface, .home-surface *)) {
 ## styles/01-foundation.css:194
 
 ```css
-.input-area { 
-    width: 100%; max-width: 600px; 
-    background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.25); 
-    border-radius: 0; color: var(--white); font-family: 'Noto Serif TC', serif; 
-    font-size: 16px; padding: 16px 8px; line-height: 2; resize: none; outline: none; 
-    transition: all 0.4s ease; box-shadow: none; 
+.input-area {
+    width: 100%; max-width: 600px;
+    background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.25);
+    border-radius: 0; color: var(--white); font-family: 'Noto Serif TC', serif;
+    font-size: 16px; padding: 16px 8px; line-height: 2; resize: none; outline: none;
+    transition: all 0.4s ease; box-shadow: none;
 }
 ```
 
 ## styles/01-foundation.css:201
 
 ```css
-.input-area:focus { 
-    border-color: var(--gold); background: rgba(255,255,255,0.02); 
-    box-shadow: 0 8px 15px -8px rgba(201,168,76,0.15); 
+.input-area:focus {
+    border-color: var(--gold); background: rgba(255,255,255,0.02);
+    box-shadow: 0 8px 15px -8px rgba(201,168,76,0.15);
 }
 ```
 
 ## styles/01-foundation.css:205
 
 ```css
-.input-area::placeholder { 
-    color: rgba(255,255,255,0.25); letter-spacing: 1.5px; 
+.input-area::placeholder {
+    color: rgba(255,255,255,0.25); letter-spacing: 1.5px;
 }
 ```
 
@@ -293,10 +293,10 @@ nav:not(:where(.home-surface, .home-surface *)) { padding: 16px 20px; }
 ## styles/03-effects-and-accessibility.css:239
 
 ```css
-.input-area, .sync-input { 
-        background: transparent !important; 
-        border: none !important; 
-        border-bottom: 1px solid rgba(255,255,255,0.35) !important; 
+.input-area, .sync-input {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px solid rgba(255,255,255,0.35) !important;
         box-shadow: none !important;
         border-radius: 0 !important;
     }
@@ -2348,4 +2348,3 @@ textarea,
   z-index: 1;
 }
 ```
-
