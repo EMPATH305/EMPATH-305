@@ -7,6 +7,7 @@ async function prepare(page) {
     sessionStorage.setItem('empath_concept_entry_seen','true');
     sessionStorage.setItem('empath_session_route','["E","M","P","A","T","H"]');
     localStorage.setItem('empath_hsp_hint_shown','true');
+    localStorage.setItem('empath_daily_checkins_v1',JSON.stringify(['heavy','confused','missing','stuck','company','okay'].map((mood,i)=>({date:`2026-12-${26+i}`,mood,room:['e','p','m','a','h','t'][i]}))));
   });
 }
 function readingAudit() {
@@ -62,10 +63,16 @@ for(const room of ['m','h'])for(const width of [320,375,768,1440]){
         document.querySelectorAll('#room-m .data-state,#star-loading').forEach(el=>el.hidden=true);
         window.resizeCanvas('m');window.drawStars();window.updateMStats();
       });
-      await expect.poll(()=>page.evaluate(()=>{window.drawStars();return window.starMessages.filter(s=>Number.isFinite(s.x)).length})).toBe(width<=768?12:80);
+      await expect.poll(()=>page.evaluate(()=>{
+        if (!window.starMessages.some(s=>s.id==='fixture-0')) window.starMessages.splice(0,window.starMessages.length,...Array.from({length:80},(_,i)=>({id:`fixture-${i}`,text:`Test memory ${i}`,brightness:3,colorIdx:i%6,relX:.5,relY:.5})));
+        window.drawStars();return window.starMessages.filter(s=>Number.isFinite(s.x)).length;
+      })).toBe(width<=768?12:80);
       await page.locator('#m-input').fill('A remembered moment.');
       await expect(page.locator('#m-char')).toHaveText('20 / 500');
       await page.locator('#m-input').fill('');
+      await page.locator('.presence-spark').evaluate(el=>el.classList.add('show'));
+      expect((await page.evaluate(readingAudit)).issues).toEqual([]);
+      await page.locator('.presence-spark').evaluate(el=>el.classList.remove('show'));
       if(width<=768){
         const gap=await page.evaluate(()=>document.querySelector('.m-input-wrap').getBoundingClientRect().top-document.querySelector('.desc-wrap').getBoundingClientRect().bottom);
         expect(gap).toBeGreaterThanOrEqual(420);
@@ -73,6 +80,7 @@ for(const room of ['m','h'])for(const width of [320,375,768,1440]){
     }else{
       await expect(page.locator('.h-arc-node')).toHaveCount(6);
       await expect(page.locator('.emotion-day')).toHaveCount(7);
+      await expect(page.locator('.emotion-day-icon')).toHaveText(['·','雨','霧','月','傷','燭','晴']);
       await expect(page.locator('.h-path-nav')).toHaveCSS('position','relative');
       await page.locator('#weather-toggle').click();
       await expect(page.locator('#weather-toggle')).toHaveAttribute('aria-pressed','true');

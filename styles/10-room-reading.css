@@ -72,6 +72,10 @@
 #room-m .data-state-title { font-size: var(--reading-body); margin-bottom: var(--reading-s2); }
 #room-m .data-state-copy { color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.8; }
 #room-m .data-state-retry { min-height: 48px; margin-top: var(--reading-s3); padding: var(--reading-s1) var(--reading-s2); color: var(--reading-paper); background: transparent; border: 1px solid var(--reading-line); border-radius: var(--reading-radius); font-size: var(--reading-sm); }
+#room-m .collective-date-whisper { margin: var(--reading-s3) 0 0; color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.9; }
+#room-m .presence-spark { visibility: hidden; min-height: 24px; margin-top: var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); line-height: 1.8; }
+#room-m .presence-spark.show { visibility: visible; }
+#room-m .presence-spark .spark-icon { display: none; }
 /* H's first sections read as a journal; long-term tools retain their own styles. */
 #room-h.reading-room { padding: calc(128px + env(safe-area-inset-top, 0px)) clamp(20px, 5vw, 72px) var(--reading-s8); }
 #room-h > .reading-surface { width: min(960px, 100%); margin-inline: auto; }

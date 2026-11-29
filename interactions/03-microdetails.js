@@ -74,6 +74,7 @@
       spark.style.setProperty('--input-energy', roomColor);
     };
     document.querySelectorAll('textarea').forEach((textarea,index) => {
+      if (textarea.closest('.reading-surface')) return;
       if (!textarea.id) textarea.id = 'lux-textarea-' + index;
       const host = textarea.parentElement;
       host.classList.add('lux-input-host');
@@ -148,7 +149,7 @@
 
   function setupRoomBoundaries() {
     document.querySelectorAll('.room').forEach(room => {
-      if (room.querySelector(':scope > .lux-room-boundary')) return;
+      if (room.classList.contains('reading-room') || room.querySelector(':scope > .lux-room-boundary')) return;
       const line = document.createElement('div');
       line.className = 'lux-room-boundary';
       line.setAttribute('aria-hidden','true');

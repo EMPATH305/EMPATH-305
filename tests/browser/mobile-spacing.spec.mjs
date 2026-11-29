@@ -47,6 +47,9 @@ test('phone M separates crowded stars from copy and keeps every shown star selec
     // Reduced motion renders on demand. A late viewport/font layout reset can
     // clear coordinates after the first draw; redraw as layout becomes ready.
     await expect.poll(()=>page.evaluate(()=>{
+      if (!window.starMessages.some(s => s.id === 'fixture-0')) {
+        window.starMessages.splice(0,window.starMessages.length,...Array.from({length:80},(_,i)=>({id:`fixture-${i}`,text:`Test memory ${i}`,brightness:100,colorIdx:i%6,relX:.5,relY:.5})));
+      }
       window.drawStars();
       return window.starMessages.filter(s=>Number.isFinite(s.x)).length;
     })).toBe(12);

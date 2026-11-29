@@ -88,13 +88,13 @@
 }
 
 /* ===== 匿名的微同步共現 ===== */
-.presence-spark {
+.presence-spark:not(:where(.reading-surface, .reading-surface *)) {
     font-size: 11px; color: var(--gold); letter-spacing: 1px;
     margin-top: 12px; opacity: 0; transition: opacity 1.5s ease;
     display: flex; align-items: center; gap: 8px; font-weight: normal; pointer-events: none;
 }
-.presence-spark.show { opacity: 0.8; animation: pulse-spark 3s infinite; }
-.presence-spark .spark-icon { font-size: 14px; font-weight: bold; }
+.presence-spark.show:not(:where(.reading-surface, .reading-surface *)) { opacity: 0.8; animation: pulse-spark 3s infinite; }
+.presence-spark .spark-icon:not(:where(.reading-surface, .reading-surface *)) { font-size: 14px; font-weight: bold; }
 
 /* 手機版隱藏游標跟隨與微調按鈕位置 */
 @media(max-width:768px){

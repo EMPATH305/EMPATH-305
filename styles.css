@@ -616,13 +616,13 @@ footer:not(:where(.home-surface, .home-surface *)) { padding:48px 40px 32px;bord
 }
 
 /* ===== 匿名的微同步共現 ===== */
-.presence-spark {
+.presence-spark:not(:where(.reading-surface, .reading-surface *)) {
     font-size: 11px; color: var(--gold); letter-spacing: 1px;
     margin-top: 12px; opacity: 0; transition: opacity 1.5s ease;
     display: flex; align-items: center; gap: 8px; font-weight: normal; pointer-events: none;
 }
-.presence-spark.show { opacity: 0.8; animation: pulse-spark 3s infinite; }
-.presence-spark .spark-icon { font-size: 14px; font-weight: bold; }
+.presence-spark.show:not(:where(.reading-surface, .reading-surface *)) { opacity: 0.8; animation: pulse-spark 3s infinite; }
+.presence-spark .spark-icon:not(:where(.reading-surface, .reading-surface *)) { font-size: 14px; font-weight: bold; }
 
 /* 手機版隱藏游標跟隨與微調按鈕位置 */
 @media(max-width:768px){
@@ -3759,7 +3759,7 @@ html.empath-inapp-facebook .room { overflow-x: hidden !important; }
 }
 
 /* ===== EMPATH v20.2 · STILL HERE ===== */
-.collective-date-whisper:not(:where(.home-surface, .home-surface *)) {
+.collective-date-whisper:not(:where(.home-surface, .home-surface *, .reading-surface, .reading-surface *)) {
   width: min(720px, calc(100% - 36px));
   margin: 22px auto 0;
   padding: 15px 20px;
@@ -3769,7 +3769,7 @@ html.empath-inapp-facebook .room { overflow-x: hidden !important; }
   letter-spacing: .08em;
   text-align: center;
 }
-.collective-date-whisper:not(:where(.home-surface, .home-surface *))::before { content: '✦'; margin-right: 10px; color: rgba(201,168,76,.62); }
+.collective-date-whisper:not(:where(.home-surface, .home-surface *, .reading-surface, .reading-surface *))::before { content: '✦'; margin-right: 10px; color: rgba(201,168,76,.62); }
 
 .a-collective-count {
   max-width: 620px;
@@ -4552,6 +4552,10 @@ body.hsp-mode .cinematic-sky { display: none; }
 #room-m .data-state-title { font-size: var(--reading-body); margin-bottom: var(--reading-s2); }
 #room-m .data-state-copy { color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.8; }
 #room-m .data-state-retry { min-height: 48px; margin-top: var(--reading-s3); padding: var(--reading-s1) var(--reading-s2); color: var(--reading-paper); background: transparent; border: 1px solid var(--reading-line); border-radius: var(--reading-radius); font-size: var(--reading-sm); }
+#room-m .collective-date-whisper { margin: var(--reading-s3) 0 0; color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.9; }
+#room-m .presence-spark { visibility: hidden; min-height: 24px; margin-top: var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); line-height: 1.8; }
+#room-m .presence-spark.show { visibility: visible; }
+#room-m .presence-spark .spark-icon { display: none; }
 /* H's first sections read as a journal; long-term tools retain their own styles. */
 #room-h.reading-room { padding: calc(128px + env(safe-area-inset-top, 0px)) clamp(20px, 5vw, 72px) var(--reading-s8); }
 #room-h > .reading-surface { width: min(960px, 100%); margin-inline: auto; }
