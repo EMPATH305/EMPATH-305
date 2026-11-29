@@ -58,6 +58,8 @@ for(const room of ['m','h'])for(const width of [320,375,768,1440]){
     }
     if(room==='m'){
       await page.waitForFunction(()=>typeof window.drawStars==='function');
+      await expect(page.locator('#room-m .presence-spark')).toHaveCount(1);
+      expect((await page.evaluate(readingAudit)).issues).toEqual([]);
       await page.evaluate(()=>{
         window.starMessages.splice(0,window.starMessages.length,...Array.from({length:80},(_,i)=>({id:`fixture-${i}`,text:`Test memory ${i}`,brightness:3,colorIdx:i%6,relX:.5,relY:.5})));
         document.querySelectorAll('#room-m .data-state,#star-loading').forEach(el=>el.hidden=true);

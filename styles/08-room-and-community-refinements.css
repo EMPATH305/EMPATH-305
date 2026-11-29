@@ -2,11 +2,6 @@
    v17 — Daily emotional check-in, private week sky, echo
    ========================================================= */
 
-
-
-
-
-
 .tonight-echo-kicker {
   margin: 0 0 10px;
   color: var(--gold);
@@ -20,20 +15,6 @@
   font-family: 'Noto Serif TC', 'Cormorant Garamond', serif;
   font-weight: 500;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .tonight-echo {
   position: fixed;
@@ -67,16 +48,7 @@
 .tonight-echo-actions .close-modal-btn { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; margin: 0; }
 .tonight-echo-home { border-color: var(--gold) !important; color: var(--gold) !important; }
 
-@media (max-width: 760px) {
-
-
-
-
-
-}
-
 @media (max-width: 390px) {
-
 
   .tonight-echo-actions { flex-direction: column; }
 }
@@ -400,15 +372,12 @@ body.content-report-open { overflow: hidden; }
 @media (max-width:900px) {
   .emotion-year-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 
-
-
 }
 @media (max-width:700px) {
   .silent-invitation:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .emotion-year-head { align-items: stretch; flex-direction: column; }
   .silent-enter-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) { width: 100%; }
   .emotion-year-grid { grid-template-columns: 1fr; }
-
 
   .content-report-reasons { grid-template-columns: 1fr; }
 }
@@ -510,12 +479,7 @@ body.content-report-open { overflow: hidden; }
     letter-spacing: .04em !important;
   }
 
-
-
   #room-h .h-session-echo { display: none !important; }
-
-
-
 
   #room-h .h-long-term-head h3 { line-height: 1.5 !important; }
 
@@ -528,39 +492,11 @@ body.content-report-open { overflow: hidden; }
   }
   #room-h .emotion-year-head { flex-direction: column; align-items: stretch; gap: 18px; }
 
-
-
-
-
-
   #room-h .h-timeline-title { letter-spacing: .08em !important; overflow-wrap: anywhere; }
   #room-h .sync-actions { gap: 16px !important; }
   #room-h .sync-btn-small { min-height: 48px; white-space: normal; line-height: 1.7; }
 }
 
 /* v24: local room summaries share H's existing private-sky section. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@media (max-width: 768px) {
-
-
-
-
-
-}
 
 /* This is in-page navigation, not the fixed site header. */

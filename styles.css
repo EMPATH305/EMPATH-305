@@ -277,15 +277,8 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 
 /* ===== M ROOM ===== */
 
-
-
-
-
-
 .star-tooltip { position: fixed; background:rgba(8,16,28,.97); border:1px solid rgba(168,184,200,.6); padding:24px; font-size:15px; color:var(--fog); z-index:600; max-width:280px; line-height:2; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.8), 0 0 20px rgba(168,184,200,0.25); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.3s ease; }
 .star-tooltip.active { opacity: 1; visibility: visible; pointer-events: auto; }
-
-
 
 /* ===== P ROOM ===== */
 #room-p{background: radial-gradient(circle at 30% 80%, rgba(201,168,76,0.05) 0%, #100e08 60%);}
@@ -667,7 +660,6 @@ footer:not(:where(.home-surface, .home-surface *)) { padding:48px 40px 32px;bord
      /* 強制在底下開拓 420px 的深邃星空 */
      /* 縮小間距，確保文字在同一行 */
 
-
 }
 /* 🌍 徹底封殺 Google 翻譯的所有醜陋介面與白邊 */
 
@@ -980,18 +972,12 @@ input:focus-visible { outline: none !important; }
 
 /* 放大 Room M 星空版面 */
 
-@media(max-width: 768px) {
-
-}
-
 /* ===== Cinematic Home — deep night editorial direction ===== */
 
 @keyframes cinemaDrift{to{transform:translate3d(-93px,87px,0);}}
 
 #hero .onboarding-box{display:none;position:fixed;z-index:1500;left:50%;top:50%;transform:translate(-50%,-50%);max-height:min(82vh,760px);overflow:auto;margin:0;background:rgba(4,9,15,.97);border:1px solid rgba(201,168,76,.34);box-shadow:0 30px 100px rgba(0,0,0,.8);backdrop-filter:blur(24px);}
 #hero .onboarding-box.is-open{display:flex;}
-
-
 
 @media(max-width:680px){
 
@@ -1119,7 +1105,6 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 
 }
 
-
 /* ===== Six Rooms — unified cinematic art direction ===== */
 .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
   --room-accent:201,168,76;
@@ -1133,7 +1118,6 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 #room-p{--room-accent:201,168,76;background:radial-gradient(ellipse at 24% 75%,rgba(201,168,76,.10),transparent 38%),linear-gradient(145deg,#100e08,#080704 62%,#050504);}
 #room-a{--room-accent:122,158,159;background:radial-gradient(ellipse at 76% 20%,rgba(76,130,132,.16),transparent 40%),linear-gradient(160deg,#0b1a24,#061014 58%,#04090c);}
 #room-t{--room-accent:232,168,124;background:radial-gradient(ellipse at 52% 42%,rgba(199,105,73,.12),transparent 40%),linear-gradient(145deg,#150e0b,#0b0806 64%,#060504);}
-
 
 .room:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {
   content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -2618,21 +2602,6 @@ nav .nav-controls .func-btn:not(:where(.home-surface, .home-surface *)) {backgro
 
 /* M — the sky is the interface */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* P — a balanced wall of fragments */
 #room-p{padding:clamp(120px,11vw,176px) clamp(28px,7vw,112px)!important;background:radial-gradient(circle at 72% 50%,rgba(201,168,76,.045),transparent 36%),#0a1117!important}
 #room-p>.room-tag,#room-p>.room-title-wrap,#room-p>.desc-wrap{max-width:520px!important;margin-left:0!important}
@@ -2692,7 +2661,6 @@ nav .nav-controls .func-btn:not(:where(.home-surface, .home-surface *)) {backgro
 
 /* H — the final chapter, not another dashboard */
 
-
 #room-h>.room-tag:not(:where(.reading-room, .reading-surface, .reading-surface *)) {margin-left:auto!important;margin-right:auto!important}
 #room-h>.room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {justify-content:center!important;border:0!important;margin:0 auto 24px!important}
 #room-h>.desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {margin:0 auto 96px!important;max-width:430px!important;text-align:left!important}
@@ -2713,8 +2681,6 @@ nav .nav-controls .func-btn:not(:where(.home-surface, .home-surface *)) {backgro
   #room-e>.e-compose-panel{display:block!important}
   #room-e>.e-feed-container{height:auto!important;margin-top:88px!important;padding:64px 0 48px 24px!important}
   #room-e::after{display:none}
-
-
 
   #room-p>.step-wrapper:has(#p-input){padding-left:24px!important;margin:64px 0 80px!important}
   #room-p .p-vessel{grid-template-columns:1fr!important;padding:32px 20px!important}
@@ -2778,18 +2744,6 @@ body.empath-motion-idle #room-h .lighthouse-flame{animation-play-state:running!i
 #room-h>.desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 #room-h>.h-journey {position:relative!important;z-index:1!important}
 
-
-
-
-
-
-
-
-
-
-
-
-
 .data-state:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
   width:100%!important;min-height:112px!important;display:flex!important;flex-direction:column!important;
   align-items:center!important;justify-content:center!important;gap:16px!important;padding:24px!important;
@@ -2811,7 +2765,6 @@ body.empath-motion-idle #room-h .lighthouse-flame{animation-play-state:running!i
 .data-state-retry:hover:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .data-state-retry:focus-visible:not(:where(.reading-room, .reading-surface, .reading-surface *)) {border-color:rgba(201,168,76,.58)!important;color:#fff!important;background:rgba(201,168,76,.06)!important}
 
-
 @keyframes dataStateBreath{0%,100%{opacity:.28;transform:scale(.82)}50%{opacity:.85;transform:scale(1.08)}}
 @media(max-width:680px){
   .data-state:not(:where(.reading-room, .reading-surface, .reading-surface *)) {min-height:96px!important;padding:24px 16px!important;letter-spacing:.08em!important}
@@ -2823,11 +2776,6 @@ footer.is-farewell-visible .footer-farewell:not(:where(.home-surface, .home-surf
 @media(max-width:680px){
 
   #room-h .h-session-echo{top:19%!important;font-size:26vw!important}
-
-
-
-
-
 
 }
 @media(prefers-reduced-motion:reduce){.footer-farewell:not(:where(.home-surface, .home-surface *)) {opacity:1!important;transform:none!important;transition:none!important}}
@@ -2879,11 +2827,6 @@ select {font-size:16px!important}
   #room-e .e-msg,#room-e .e-msg>div{max-width:100%!important;overflow-wrap:anywhere!important}
   #e-draw-wrap,#e-draw-canvas{max-width:100%!important}
 
-
-
-
-
-
   #room-p>.step-wrapper:has(#p-input){width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
   #room-p .p-vessel,#room-p #p-canvas,#room-p .kintsugi-board{width:100%!important;max-width:100%!important}
   #room-p .shard{max-width:100%!important;overflow:hidden!important}
@@ -2899,7 +2842,6 @@ select {font-size:16px!important}
   #room-t .t-feed{width:100%!important;max-width:100%!important;max-height:none!important;overflow:visible!important;padding-right:0!important}
   #room-t .warmth-item{max-width:100%!important;overflow-wrap:anywhere!important}
   #room-t .t-load-more{width:100%;min-width:0;min-height:48px}
-
 
   #room-h #g-summary,#room-h .visitor-card,#room-h .h-timeline,#room-h .home-quote{width:100%!important;max-width:100%!important}
   #room-h .sync-box{padding:24px 18px!important}
@@ -2969,11 +2911,6 @@ select {font-size:16px!important}
   .lang-dropdown-list:not(:where(.home-surface, .home-surface *)) {position:static!important;width:100%!important;max-height:240px!important;margin-top:8px!important;overflow-y:auto!important;box-shadow:none!important}
   .hsp-first-visit-tooltip:not(:where(.home-surface, .home-surface *)) {display:none!important}
 
-
-
-
-
-
   a[title="CSS Light"]{
     top:calc(72px + var(--empath-safe-top))!important;right:6px!important;bottom:auto!important;left:auto!important;
     width:72px!important;height:25px!important;opacity:.22!important;
@@ -2985,7 +2922,6 @@ select {font-size:16px!important}
   .nav-menu:not(:where(.home-surface, .home-surface *)) {padding-left:18px!important;padding-right:18px!important}
   .nav-controls:not(:where(.home-surface, .home-surface *)) {grid-template-columns:1fr!important}
   .lang-dropdown-wrapper:not(:where(.home-surface, .home-surface *)) {grid-column:auto!important}
-
 
 }
 
@@ -3161,8 +3097,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
     margin-top: 64px !important;
   }
 
-
-
   #room-p,
 #room-t {
     padding: 104px var(--empath-mobile-gutter) 76px !important;
@@ -3206,8 +3140,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
   #room-h > .desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     margin-bottom: 64px !important;
   }
-
-
 
   #room-h .h-detail-panel {
     padding-top: 40px !important;
@@ -3350,16 +3282,6 @@ html.empath-home-page .csslight-ribbon {
   display: none !important;
 }
 
-
-
-
-
-
-
-
-
-
-
 .h-long-term-head {
   margin: 16px 0 54px;
   padding-bottom: 28px;
@@ -3374,8 +3296,6 @@ html.empath-home-page .csslight-ribbon {
 #h-long-term { scroll-margin-top: 110px; }
 
 @media (max-width: 700px) {
-
-
 
   .h-long-term-head { margin-bottom: 38px; }
 }
@@ -3674,11 +3594,6 @@ html.empath-inapp-facebook .room { overflow-x: hidden !important; }
    v17 — Daily emotional check-in, private week sky, echo
    ========================================================= */
 
-
-
-
-
-
 .tonight-echo-kicker {
   margin: 0 0 10px;
   color: var(--gold);
@@ -3692,20 +3607,6 @@ html.empath-inapp-facebook .room { overflow-x: hidden !important; }
   font-family: 'Noto Serif TC', 'Cormorant Garamond', serif;
   font-weight: 500;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .tonight-echo {
   position: fixed;
@@ -3739,16 +3640,7 @@ html.empath-inapp-facebook .room { overflow-x: hidden !important; }
 .tonight-echo-actions .close-modal-btn { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; margin: 0; }
 .tonight-echo-home { border-color: var(--gold) !important; color: var(--gold) !important; }
 
-@media (max-width: 760px) {
-
-
-
-
-
-}
-
 @media (max-width: 390px) {
-
 
   .tonight-echo-actions { flex-direction: column; }
 }
@@ -4072,15 +3964,12 @@ body.content-report-open { overflow: hidden; }
 @media (max-width:900px) {
   .emotion-year-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 
-
-
 }
 @media (max-width:700px) {
   .silent-invitation:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .emotion-year-head { align-items: stretch; flex-direction: column; }
   .silent-enter-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) { width: 100%; }
   .emotion-year-grid { grid-template-columns: 1fr; }
-
 
   .content-report-reasons { grid-template-columns: 1fr; }
 }
@@ -4182,12 +4071,7 @@ body.content-report-open { overflow: hidden; }
     letter-spacing: .04em !important;
   }
 
-
-
   #room-h .h-session-echo { display: none !important; }
-
-
-
 
   #room-h .h-long-term-head h3 { line-height: 1.5 !important; }
 
@@ -4200,40 +4084,12 @@ body.content-report-open { overflow: hidden; }
   }
   #room-h .emotion-year-head { flex-direction: column; align-items: stretch; gap: 18px; }
 
-
-
-
-
-
   #room-h .h-timeline-title { letter-spacing: .08em !important; overflow-wrap: anywhere; }
   #room-h .sync-actions { gap: 16px !important; }
   #room-h .sync-btn-small { min-height: 48px; white-space: normal; line-height: 1.7; }
 }
 
 /* v24: local room summaries share H's existing private-sky section. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@media (max-width: 768px) {
-
-
-
-
-
-}
 
 /* This is in-page navigation, not the fixed site header. */
 /* Homepage, phase one. Legacy room rules deliberately exclude .home-surface.

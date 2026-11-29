@@ -46,11 +46,6 @@ select {font-size:16px!important}
   #room-e .e-msg,#room-e .e-msg>div{max-width:100%!important;overflow-wrap:anywhere!important}
   #e-draw-wrap,#e-draw-canvas{max-width:100%!important}
 
-
-
-
-
-
   #room-p>.step-wrapper:has(#p-input){width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
   #room-p .p-vessel,#room-p #p-canvas,#room-p .kintsugi-board{width:100%!important;max-width:100%!important}
   #room-p .shard{max-width:100%!important;overflow:hidden!important}
@@ -66,7 +61,6 @@ select {font-size:16px!important}
   #room-t .t-feed{width:100%!important;max-width:100%!important;max-height:none!important;overflow:visible!important;padding-right:0!important}
   #room-t .warmth-item{max-width:100%!important;overflow-wrap:anywhere!important}
   #room-t .t-load-more{width:100%;min-width:0;min-height:48px}
-
 
   #room-h #g-summary,#room-h .visitor-card,#room-h .h-timeline,#room-h .home-quote{width:100%!important;max-width:100%!important}
   #room-h .sync-box{padding:24px 18px!important}
@@ -136,11 +130,6 @@ select {font-size:16px!important}
   .lang-dropdown-list:not(:where(.home-surface, .home-surface *)) {position:static!important;width:100%!important;max-height:240px!important;margin-top:8px!important;overflow-y:auto!important;box-shadow:none!important}
   .hsp-first-visit-tooltip:not(:where(.home-surface, .home-surface *)) {display:none!important}
 
-
-
-
-
-
   a[title="CSS Light"]{
     top:calc(72px + var(--empath-safe-top))!important;right:6px!important;bottom:auto!important;left:auto!important;
     width:72px!important;height:25px!important;opacity:.22!important;
@@ -152,7 +141,6 @@ select {font-size:16px!important}
   .nav-menu:not(:where(.home-surface, .home-surface *)) {padding-left:18px!important;padding-right:18px!important}
   .nav-controls:not(:where(.home-surface, .home-surface *)) {grid-template-columns:1fr!important}
   .lang-dropdown-wrapper:not(:where(.home-surface, .home-surface *)) {grid-column:auto!important}
-
 
 }
 
@@ -328,8 +316,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
     margin-top: 64px !important;
   }
 
-
-
   #room-p,
 #room-t {
     padding: 104px var(--empath-mobile-gutter) 76px !important;
@@ -373,8 +359,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
   #room-h > .desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     margin-bottom: 64px !important;
   }
-
-
 
   #room-h .h-detail-panel {
     padding-top: 40px !important;
@@ -517,16 +501,6 @@ html.empath-home-page .csslight-ribbon {
   display: none !important;
 }
 
-
-
-
-
-
-
-
-
-
-
 .h-long-term-head {
   margin: 16px 0 54px;
   padding-bottom: 28px;
@@ -541,8 +515,6 @@ html.empath-home-page .csslight-ribbon {
 #h-long-term { scroll-margin-top: 110px; }
 
 @media (max-width: 700px) {
-
-
 
   .h-long-term-head { margin-bottom: 38px; }
 }

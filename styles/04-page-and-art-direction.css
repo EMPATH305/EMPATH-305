@@ -97,18 +97,12 @@ input:focus-visible { outline: none !important; }
 
 /* 放大 Room M 星空版面 */
 
-@media(max-width: 768px) {
-
-}
-
 /* ===== Cinematic Home — deep night editorial direction ===== */
 
 @keyframes cinemaDrift{to{transform:translate3d(-93px,87px,0);}}
 
 #hero .onboarding-box{display:none;position:fixed;z-index:1500;left:50%;top:50%;transform:translate(-50%,-50%);max-height:min(82vh,760px);overflow:auto;margin:0;background:rgba(4,9,15,.97);border:1px solid rgba(201,168,76,.34);box-shadow:0 30px 100px rgba(0,0,0,.8);backdrop-filter:blur(24px);}
 #hero .onboarding-box.is-open{display:flex;}
-
-
 
 @media(max-width:680px){
 
@@ -236,7 +230,6 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 
 }
 
-
 /* ===== Six Rooms — unified cinematic art direction ===== */
 .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
   --room-accent:201,168,76;
@@ -250,7 +243,6 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 #room-p{--room-accent:201,168,76;background:radial-gradient(ellipse at 24% 75%,rgba(201,168,76,.10),transparent 38%),linear-gradient(145deg,#100e08,#080704 62%,#050504);}
 #room-a{--room-accent:122,158,159;background:radial-gradient(ellipse at 76% 20%,rgba(76,130,132,.16),transparent 40%),linear-gradient(160deg,#0b1a24,#061014 58%,#04090c);}
 #room-t{--room-accent:232,168,124;background:radial-gradient(ellipse at 52% 42%,rgba(199,105,73,.12),transparent 40%),linear-gradient(145deg,#150e0b,#0b0806 64%,#060504);}
-
 
 .room:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {
   content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;

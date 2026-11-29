@@ -556,21 +556,6 @@ nav .nav-controls .func-btn:not(:where(.home-surface, .home-surface *)) {backgro
 
 /* M — the sky is the interface */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* P — a balanced wall of fragments */
 #room-p{padding:clamp(120px,11vw,176px) clamp(28px,7vw,112px)!important;background:radial-gradient(circle at 72% 50%,rgba(201,168,76,.045),transparent 36%),#0a1117!important}
 #room-p>.room-tag,#room-p>.room-title-wrap,#room-p>.desc-wrap{max-width:520px!important;margin-left:0!important}
@@ -630,7 +615,6 @@ nav .nav-controls .func-btn:not(:where(.home-surface, .home-surface *)) {backgro
 
 /* H — the final chapter, not another dashboard */
 
-
 #room-h>.room-tag:not(:where(.reading-room, .reading-surface, .reading-surface *)) {margin-left:auto!important;margin-right:auto!important}
 #room-h>.room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {justify-content:center!important;border:0!important;margin:0 auto 24px!important}
 #room-h>.desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {margin:0 auto 96px!important;max-width:430px!important;text-align:left!important}
@@ -651,8 +635,6 @@ nav .nav-controls .func-btn:not(:where(.home-surface, .home-surface *)) {backgro
   #room-e>.e-compose-panel{display:block!important}
   #room-e>.e-feed-container{height:auto!important;margin-top:88px!important;padding:64px 0 48px 24px!important}
   #room-e::after{display:none}
-
-
 
   #room-p>.step-wrapper:has(#p-input){padding-left:24px!important;margin:64px 0 80px!important}
   #room-p .p-vessel{grid-template-columns:1fr!important;padding:32px 20px!important}
@@ -716,18 +698,6 @@ body.empath-motion-idle #room-h .lighthouse-flame{animation-play-state:running!i
 #room-h>.desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 #room-h>.h-journey {position:relative!important;z-index:1!important}
 
-
-
-
-
-
-
-
-
-
-
-
-
 .data-state:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
   width:100%!important;min-height:112px!important;display:flex!important;flex-direction:column!important;
   align-items:center!important;justify-content:center!important;gap:16px!important;padding:24px!important;
@@ -749,7 +719,6 @@ body.empath-motion-idle #room-h .lighthouse-flame{animation-play-state:running!i
 .data-state-retry:hover:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .data-state-retry:focus-visible:not(:where(.reading-room, .reading-surface, .reading-surface *)) {border-color:rgba(201,168,76,.58)!important;color:#fff!important;background:rgba(201,168,76,.06)!important}
 
-
 @keyframes dataStateBreath{0%,100%{opacity:.28;transform:scale(.82)}50%{opacity:.85;transform:scale(1.08)}}
 @media(max-width:680px){
   .data-state:not(:where(.reading-room, .reading-surface, .reading-surface *)) {min-height:96px!important;padding:24px 16px!important;letter-spacing:.08em!important}
@@ -761,11 +730,6 @@ footer.is-farewell-visible .footer-farewell:not(:where(.home-surface, .home-surf
 @media(max-width:680px){
 
   #room-h .h-session-echo{top:19%!important;font-size:26vw!important}
-
-
-
-
-
 
 }
 @media(prefers-reduced-motion:reduce){.footer-farewell:not(:where(.home-surface, .home-surface *)) {opacity:1!important;transform:none!important;transition:none!important}}
