@@ -74,6 +74,7 @@
       spark.style.setProperty('--input-energy', roomColor);
     };
     document.querySelectorAll('textarea').forEach((textarea,index) => {
+      if (textarea.closest('.reading-surface')) return;
       if (!textarea.id) textarea.id = 'lux-textarea-' + index;
       const host = textarea.parentElement;
       host.classList.add('lux-input-host');
@@ -95,7 +96,7 @@
       '#g-v-count','#g-e-count','#g-m-count','#g-p-count','#g-t-count',
       '#h-e-count','#h-m-count','#h-p-count','#h-a-count','#h-t-count'
     ].join(',');
-    const counters = Array.from(document.querySelectorAll(selector));
+    const counters = Array.from(document.querySelectorAll(selector)).filter(counter => !counter.closest('.reading-surface'));
     const values = new WeakMap();
     const internal = new WeakSet();
     const animations = new WeakMap();
@@ -148,7 +149,7 @@
 
   function setupRoomBoundaries() {
     document.querySelectorAll('.room').forEach(room => {
-      if (room.querySelector(':scope > .lux-room-boundary')) return;
+      if (room.classList.contains('reading-room') || room.querySelector(':scope > .lux-room-boundary')) return;
       const line = document.createElement('div');
       line.className = 'lux-room-boundary';
       line.setAttribute('aria-hidden','true');

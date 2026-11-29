@@ -24,7 +24,7 @@
       '.input-area', '#e-draw-wrap', '.m-input-wrap', '.step-wrapper',
       '.a-warning-mask', '.t-layout', '.h-journey'
     ].join(',');
-    const items = qsa(selector);
+    const items = qsa(selector).filter(element => !element.closest('.reading-surface'));
     items.forEach((element, index) => {
       element.classList.add('aw-stage');
       element.style.setProperty('--aw-delay', Math.min(index * 110, 660) + 'ms');
@@ -69,7 +69,7 @@
 
   function setupMagneticButtons() {
     if (!finePointer.matches || reduceMotion.matches) return;
-    qsa('.send-btn, .door-btn').forEach(button => {
+    qsa('.send-btn, .door-btn').filter(button => !button.closest('.reading-surface')).forEach(button => {
       button.classList.add('is-magnetic');
       button.addEventListener('pointermove', event => {
         const rect = button.getBoundingClientRect();
@@ -101,7 +101,7 @@
         return span;
       }));
     };
-    const titles = qsa('.room-title');
+    const titles = qsa('.room-title').filter(title => !title.closest('.reading-surface'));
     titles.forEach(split);
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => entry.target.classList.toggle('aw-title-in', entry.isIntersecting));
@@ -163,10 +163,34 @@
     }
   }
 
+  function setupReadingNotes() {
+    const room = document.querySelector('.reading-room');
+    const description = room?.querySelector('.desc-wrap');
+    if (!description) return;
+    const moveNote = () => {
+      const note = room.querySelector('#collective-date-whisper');
+      if (!note) return false;
+      // Keep occasional date copy inside the measured reading area so the
+      // existing star layout reserves space for its actual translated height.
+      if (note.parentElement !== description) description.appendChild(note);
+      if (room.id === 'room-m') requestAnimationFrame(() => {
+        window.resizeCanvas?.('m');
+        window.drawStars?.();
+      });
+      return true;
+    };
+    if (moveNote()) return;
+    const observer = new MutationObserver(() => {
+      if (moveNote()) observer.disconnect();
+    });
+    observer.observe(description.parentElement, { childList: true });
+  }
+
   function init() {
     document.body.classList.add('aw-ready');
     setupNoise();
     setupHomePresentation();
+    setupReadingNotes();
     setupRoomStages();
     setupHeroParallax();
     setupMagneticButtons();

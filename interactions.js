@@ -24,7 +24,7 @@
       '.input-area', '#e-draw-wrap', '.m-input-wrap', '.step-wrapper',
       '.a-warning-mask', '.t-layout', '.h-journey'
     ].join(',');
-    const items = qsa(selector);
+    const items = qsa(selector).filter(element => !element.closest('.reading-surface'));
     items.forEach((element, index) => {
       element.classList.add('aw-stage');
       element.style.setProperty('--aw-delay', Math.min(index * 110, 660) + 'ms');
@@ -69,7 +69,7 @@
 
   function setupMagneticButtons() {
     if (!finePointer.matches || reduceMotion.matches) return;
-    qsa('.send-btn, .door-btn').forEach(button => {
+    qsa('.send-btn, .door-btn').filter(button => !button.closest('.reading-surface')).forEach(button => {
       button.classList.add('is-magnetic');
       button.addEventListener('pointermove', event => {
         const rect = button.getBoundingClientRect();
@@ -101,7 +101,7 @@
         return span;
       }));
     };
-    const titles = qsa('.room-title');
+    const titles = qsa('.room-title').filter(title => !title.closest('.reading-surface'));
     titles.forEach(split);
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => entry.target.classList.toggle('aw-title-in', entry.isIntersecting));
@@ -163,10 +163,34 @@
     }
   }
 
+  function setupReadingNotes() {
+    const room = document.querySelector('.reading-room');
+    const description = room?.querySelector('.desc-wrap');
+    if (!description) return;
+    const moveNote = () => {
+      const note = room.querySelector('#collective-date-whisper');
+      if (!note) return false;
+      // Keep occasional date copy inside the measured reading area so the
+      // existing star layout reserves space for its actual translated height.
+      if (note.parentElement !== description) description.appendChild(note);
+      if (room.id === 'room-m') requestAnimationFrame(() => {
+        window.resizeCanvas?.('m');
+        window.drawStars?.();
+      });
+      return true;
+    };
+    if (moveNote()) return;
+    const observer = new MutationObserver(() => {
+      if (moveNote()) observer.disconnect();
+    });
+    observer.observe(description.parentElement, { childList: true });
+  }
+
   function init() {
     document.body.classList.add('aw-ready');
     setupNoise();
     setupHomePresentation();
+    setupReadingNotes();
     setupRoomStages();
     setupHeroParallax();
     setupMagneticButtons();
@@ -310,7 +334,8 @@
       const icon = document.createElement('span');
       icon.className = 'emotion-day-icon';
       icon.setAttribute('aria-hidden', 'true');
-      icon.textContent = meta ? meta.icon : '·';
+      const readingGlyphs = { heavy:'雨', confused:'霧', missing:'月', stuck:'傷', company:'燭', okay:'晴' };
+      icon.textContent = meta && grid.closest('.reading-surface') ? readingGlyphs[entry.mood] : (meta ? meta.icon : '·');
       const label = document.createElement('span');
       label.className = 'emotion-day-label';
       label.textContent = meta ? meta.label : '留白';
@@ -502,6 +527,7 @@
       spark.style.setProperty('--input-energy', roomColor);
     };
     document.querySelectorAll('textarea').forEach((textarea,index) => {
+      if (textarea.closest('.reading-surface')) return;
       if (!textarea.id) textarea.id = 'lux-textarea-' + index;
       const host = textarea.parentElement;
       host.classList.add('lux-input-host');
@@ -523,7 +549,7 @@
       '#g-v-count','#g-e-count','#g-m-count','#g-p-count','#g-t-count',
       '#h-e-count','#h-m-count','#h-p-count','#h-a-count','#h-t-count'
     ].join(',');
-    const counters = Array.from(document.querySelectorAll(selector));
+    const counters = Array.from(document.querySelectorAll(selector)).filter(counter => !counter.closest('.reading-surface'));
     const values = new WeakMap();
     const internal = new WeakSet();
     const animations = new WeakMap();
@@ -576,7 +602,7 @@
 
   function setupRoomBoundaries() {
     document.querySelectorAll('.room').forEach(room => {
-      if (room.querySelector(':scope > .lux-room-boundary')) return;
+      if (room.classList.contains('reading-room') || room.querySelector(':scope > .lux-room-boundary')) return;
       const line = document.createElement('div');
       line.className = 'lux-room-boundary';
       line.setAttribute('aria-hidden','true');
