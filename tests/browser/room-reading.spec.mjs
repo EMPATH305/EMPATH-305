@@ -56,6 +56,8 @@ for(const room of ['m','h'])for(const width of [320,375,768,1440]){
       }
     }else{
       await expect(page.locator('.h-arc-node')).toHaveCount(6);
+      await page.locator('.h-details-toggle').click();
+      await expect(page.locator('#h-detail-panel')).toBeVisible();
       await expect(page.locator('.emotion-day')).toHaveCount(7);
       await expect(page.locator('.emotion-day-icon')).toHaveText(['·','雨','霧','月','傷','燭','晴']);
       await expect(page.locator('.h-path-nav')).toHaveCSS('position','relative');

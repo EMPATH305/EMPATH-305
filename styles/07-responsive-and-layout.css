@@ -54,8 +54,7 @@ select {font-size:16px!important}
   #room-t .warmth-item{max-width:100%!important;overflow-wrap:anywhere!important}
   #room-t .t-load-more{width:100%;min-width:0;min-height:48px}
 
-  #room-h #g-summary,
-#room-h .visitor-card {width:100%!important;max-width:100%!important}
+  #room-h .visitor-card {width:100%!important;max-width:100%!important}
 
   #room-h .action-btn{width:100%!important;min-width:0!important}
 
@@ -76,7 +75,7 @@ select {font-size:16px!important}
   #room-p>.step-wrapper:has(#p-input){padding-left:0!important}
   #room-a .a-warning-mask{padding:32px 18px!important}
   #room-t .t-panel,#room-t .t-send-panel{padding-left:0!important;padding-right:0!important}
-  #room-h #g-summary .visitor-card{padding-left:12px!important;padding-right:12px!important}
+
   .empath-entry-question,.empath-room-ritual-line{max-width:calc(100vw - 28px)!important;padding-left:8px!important;padding-right:8px!important;overflow-wrap:anywhere!important}
 }
 
@@ -104,24 +103,13 @@ select {font-size:16px!important}
    region on a transformed/filter compositing layer makes iOS WebKit retain the
    old paint bounds, so the newly revealed content can exist without rendering. */
 
-.h-detail-panel[hidden] {
-  display: none !important;
-}
-.h-detail-panel.is-open:not([hidden]) {
-  display: block !important;
-  animation: hDetailReveal .45s cubic-bezier(.23,1,.32,1) both;
-}
 @keyframes hDetailReveal {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
-.h-details-toggle,
 #timeline-toggle-btn:not(:where(.reading-surface, .reading-surface *)) {
   min-height: 48px !important;
   touch-action: manipulation;
-}
-.h-detail-panel {
-  scroll-margin-top: 88px;
 }
 
 /* The intro exit is a primary control, not decorative microcopy. */
@@ -175,9 +163,6 @@ select {font-size:16px!important}
   html.aw-custom-cursor textarea,
   html.aw-custom-cursor [contenteditable="true"] { cursor: text !important; }
   #cursor-glow { display: none !important; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .h-detail-panel.is-open:not([hidden]) { animation: none !important; }
 }
 
 /* ===== ACCESSIBILITY LANDMARKS ===== */
@@ -242,11 +227,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
   text-wrap: pretty;
 }
 
-#room-h .h-detail-panel {
-  max-width: 1040px;
-  margin-inline: auto;
-}
-
 @media (max-width: 900px) {
   .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     font-size: 14px !important;
@@ -301,27 +281,12 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
     margin-bottom: 64px !important;
   }
 
-  #room-h .h-detail-panel {
-    padding-top: 40px !important;
-  }
-
-  #room-h .h-secondary-summary,
-  #room-h #h-summary {
-    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
-    gap: 12px !important;
-    margin-bottom: 56px !important;
-  }
-
 }
 
 @media (max-width: 480px) {
 
   .room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     font-size: clamp(32px,10vw,40px) !important;
-  }
-
-  #room-h #g-summary .visitor-card {
-    min-height: 190px !important;
   }
 
 }

@@ -1186,9 +1186,9 @@ document.addEventListener('click', function(event) {
   const panel = document.getElementById('nav-controls');
   const trigger = document.getElementById('nav-utility-toggle');
   if (!panel || !trigger || !panel.classList.contains('is-open')) return;
-  // Homepage audio replaces its icon during the click; the original target can
+  // Shared navigation audio replaces its icon during the click; the original target can
   // already be detached. The dispatch path still records the containing panel.
-  const homePanelClick = document.documentElement.classList.contains('empath-home-page')
+  const homePanelClick = Boolean(panel.closest('.home-surface'))
     && event.composedPath().includes(panel);
   if (!homePanelClick && !panel.contains(event.target) && !trigger.contains(event.target)) window.toggleUtilityPanel(false);
 });

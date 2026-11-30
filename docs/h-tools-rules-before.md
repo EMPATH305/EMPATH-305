@@ -1535,4 +1535,3 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 ```css
 #room-h .sync-btn-small { min-height: 48px; white-space: normal; line-height: 1.7; }
 ```
-

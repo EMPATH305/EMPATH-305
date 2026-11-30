@@ -28,32 +28,6 @@ html.empath-room-page .room:not(:where(.reading-room, .reading-surface, .reading
   animation: empathRoomArrival .7s cubic-bezier(.2,.8,.2,1) both;
 }
 
-.room-back-lobby {
-  position: static;
-  z-index: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 34px;
-  padding: 0 11px;
-  border: 0;
-  border-left: 1px solid rgba(255,255,255,.13);
-  border-radius: 999px;
-  color: rgba(255,255,255,.58);
-  background: transparent;
-  font-size: 10px;
-  letter-spacing: .16em;
-  transition: color .25s ease, border-color .25s ease, transform .25s ease;
-}
-.room-nav-origin { display:flex;align-items:center;gap:14px;min-width:max-content; }
-.room-back-lobby:hover,
-.room-back-lobby:focus-visible {
-  color: var(--gold);
-  border-color: rgba(201,168,76,.55);
-  transform: translateX(-2px);
-}
-.room-back-lobby > span:first-child { font-size: 16px; }
-
 body { transition: opacity .28s ease, background-color .5s ease; }
 body.empath-page-leaving { opacity: 0; }
 
@@ -65,14 +39,6 @@ body.empath-page-leaving { opacity: 0; }
 @media (max-width: 760px) {
   html.empath-room-page .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding-top: 104px; }
 
-  .room-back-lobby {
-    width: 36px;
-    min-height: 36px;
-    padding: 0;
-    justify-content:center;
-    border:1px solid rgba(255,255,255,.12);
-  }
-  .room-back-lobby > span:last-child { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

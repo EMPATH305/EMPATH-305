@@ -26,6 +26,10 @@ for(const width of [375,1440]){
   await expect(page.locator('.emotion-date.has-entry').first()).toBeFocused();
   await expect(page.locator('.emotion-date.has-entry').first()).toHaveAttribute('aria-label',/沉重/);
   await expect(page.locator('.h-event-text')).toHaveCount(5);
+  await expect(page.locator('#h-detail-panel')).toBeHidden();
+  await page.locator('.h-details-toggle').click();
+  await expect(page.locator('#h-detail-panel')).toBeVisible();
+  await expect(page.locator('.h-details-toggle')).toHaveAttribute('aria-expanded','true');
   await page.locator('#timeline-toggle-btn').click();
   await expect(page.locator('#timeline-toggle-btn')).toHaveAttribute('aria-expanded','true');
   expect(await page.locator('#h-events').evaluate(el=>el.clientHeight>=el.scrollHeight-1)).toBe(true);
@@ -57,6 +61,9 @@ for(const width of [375,1440]){
   await expect(nav.locator(`[data-l="${room.toUpperCase()}"]`)).toHaveAttribute('aria-current','page');
   if(width<900){await nav.locator('#hamburger-btn').click();await expect(nav.locator('#hamburger-btn')).toHaveAttribute('aria-expanded','true');}
   else await nav.locator('#nav-utility-toggle').click();
+  await nav.locator('#audio-btn .home-control-glyph').click();
+  await expect(nav.locator('#nav-controls')).toBeVisible();
+  await nav.locator('#audio-btn .home-control-glyph').click();
   await nav.locator('#lang-select-btn').click();await nav.locator('[data-lang="en"]').click();
   await expect(nav.locator('#current-lang-display')).toHaveText('English (US)');
   await nav.locator('#hsp-btn').click();await expect(page.locator('body')).toHaveClass(/hsp-mode/);
