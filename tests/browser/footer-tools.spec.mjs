@@ -31,23 +31,26 @@ for (const width of [375, 1440]) for (const room of ['index', 'e', 'm', 'p', 'a'
     expect((await page.evaluate(readingAudit)).issues).toEqual([]);
     await expect(page.locator('footer')).not.toContainText(/✦|\p{Emoji_Presentation}/u);
     await expect(dock).not.toContainText(/✦|\p{Emoji_Presentation}/u);
-    await expect(page.locator('footer a[target="_blank"]')).toHaveAttribute('rel', /noopener/);
+    for (const link of await page.locator('footer a[target="_blank"]').all()) await expect(link).toHaveAttribute('rel', /noopener/);
     if (room === 'h') await info.attach(`footer-tools-${width}.png`, {body:await page.screenshot(),contentType:'image/png'});
     // Real handlers and modal focus management, with no backend writes.
     if (room !== 'index') {
       await page.locator('#creator-btn').click();
       await expect(page.locator('#creator-modal')).toHaveAttribute('aria-hidden','false');
+    await expect.poll(() => page.locator('#creator-modal').evaluate(el => el.contains(document.activeElement))).toBe(true);
       await page.keyboard.press('Escape');
       await expect(page.locator('#creator-modal')).toHaveAttribute('aria-hidden','true');
       await expect(page.locator('#creator-btn')).toBeFocused();
     }
     await page.locator('#breathe-btn').click();
     await expect(page.locator('#breathe-overlay')).toHaveAttribute('aria-hidden','false');
+    await expect.poll(() => page.locator('#breathe-overlay').evaluate(el => el.contains(document.activeElement))).toBe(true);
     await page.keyboard.press('Escape');
     await expect(page.locator('#breathe-overlay')).toHaveAttribute('aria-hidden','true');
     await expect(page.locator('#breathe-btn')).toBeFocused();
     await page.locator('#fortune-spark').click();
     await expect(page.locator('#fortune-display')).toHaveAttribute('aria-hidden','false');
+    await expect.poll(() => page.locator('#fortune-display').evaluate(el => el.contains(document.activeElement))).toBe(true);
     await expect(page.locator('#fortune-text')).not.toBeEmpty();
     await page.keyboard.press('Escape');
     await expect(page.locator('#fortune-spark')).toBeFocused();
@@ -56,6 +59,7 @@ for (const width of [375, 1440]) for (const room of ['index', 'e', 'm', 'p', 'a'
     await expect(page.locator('#fortune-spark')).toHaveCSS('opacity','1');
     await page.locator('.footer-privacy-btn').click();
     await expect(page.locator('#privacy-modal')).toHaveAttribute('aria-hidden','false');
+    await expect.poll(() => page.locator('#privacy-modal').evaluate(el => el.contains(document.activeElement))).toBe(true);
     await page.keyboard.press('Escape');
     await expect(page.locator('.footer-privacy-btn')).toBeFocused();
     await page.evaluate(() => window.switchLang('de'));
@@ -64,10 +68,11 @@ for (const width of [375, 1440]) for (const room of ['index', 'e', 'm', 'p', 'a'
     if (room === 'h') await info.attach(`footer-tools-${width}-german.png`, {body:await page.screenshot(),contentType:'image/png'});
     await page.evaluate(() => window.toggleHSP());
     expect((await page.evaluate(readingAudit)).issues).toEqual([]);
-    // Simulate viewport/keyboard and in-app tip reservations without altering runtime code.
-    await page.evaluate(() => document.documentElement.style.setProperty('--empath-vv-bottom','180px'));
+    // Isolate dock geometry from live scroll/resize updates to the root viewport variable.
+    // This checks CSS reservation, not a real mobile keyboard.
+    await dock.evaluate(el => el.style.setProperty('--empath-vv-bottom','180px'));
     const reserved = await dock.boundingBox(); expect(reserved.y + reserved.height).toBeLessThanOrEqual(704);
-    await page.evaluate(() => document.documentElement.style.removeProperty('--empath-vv-bottom'));
+    await dock.evaluate(el => el.style.removeProperty('--empath-vv-bottom'));
     await page.locator('#btt-btn').click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     await expect(dock).toBeHidden();
