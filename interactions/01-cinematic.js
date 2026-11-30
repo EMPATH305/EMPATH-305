@@ -142,6 +142,16 @@
       normalizeEcho();
       new MutationObserver(normalizeEcho).observe(warmthDoor, { attributes: true, attributeFilter: ['style'] });
     }
+    // Preserve the backend's ten-second cooldown without fading readable controls.
+    const spark = document.querySelector('.utility-dock #fortune-spark');
+    if (spark) {
+      const normalizeCooldown = () => {
+        spark.classList.toggle('is-resting', spark.style.pointerEvents === 'none');
+        if (spark.style.opacity) spark.style.removeProperty('opacity');
+      };
+      normalizeCooldown();
+      new MutationObserver(normalizeCooldown).observe(spark, { attributes: true, attributeFilter: ['style'] });
+    }
     const audio = document.getElementById('audio-btn');
     if (audio) {
       const normalizeIcon = () => {

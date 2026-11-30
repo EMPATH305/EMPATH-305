@@ -506,11 +506,9 @@ body.empath-motion-idle #room-t .warmth-item:first-child .warmth-pulse {animatio
 
 }
 @media(prefers-reduced-motion:reduce){.data-state[data-status="loading"]::before{animation:none!important}}
-.footer-farewell:not(:where(.home-surface, .home-surface *)) {margin:0 auto 48px!important;color:rgba(232,230,225,.62)!important;font:italic 400 clamp(20px,3vw,32px)/1.8 'Noto Serif TC',serif!important;letter-spacing:.12em!important;text-align:center!important;opacity:.25!important;transform:translateY(10px)!important;transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.23,1,.32,1)!important}
-footer.is-farewell-visible .footer-farewell:not(:where(.home-surface, .home-surface *)) {opacity:1!important;transform:none!important}
+
 @media(max-width:680px){
 
   #room-h .h-session-echo{top:19%!important;font-size:26vw!important}
 
 }
-@media(prefers-reduced-motion:reduce){.footer-farewell:not(:where(.home-surface, .home-surface *)) {opacity:1!important;transform:none!important;transition:none!important}}

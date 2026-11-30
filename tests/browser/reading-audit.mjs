@@ -1,6 +1,6 @@
 export function readingAudit() {
   const issues=[];
-  const roots=[...document.querySelectorAll('.reading-surface, nav.home-surface')];
+  const roots=[...document.querySelectorAll('.reading-surface, nav.home-surface, footer.home-surface, .utility-dock')];
   const all=[...new Set(roots.flatMap(el=>[el,...el.querySelectorAll('*')]))];
   const rgb=s=>(s.match(/[\d.]+/g)||[]).map(Number);
   const lum=c=>c.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
