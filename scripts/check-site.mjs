@@ -8,7 +8,7 @@ for (const page of pages) {
   const html = readFileSync(page, 'utf8');
 
   for (const asset of requiredAssets) {
-    const visualVersion = page === 'index.html' ? '24.1.0' : '24.3.0';
+    const visualVersion = '24.3.0';
     const expected = visualVersion ? asset.replace('styles.css?v=24.0.0', `styles.css?v=${visualVersion}`).replace('interactions.js?v=20.5', `interactions.js?v=${visualVersion}`) : asset;
     assert(html.includes(expected), `${page}: missing versioned asset ${asset}`);
   }
