@@ -114,16 +114,13 @@ body {
     letter-spacing: 0.2em !important;
 }
 .e-tool-btn,
-.echo-btn,
-.func-btn:not(:where(.home-surface, .home-surface *)) {
+.echo-btn {
     font-size: 11px !important;
     font-weight: 400 !important;
     letter-spacing: 0.14em !important;
 }
 
 /* 03 — 克制的線條與器物邊角 */
-.lang-dropdown-list:not(:where(.home-surface, .home-surface *)),
-.hsp-first-visit-tooltip:not(:where(.home-surface, .home-surface *)),
 .onboarding-box,
 .ob-btn,
 #e-draw-canvas,
@@ -174,8 +171,7 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
 .ob-btn,
 .e-mode-btn,
 .e-tool-btn,
-.echo-btn,
-.func-btn:not(:where(.home-surface, .home-surface *)) {
+.echo-btn {
     transition:
         color 320ms ease,
         background-color 320ms ease,
