@@ -18,11 +18,11 @@ export function createSoulView({ document, t, getLanguage, getJourney }) {
     function initTimeline(){
         const container = document.getElementById('h-events');
         if (!container) return;
-        container.innerHTML = `<div class="h-event" style="color:var(--muted);font-size:13px;padding-left:20px;border-left:1px solid rgba(255,255,255,.07);"><div><div style="font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.4);margin-bottom:4px; font-weight:bold;">START</div><div>${t('你來到了這裡。這已經是一種勇氣。', 'You arrived here. That is already a form of courage.', 'あなたはここに来ました。それ自体が勇気です。', 'Has llegado aquí. Eso ya es una forma de valentía.', 'Vous êtes arrivé ici. C\'est déjà une forme de courage.', 'Du bist hier angekommen. Das ist bereits eine Form von Mut.', '你来到了这里。这已经是一种勇气。')}</div></div></div>`;
+        container.innerHTML = `<div class="h-event h-event-start"><div><div class="h-event-origin">START</div><div>${t('你來到了這裡。這已經是一種勇氣。', 'You arrived here. That is already a form of courage.', 'あなたはここに来ました。それ自体が勇気です。', 'Has llegado aquí. Eso ya es una forma de valentía.', 'Vous êtes arrivé ici. C\'est déjà une forme de courage.', 'Du bist hier angekommen. Das ist bereits eine Form von Mut.', '你来到了这里。这已经是一种勇气。')}</div></div></div>`;
 
         if (getJourney().events.length === 0) {
             // 如果除了 START 以外什麼都沒有，就顯示溫柔的提示
-            container.innerHTML += `<div class="h-event" style="color:rgba(255,255,255,0.3);font-size:13px;padding-left:20px;border-left:1px dashed rgba(255,255,255,.1);"><div><div style="font-style:italic;">${t('你的旅程足跡會在這裡慢慢浮現...', 'Your journey footprints will slowly appear here...', 'あなたの旅の足跡がここに少しずつ現れます...', 'Tus huellas del viaje aparecerán lentamente aquí...', 'Vos empreintes de voyage apparaîtront lentement ici...', 'Deine Fußspuren werden hier langsam erscheinen...', '你的旅程足迹会在这里慢慢浮现...')}</div></div></div>`;
+            container.innerHTML += `<div class="h-event h-event-empty"><div><div class="h-event-empty-copy">${t('你的旅程足跡會在這裡慢慢浮現...', 'Your journey footprints will slowly appear here...', 'あなたの旅の足跡がここに少しずつ現れます...', 'Tus huellas del viaje aparecerán lentamente aquí...', 'Vos empreintes de voyage apparaîtront lentement ici...', 'Deine Fußspuren werden hier langsam erscheinen...', '你的旅程足迹会在这里慢慢浮现...')}</div></div></div>`;
         } else {
             getJourney().events.forEach(ev => renderTimelineHTML(ev.type, ev.text, ev.time));
         }
@@ -36,14 +36,14 @@ export function createSoulView({ document, t, getLanguage, getJourney }) {
             // 如果時間到了，或開啟了穿越密技
             if(now >= l.unlockDate || testing) {
                 const letterDiv = document.createElement('div');
-                letterDiv.style.cssText = 'padding:20px; background:rgba(255,255,255,0.03); border-left:2px solid var(--gold); border-radius:0 4px 4px 0; margin-bottom:16px; font-size:15px; color:var(--fog); line-height:2; box-shadow: 0 4px 15px rgba(0,0,0,0.3);';
+                letterDiv.className = 'future-letter';
 
                 const dateSpan = document.createElement('span');
-                dateSpan.style.cssText = 'font-size:11px; color:var(--gold); display:block; margin-bottom:12px; letter-spacing:3px; font-weight:bold;';
-                dateSpan.textContent = `✉️ 來自 ${new Date(l.createdAt).toLocaleDateString()} 的信`;
+                dateSpan.className = 'future-letter-date';
+                dateSpan.textContent = `來自 ${new Date(l.createdAt).toLocaleDateString()} 的信`;
 
                 const contentDiv = document.createElement('div');
-                contentDiv.style.whiteSpace = 'pre-wrap';
+                contentDiv.className = 'future-letter-content';
                 contentDiv.textContent = l.content;
 
                 letterDiv.appendChild(dateSpan);

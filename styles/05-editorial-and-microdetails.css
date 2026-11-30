@@ -44,9 +44,7 @@
 .e-msg,
 .shard,
 .sand-msg,
-.warmth-item,
-.j-card,
-.g-card {
+.warmth-item {
     padding: 24px !important;
 }
 
@@ -91,8 +89,6 @@ body {
 .shard-healed-tag,
 .sand-timer-label,
 .sand-time-left,
-.j-label,
-.g-label,
 .char-count,
 [id$="-char"]:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     font-family: 'Cormorant Garamond', 'Noto Sans TC', sans-serif !important;
@@ -103,17 +99,14 @@ body {
     color: rgba(232,230,225,0.38) !important;
 }
 .p-step-label,
-.h-timeline-title,
-.t-panel-title,
-.sync-title {
+.t-panel-title {
     font-size: 13px !important;
     font-weight: 500 !important;
     line-height: 1.6 !important;
     letter-spacing: 0.22em !important;
 }
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.action-btn,
-.sync-btn-small {
+.action-btn:not(:where(.reading-surface, .reading-surface *)) {
     font-family: 'Noto Sans TC', sans-serif !important;
     font-size: 12px !important;
     font-weight: 400 !important;
@@ -138,11 +131,7 @@ body {
 .a-warning-mask,
 .t-panel,
 .t-send-panel,
-.j-card,
-.g-card,
-.sync-box,
-.lighthouse,
-.action-btn,
+.action-btn:not(:where(.reading-surface, .reading-surface *)),
 .wrapped-card,
 .close-modal-btn,
 .toast {
@@ -151,8 +140,7 @@ body {
 .e-msg,
 .shard,
 .sand-msg,
-.warmth-item,
-.home-quote {
+.warmth-item {
     border-radius: 0 !important;
 }
 .e-msg,
@@ -166,7 +154,6 @@ body {
 }
 .t-panel,
 .t-send-panel,
-.sync-box,
 .onboarding-box,
 .wrapped-card {
     border: 1px solid rgba(232,230,225,0.08) !important;
@@ -174,7 +161,6 @@ body {
     box-shadow: none !important;
 }
 .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.sync-input,
 textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     border: none !important;
     border-bottom: 1px solid rgba(232,230,225,0.14) !important;
@@ -184,9 +170,8 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
 
 /* 04 — 沈靜一致的 UI 動態 */
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.action-btn,
+.action-btn:not(:where(.reading-surface, .reading-surface *)),
 .ob-btn,
-.sync-btn-small,
 .e-mode-btn,
 .e-tool-btn,
 .echo-btn,
@@ -201,9 +186,7 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
 .e-msg,
 .shard,
 .sand-msg,
-.warmth-item,
-.j-card,
-.g-card {
+.warmth-item {
     transition:
         border-color 400ms ease,
         background-color 400ms ease,
@@ -213,16 +196,14 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
 .e-msg:hover,
 .shard:hover,
 .sand-msg:hover,
-.warmth-item:hover,
-.j-card:hover,
-.g-card:hover {
+.warmth-item:hover {
     transform: translateY(-1px) !important;
     border-color: rgba(var(--room-accent),0.48) !important;
     background: rgba(var(--room-accent),0.025) !important;
     box-shadow: none !important;
 }
 .send-btn:hover:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.action-btn:hover {
+.action-btn:hover:not(:where(.reading-surface, .reading-surface *)) {
     transform: translateY(-1px) !important;
     box-shadow: 0 8px 32px rgba(0,0,0,0.18) !important;
 }
@@ -262,32 +243,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
 }
 
 /* H：全網、個人足跡與同步各自成章 */
-#room-h .h-journey {
-    margin-top: 80px !important;
-}
-#room-h .h-timeline-title {
-    margin-top: 96px !important;
-    margin-bottom: 32px !important;
-}
-#room-h .h-timeline-title:first-child {
-    margin-top: 0 !important;
-}
-#room-h .global-summary,
-#room-h .journey-summary {
-    gap: 24px !important;
-    margin-bottom: 96px !important;
-}
-#room-h .sync-box {
-    margin: 96px 0 !important;
-    padding: 40px !important;
-}
-#room-h .sync-actions {
-    gap: 16px !important;
-    margin-top: 32px !important;
-}
-#room-h .h-timeline {
-    margin-top: 96px !important;
-}
 
 /* 手機：保留章節感，不犧牲可用性 */
 @media (max-width: 768px) {
@@ -300,23 +255,7 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     .desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
         margin-bottom: 48px !important;
     }
-    #room-h .global-summary,
-    #room-h .journey-summary {
-        gap: 16px !important;
-        margin-bottom: 64px !important;
-    }
-    #room-h .sync-box {
-        margin: 64px 0 !important;
-        padding: 24px !important;
-    }
-    #room-h .sync-actions {
-        align-items: stretch !important;
-        flex-direction: column !important;
-    }
-    #room-h .sync-input,
-    #room-h .sync-btn-small {
-        width: 100% !important;
-    }
+
 }
 
 /* 尊重降低動態偏好 */
@@ -332,25 +271,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
 }
 
 /* H 房間五組數據：避免桌面形成四加一的孤立卡片 */
-@media (min-width: 1025px) {
-    #room-h .global-summary,
-    #room-h .journey-summary {
-        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-        max-width: 1040px !important;
-    }
-}
-@media (min-width: 769px) and (max-width: 1024px) {
-    #room-h .global-summary,
-    #room-h .journey-summary {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    }
-}
-@media (max-width: 768px) {
-    #room-h .global-summary,
-    #room-h .journey-summary {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-}
 
 /* ===== EMPATH CINEMATIC INTERACTION SYSTEM ===== */
 /* 1 — 房間內容依序展開 */

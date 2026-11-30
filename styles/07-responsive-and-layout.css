@@ -24,11 +24,7 @@
 .desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .t-layout,
 .t-panel,
-.t-send-panel,
-.h-journey,
-.sync-box,
-.lighthouse,
-.share-action-box {width:100%!important;max-width:100%!important;min-width:0!important}
+.t-send-panel {width:100%!important;max-width:100%!important;min-width:0!important}
   .room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;overflow:visible!important}
   .room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)) {max-width:100%!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.15!important}
   .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {max-width:100%!important;overflow-wrap:anywhere!important}
@@ -62,9 +58,9 @@ select {font-size:16px!important}
   #room-t .warmth-item{max-width:100%!important;overflow-wrap:anywhere!important}
   #room-t .t-load-more{width:100%;min-width:0;min-height:48px}
 
-  #room-h #g-summary,#room-h .visitor-card,#room-h .h-timeline,#room-h .home-quote{width:100%!important;max-width:100%!important}
-  #room-h .sync-box{padding:24px 18px!important}
-  #room-h .sync-actions,#room-h .share-action-box{flex-wrap:wrap!important}
+  #room-h #g-summary,
+#room-h .visitor-card {width:100%!important;max-width:100%!important}
+
   #room-h .action-btn{width:100%!important;min-width:0!important}
 
   .share-modal,#share-modal,#global-pulse-overlay,#silence-overlay,#breathe-overlay,.empath-entry-overlay,.empath-room-ritual,.lux-room-curtain{height:var(--empath-vh)!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding-top:var(--empath-safe-top)!important;padding-bottom:var(--empath-safe-bottom)!important}
@@ -149,14 +145,6 @@ select {font-size:16px!important}
    region on a transformed/filter compositing layer makes iOS WebKit retain the
    old paint bounds, so the newly revealed content can exist without rendering. */
 
-#room-h .h-journey.aw-stage,
-#room-h .h-journey.aw-stage.aw-in {
-  opacity: 1 !important;
-  transform: none !important;
-  filter: none !important;
-  transition: none !important;
-  will-change: auto !important;
-}
 .h-detail-panel[hidden] {
   display: none !important;
 }
@@ -169,7 +157,7 @@ select {font-size:16px!important}
   to { opacity: 1; transform: none; }
 }
 .h-details-toggle,
-#timeline-toggle-btn {
+#timeline-toggle-btn:not(:where(.reading-surface, .reading-surface *)) {
   min-height: 48px !important;
   touch-action: manipulation;
 }
@@ -281,8 +269,7 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .e-msg,
 .sand-msg,
 .warmth-item,
-.shard-text,
-.sync-box p {
+.shard-text {
   line-height: 1.9 !important;
 }
 
@@ -299,11 +286,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 #room-h .h-detail-panel {
   max-width: 1040px;
   margin-inline: auto;
-}
-
-#room-h .h-secondary-summary .g-card,
-#room-h #h-summary .j-card {
-  min-width: 0;
 }
 
 @media (max-width: 900px) {
@@ -364,13 +346,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
     padding-top: 40px !important;
   }
 
-  #room-h .h-timeline-title {
-    margin-top: 64px !important;
-    margin-bottom: 24px !important;
-    line-height: 1.7 !important;
-    letter-spacing: .22em !important;
-  }
-
   #room-h .h-secondary-summary,
   #room-h #h-summary {
     grid-template-columns: repeat(2,minmax(0,1fr)) !important;
@@ -378,37 +353,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
     margin-bottom: 56px !important;
   }
 
-  #room-h #h-summary .j-card:last-child {
-    grid-column: 1 / -1;
-  }
-
-  #room-h .h-secondary-summary .g-card,
-  #room-h #h-summary .j-card {
-    min-height: 142px !important;
-    padding: 22px 12px !important;
-  }
-
-  #room-h .sync-box {
-    margin: 52px 0 !important;
-  }
-
-  #room-h .home-quote {
-    margin: 64px auto 48px !important;
-    padding: 40px 16px !important;
-  }
-
-  #room-h .h-timeline {
-    margin-top: 64px !important;
-  }
-
-  #room-h .lighthouse {
-    margin: 56px auto !important;
-  }
-
-  #room-h .share-action-box {
-    gap: 12px !important;
-    margin-top: 40px !important;
-  }
 }
 
 @media (max-width: 480px) {
@@ -421,18 +365,12 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
     min-height: 190px !important;
   }
 
-  #room-h #g-summary .visitor-card .g-num,
-  #room-h #g-summary .visitor-card .g-num.lux-counter {
-    min-height: 84px !important;
-    font-size: clamp(58px,20vw,82px) !important;
-  }
 }
 
 /* EMPATH v15 · semantic controls, focus and support notice */
 #creator-btn:not(:where(.home-surface, .home-surface *)),
 #fortune-spark,
 #breathe-btn,
-.lighthouse-flame,
 .footer-privacy-btn:not(:where(.home-surface, .home-surface *)),
 .hsp-tooltip-close:not(:where(.home-surface, .home-surface *)),
 .lang-option:not(:where(.home-surface, .home-surface *)) {
@@ -444,7 +382,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 #creator-btn:not(:where(.home-surface, .home-surface *)),
 #fortune-spark,
 #breathe-btn,
-.lighthouse-flame,
 .footer-privacy-btn:not(:where(.home-surface, .home-surface *)),
 .hsp-tooltip-close:not(:where(.home-surface, .home-surface *)) {
   border: 0;
@@ -459,12 +396,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
   height: 44px;
   padding: 0;
   border-radius: 50%;
-}
-
-.lighthouse-flame {
-  width: auto;
-  margin-inline: auto;
-  padding: 4px 10px;
 }
 
 .footer-privacy-btn:not(:where(.home-surface, .home-surface *)) {
@@ -501,23 +432,7 @@ html.empath-home-page .csslight-ribbon {
   display: none !important;
 }
 
-.h-long-term-head {
-  margin: 16px 0 54px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid rgba(255,255,255,.1);
-}
-.h-long-term-head p { margin: 0 0 14px; color: rgba(201,168,76,.55); font: 11px 'Cormorant Garamond',serif; letter-spacing: .32em; }
-.h-long-term-head h3 { margin: 0 0 15px; color: rgba(242,232,217,.92); font: 400 clamp(28px,4vw,44px)/1.2 'Noto Serif TC',serif; letter-spacing: .08em; }
-.h-long-term-head span { color: rgba(232,230,225,.44); font: 13px/1.9 'Noto Serif TC',serif; letter-spacing: .06em; }
-
-#emotion-week:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-#emotion-year,
-#h-long-term { scroll-margin-top: 110px; }
-
-@media (max-width: 700px) {
-
-  .h-long-term-head { margin-bottom: 38px; }
-}
+#emotion-week:not(:where(.reading-room, .reading-surface, .reading-surface *)) { scroll-margin-top: 110px; }
 
 :where(button, a, input, textarea, select, [tabindex]):focus-visible:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
   outline: 2px solid var(--gold);

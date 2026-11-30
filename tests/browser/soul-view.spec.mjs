@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 async function mount(page) {
-  await page.route('**/soul-view-fixture.html', route => route.fulfill({contentType:'text/html',body:'<!doctype html><div id="h-events"></div><div id="unlocked-letters"></div>'}));
+  await page.route('**/soul-view-fixture.html', route => route.fulfill({contentType:'text/html',body:'<!doctype html><link rel="stylesheet" href="/styles.css"><div id="h-events"></div><div id="unlocked-letters"></div>'}));
   await page.goto('/soul-view-fixture.html');
   await page.evaluate(async () => {
     const { createSoulView } = await import('/soul-view.mjs');

@@ -1,6 +1,6 @@
 /* Homepage, phase one. Legacy room rules deliberately exclude .home-surface.
    One component definition, then responsive/state changes; no cascade overrides. */
-html.empath-home-page {
+html.empath-home-page, nav.room-navigation {
   --home-paper: #F2E8D9;
   --home-muted: #B6C2CE;
   --home-line: #526273;

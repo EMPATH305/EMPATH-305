@@ -70,7 +70,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Noto+Serif+TC:wght@300;400;700&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=24.0.0">
+<link rel="stylesheet" href="styles.css?v=24.3.0">
 <script>
 /* EMPATH CONCEPTUAL ENTRY · paint guard */
 try {
@@ -249,7 +249,7 @@ try {
   <div class="fortune-hint" data-zh="點擊畫面任何一處關閉" data-en="Click anywhere to close">點擊畫面任何一處關閉</div>
 </div>
 
-<nav aria-label="主要導覽">
+<nav class="home-surface room-navigation" aria-label="主要導覽">
   <a href="#hero" class="nav-logo">EMPATH</a>
   <button class="hamburger" id="hamburger-btn" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="nav-menu" onclick="window.toggleMobileNav()">
       <span></span><span></span><span></span>
@@ -269,17 +269,17 @@ try {
       <div class="nav-controls" id="nav-controls">
         <!-- 新增這顆聲音按鈕 -->
 <button type="button" class="func-btn audio-btn" id="audio-btn" onclick="window.toggleAudio()">
-  🔇<span class="audio-text" data-zh=" 聲音" data-en=" Audio" data-ja=" 音声" data-es=" Audio" data-fr=" Audio" data-de=" Audio" data-zh-cn=" 声音"> 聲音</span>
+  <span aria-hidden="true" class="home-control-glyph">音</span><span class="audio-text" data-zh=" 聲音" data-en=" Audio" data-ja=" 音声" data-es=" Audio" data-fr=" Audio" data-de=" Audio" data-zh-cn=" 声音"> 聲音</span>
 </button>
         <div class="hsp-tooltip-wrap">
-          <button type="button" class="func-btn hsp-toggle-btn" id="hsp-btn" onclick="window.toggleHSP()">👁️<span class="hsp-text" data-zh=" 降噪" data-en=" Calm" data-ja=" 静寂" data-es=" Calma" data-fr=" Calme" data-de=" Ruhe" data-zh-cn=" 降噪"> 降噪</span></button>
+          <button type="button" class="func-btn hsp-toggle-btn" id="hsp-btn" onclick="window.toggleHSP()"><span aria-hidden="true" class="home-control-glyph">靜</span><span class="hsp-text" data-zh=" 降噪" data-en=" Calm" data-ja=" 静寂" data-es=" Calma" data-fr=" Calme" data-de=" Ruhe" data-zh-cn=" 降噪"> 降噪</span></button>
           <div class="hsp-first-visit-tooltip" id="hsp-tooltip">
               <span data-zh="給高感官敏感者的靜心模式" data-en="Calm Mode for Highly Sensitive Persons" data-ja="HSPのための静寂モード" data-es="Modo Calma para Personas Altamente Sensibles" data-fr="Mode Calme pour personnes hypersensibles" data-de="Ruhemodus für hochsensible Personen" data-zh-cn="给高感官敏感者的静心模式">給高感官敏感者的靜心模式</span>
               <button type="button" class="hsp-tooltip-close" aria-label="關閉說明" onclick="this.parentElement.classList.remove('show')">×</button>
           </div>
         </div>
         <div class="lang-dropdown-wrapper">
-            <button type="button" class="func-btn lang-select-btn" id="lang-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-dropdown-list" onclick="window.toggleLangDropdown()">🌐 <span id="current-lang-display">繁體中文</span></button>
+            <button type="button" class="func-btn lang-select-btn" id="lang-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-dropdown-list" onclick="window.toggleLangDropdown()"><span aria-hidden="true" class="home-control-glyph">語</span> <span id="current-lang-display">繁體中文</span></button>
             <div class="lang-dropdown-list" id="lang-dropdown-list" role="listbox" aria-label="選擇語言">
                 <button type="button" class="lang-option active-lang" role="option" aria-selected="true" data-lang="zh" onclick="window.switchLang('zh')">繁體中文</button>
                 <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="zh-cn" onclick="window.switchLang('zh-cn')">简体中文</button>
@@ -463,7 +463,7 @@ try {
 
 
 <script defer src="collective-calendar.js?v=21.1.0"></script>
-<script src="interactions.js?v=20.5"></script>
+<script src="interactions.js?v=24.3.0"></script>
 <script src="room-router.js?v=20.5"></script>
 <script type="module" src="private-weather.mjs?v=24.0.0"></script>
 

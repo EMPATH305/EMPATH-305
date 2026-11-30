@@ -93,7 +93,7 @@ body.empath-page-leaving { opacity: 0; }
 }
 :focus-visible:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) { outline: 2px solid var(--gold) !important; outline-offset: 4px; border-radius: 4px; }
 textarea:focus-visible:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-input:focus-visible { outline: none !important; }
+input:focus-visible:not(:where(.reading-surface, .reading-surface *)) { outline: none !important; }
 
 /* 放大 Room M 星空版面 */
 
@@ -318,14 +318,21 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 }
 .room .send-btn:hover:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {transform:translateX(130%);}
 
-.e-msg,.sand-msg,.warmth-item,.shard,.j-card,.g-card,.t-send-panel,.sync-panel{
+.e-msg,
+.sand-msg,
+.warmth-item,
+.shard,
+.t-send-panel {
   border-color:rgba(255,255,255,.085)!important;
   background:linear-gradient(145deg,rgba(255,255,255,.042),rgba(255,255,255,.014))!important;
   box-shadow:0 16px 45px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.024);
   backdrop-filter:blur(8px);
   transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s ease,box-shadow .45s ease,background .45s ease;
 }
-.e-msg:hover,.sand-msg:hover,.warmth-item:hover,.shard:hover,.j-card:hover,.g-card:hover{
+.e-msg:hover,
+.sand-msg:hover,
+.warmth-item:hover,
+.shard:hover {
   transform:translateY(-3px);
   border-color:rgba(var(--room-accent),.32)!important;
   box-shadow:0 24px 58px rgba(0,0,0,.25),0 0 28px rgba(var(--room-accent),.045);
