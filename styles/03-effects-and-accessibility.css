@@ -103,12 +103,7 @@
 }
 
 @media(max-width:768px){
-  nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px 20px; } .nav-logo:not(:where(.home-surface, .home-surface *)) { font-size: 22px; } .hamburger:not(:where(.home-surface, .home-surface *)) { display: flex; }
-  .nav-menu:not(:where(.home-surface, .home-surface *)) { position: absolute; top: 100%; left: 0; right: 0; background: #03070a; flex-direction: column; padding: 24px; gap: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.8); transform: translateY(-150%); opacity: 0; pointer-events: none; }
-  .nav-menu.show:not(:where(.home-surface, .home-surface *)) { transform: translateY(0); opacity: 1; pointer-events: auto; }
-  .nav-letters:not(:where(.home-surface, .home-surface *)) { flex-wrap: wrap; justify-content: center; width: 100%; gap: 12px; } .nav-controls:not(:where(.home-surface, .home-surface *)) { justify-content: center; width: 100%; }
-  .hsp-first-visit-tooltip:not(:where(.home-surface, .home-surface *)) { right: 50%; transform: translateX(50%); top: 56px; font-size:12px; padding: 12px 30px 12px 16px;}
-  .hsp-first-visit-tooltip:not(:where(.home-surface, .home-surface *))::before { right: 50%; transform: translateX(50%) rotate(45deg); }
+  nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px 20px; }
 
   .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 120px 20px 60px; } .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) { font-size: 80px; top: 80px; right: 16px; }
   .t-layout, .kintsugi-board { grid-template-columns: 1fr; }
@@ -120,13 +115,12 @@
   .star-tooltip::before { content: ''; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 40px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; }
   .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) { background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.35); }
   .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.action-btn { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4); box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+.action-btn:not(:where(.reading-surface, .reading-surface *)) { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4); box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
 
   .shard { background: rgba(0,0,0,0.45); border: 1px solid rgba(201,168,76,0.45); box-shadow: 0 6px 15px rgba(0,0,0,0.4); }
   .send-btn:active:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.action-btn:active,
-.shard:active,
-.nav-letter:active:not(:where(.home-surface, .home-surface *)) { transform: scale(0.95) !important; background: rgba(255,255,255,0.15) !important; box-shadow: none !important; transition: all 0.1s !important; }
+.action-btn:active:not(:where(.reading-surface, .reading-surface *)),
+.shard:active { transform: scale(0.95) !important; background: rgba(255,255,255,0.15) !important; box-shadow: none !important; transition: all 0.1s !important; }
   #btt-btn { bottom: 20px; right: 20px; width: 44px; height: 44px; font-size: 18px; }
 }
 @media(max-width:480px){
@@ -190,10 +184,7 @@ body.dawn-mode {
 }
 
 /* 🎂 3. 週年紀念日專屬特效 */
-body.anniversary-mode #room-h .g-num {
-    color: #fff !important;
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8) !important;
-}
+
 body.anniversary-mode .sand-timer-fill {
     /* 沙畫的消散條在生日這天變成閃耀的金色 */
     background: repeating-linear-gradient(90deg, var(--gold), var(--gold) 2px, transparent 2px, transparent 4px) !important;
@@ -236,16 +227,14 @@ body.anniversary-mode .sand-timer-fill {
 
 /* 強制覆寫手機版舊有的方塊輸入框，保持底線極簡美學 */
 @media(max-width: 768px) {
-    .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.sync-input {
+    .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
         background: transparent !important;
         border: none !important;
         border-bottom: 1px solid rgba(255,255,255,0.35) !important;
         box-shadow: none !important;
         border-radius: 0 !important;
     }
-    .input-area:focus:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.sync-input:focus {
+    .input-area:focus:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
         border-bottom-color: var(--gold) !important;
         background: rgba(255,255,255,0.02) !important;
     }
@@ -255,22 +244,12 @@ body.anniversary-mode .sand-timer-fill {
 
 .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px 24px; }
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.action-btn { padding: 16px 32px; }
+.action-btn:not(:where(.reading-surface, .reading-surface *)) { padding: 16px 32px; }
 .ob-btn { padding: 16px 24px; }
 .e-msg, .sand-msg { padding: 24px 32px; }
 .warmth-item { padding: 24px; }
-.j-card, .g-card { padding: 24px 16px; }
-.home-quote { padding: 48px; }
 
 /* 讓靈魂鑰匙的輸入框也跟著一起極簡化 */
-.sync-input {
-    background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.35);
-    color: var(--white); padding: 8px 16px; font-size: 14px; outline: none; letter-spacing: 2px;
-    border-radius: 0; transition: border-color 0.3s;
-}
-.sync-input:focus {
-    border-color: var(--gold); box-shadow: 0 8px 15px -8px rgba(201,168,76,0.15);
-}
 
 /* ===== ♿ 無障礙與行動端防護網 ===== */
 /* Room A 手機版按鈕垂直排列，加高觸控面積防誤觸 */
@@ -305,12 +284,6 @@ body.anniversary-mode .sand-timer-fill {
 :where(#creator-btn, #fortune-spark, #breathe-btn):not(:where(.home-surface, .home-surface *)) {
   min-width: 44px !important;
   min-height: 44px !important;
-}
-
-:where(.room-back-lobby, .nav-utility-toggle, .footer-privacy-btn, footer a):not(:where(.home-surface, .home-surface *)) {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
 }
 
 .crisis-region-field {

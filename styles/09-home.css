@@ -1,6 +1,6 @@
 /* Homepage, phase one. Legacy room rules deliberately exclude .home-surface.
    One component definition, then responsive/state changes; no cascade overrides. */
-html.empath-home-page {
+html.empath-home-page, nav.room-navigation {
   --home-paper: #F2E8D9;
   --home-muted: #B6C2CE;
   --home-line: #526273;
@@ -70,6 +70,9 @@ nav.home-surface {
   border-bottom: 1px solid var(--home-line);
 }
 .home-surface .nav-logo { margin-right: auto; font-size: 20px; font-weight: 700; }
+.home-surface .room-nav-origin { display: flex; align-items: center; gap: var(--home-s3); min-width: 0; }
+.home-surface .room-back-lobby { display: inline-flex; align-items: center; gap: var(--home-s1); min-height: 44px; color: var(--home-muted); font-size: var(--home-xs); white-space: nowrap; }
+.home-surface .room-back-lobby:hover { color: var(--home-paper); }
 .home-surface .nav-menu { display: flex; align-items: center; gap: var(--home-s4); position: relative; }
 .home-surface .nav-letters { display: flex; gap: var(--home-s1); }
 .home-surface .nav-letter {

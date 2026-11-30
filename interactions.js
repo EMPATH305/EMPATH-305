@@ -129,7 +129,7 @@
 
   // Keep backend-owned audio behavior intact; normalize only its decorative icon.
   function setupHomePresentation() {
-    if (!document.documentElement.classList.contains('empath-home-page')) return;
+    if (!document.querySelector('nav.home-surface')) return;
     const warmthDoor = document.querySelector('.home-surface .door-btn[data-d="T"]');
     if (warmthDoor) {
       // Retain the return-echo cue as a colored rule, without backend glow styles.
@@ -163,6 +163,24 @@
     }
   }
 
+  function setupArchivePresentation() {
+    const archive = document.getElementById('h-long-term');
+    if (!archive) return;
+    const normalize = () => {
+      for (const element of archive.querySelectorAll('#weather-text, .share-action-box [data-zh]')) {
+        for (const node of element.childNodes) {
+          if (node.nodeType !== Node.TEXT_NODE) continue;
+          const clean = node.textContent.replace(/[✦🌧🌌]\uFE0F?/gu, '').trim();
+          if (clean !== node.textContent) node.textContent = clean;
+        }
+      }
+      // Firebase chooses the weather state; this surface supplies its visual dot.
+      document.getElementById('weather-dot')?.style.removeProperty('background');
+    };
+    normalize();
+    new MutationObserver(normalize).observe(archive, { childList: true, characterData: true, subtree: true });
+  }
+
   function setupReadingNotes() {
     const room = document.querySelector('.reading-room');
     const description = room?.querySelector('.desc-wrap');
@@ -191,6 +209,7 @@
     setupNoise();
     setupHomePresentation();
     setupReadingNotes();
+    setupArchivePresentation();
     setupRoomStages();
     setupHeroParallax();
     setupMagneticButtons();
@@ -1167,9 +1186,9 @@ document.addEventListener('click', function(event) {
   const panel = document.getElementById('nav-controls');
   const trigger = document.getElementById('nav-utility-toggle');
   if (!panel || !trigger || !panel.classList.contains('is-open')) return;
-  // Homepage audio replaces its icon during the click; the original target can
+  // Shared navigation audio replaces its icon during the click; the original target can
   // already be detached. The dispatch path still records the containing panel.
-  const homePanelClick = document.documentElement.classList.contains('empath-home-page')
+  const homePanelClick = Boolean(panel.closest('.home-surface'))
     && event.composedPath().includes(panel);
   if (!homePanelClick && !panel.contains(event.target) && !trigger.contains(event.target)) window.toggleUtilityPanel(false);
 });

@@ -6,10 +6,6 @@
   *,*::before,*::after{box-sizing:border-box}
 
   nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {padding-left:max(18px,var(--empath-safe-left))!important;padding-right:max(18px,var(--empath-safe-right))!important;padding-top:max(10px,var(--empath-safe-top))!important}
-  .nav-menu:not(:where(.home-surface, .home-surface *)) {max-height:calc(var(--empath-vh) - 64px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding-bottom:calc(24px + var(--empath-safe-bottom))!important}
-  .nav-menu:not(:where(.home-surface, .home-surface *)),
-.nav-letters:not(:where(.home-surface, .home-surface *)),
-.nav-controls:not(:where(.home-surface, .home-surface *)) {max-width:100%!important;min-width:0!important}
 
   .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;overflow-x:clip!important}
 
@@ -24,11 +20,7 @@
 .desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .t-layout,
 .t-panel,
-.t-send-panel,
-.h-journey,
-.sync-box,
-.lighthouse,
-.share-action-box {width:100%!important;max-width:100%!important;min-width:0!important}
+.t-send-panel {width:100%!important;max-width:100%!important;min-width:0!important}
   .room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;overflow:visible!important}
   .room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)) {max-width:100%!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.15!important}
   .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {max-width:100%!important;overflow-wrap:anywhere!important}
@@ -62,9 +54,8 @@ select {font-size:16px!important}
   #room-t .warmth-item{max-width:100%!important;overflow-wrap:anywhere!important}
   #room-t .t-load-more{width:100%;min-width:0;min-height:48px}
 
-  #room-h #g-summary,#room-h .visitor-card,#room-h .h-timeline,#room-h .home-quote{width:100%!important;max-width:100%!important}
-  #room-h .sync-box{padding:24px 18px!important}
-  #room-h .sync-actions,#room-h .share-action-box{flex-wrap:wrap!important}
+  #room-h .visitor-card {width:100%!important;max-width:100%!important}
+
   #room-h .action-btn{width:100%!important;min-width:0!important}
 
   .share-modal,#share-modal,#global-pulse-overlay,#silence-overlay,#breathe-overlay,.empath-entry-overlay,.empath-room-ritual,.lux-room-curtain{height:var(--empath-vh)!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding-top:var(--empath-safe-top)!important;padding-bottom:var(--empath-safe-bottom)!important}
@@ -84,7 +75,7 @@ select {font-size:16px!important}
   #room-p>.step-wrapper:has(#p-input){padding-left:0!important}
   #room-a .a-warning-mask{padding:32px 18px!important}
   #room-t .t-panel,#room-t .t-send-panel{padding-left:0!important;padding-right:0!important}
-  #room-h #g-summary .visitor-card{padding-left:12px!important;padding-right:12px!important}
+
   .empath-entry-question,.empath-room-ritual-line{max-width:calc(100vw - 28px)!important;padding-left:8px!important;padding-right:8px!important;overflow-wrap:anywhere!important}
 }
 
@@ -99,36 +90,6 @@ select {font-size:16px!important}
     background:rgba(2,7,11,.94)!important;border-bottom:1px solid rgba(255,255,255,.07)!important;
     backdrop-filter:blur(18px) saturate(110%)!important;-webkit-backdrop-filter:blur(18px) saturate(110%)!important;
   }
-  .nav-logo:not(:where(.home-surface, .home-surface *)) {font-size:18px!important;line-height:1!important;letter-spacing:5px!important;white-space:nowrap!important}
-  .hamburger:not(:where(.home-surface, .home-surface *)) {width:44px!important;height:44px!important;padding:10px 8px!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;flex-shrink:0!important}
-  .hamburger span:not(:where(.home-surface, .home-surface *)) {width:28px!important;height:1px!important;flex:none!important}
-
-  .nav-menu:not(:where(.home-surface, .home-surface *)) {
-    position:fixed!important;top:calc(64px + var(--empath-safe-top))!important;right:0!important;bottom:auto!important;left:0!important;
-    width:100vw!important;height:calc(var(--empath-vh) - 64px - var(--empath-safe-top))!important;
-    max-width:none!important;max-height:none!important;margin:0!important;
-    padding:34px max(22px,var(--empath-safe-right)) calc(34px + var(--empath-safe-bottom)) max(22px,var(--empath-safe-left))!important;
-    display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:30px!important;
-    overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
-    background:rgba(2,7,11,.985)!important;border:0!important;border-top:1px solid rgba(255,255,255,.06)!important;
-    opacity:0!important;visibility:hidden!important;pointer-events:none!important;
-    transform:translate3d(0,-18px,0)!important;
-    transition:opacity .3s ease,transform .45s cubic-bezier(.23,1,.32,1),visibility 0s linear .45s!important;
-  }
-  .nav-menu.show:not(:where(.home-surface, .home-surface *)) {
-    opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;
-    transition:opacity .3s ease,transform .45s cubic-bezier(.23,1,.32,1),visibility 0s!important;
-  }
-  .nav-letters:not(:where(.home-surface, .home-surface *)) {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
-  .nav-letter:not(:where(.home-surface, .home-surface *)) {width:100%!important;height:58px!important;border:1px solid rgba(255,255,255,.09)!important;font-size:17px!important;background:rgba(255,255,255,.018)!important}
-  .nav-letter:not(:where(.home-surface, .home-surface *))::after {left:30%!important;right:30%!important;bottom:8px!important}
-  .nav-controls:not(:where(.home-surface, .home-surface *)) {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
-  .nav-controls>*:not(:where(.home-surface, .home-surface *)) {width:100%!important;min-width:0!important}
-  .nav-controls .func-btn:not(:where(.home-surface, .home-surface *)) {width:100%!important;height:48px!important;padding:0 10px!important;border-radius:2px!important;font-size:11px!important;white-space:normal!important}
-  .lang-dropdown-wrapper:not(:where(.home-surface, .home-surface *)) {grid-column:1/-1!important;width:100%!important}
-  .lang-dropdown-wrapper>.func-btn:not(:where(.home-surface, .home-surface *)) {width:100%!important}
-  .lang-dropdown-list:not(:where(.home-surface, .home-surface *)) {position:static!important;width:100%!important;max-height:240px!important;margin-top:8px!important;overflow-y:auto!important;box-shadow:none!important}
-  .hsp-first-visit-tooltip:not(:where(.home-surface, .home-surface *)) {display:none!important}
 
   a[title="CSS Light"]{
     top:calc(72px + var(--empath-safe-top))!important;right:6px!important;bottom:auto!important;left:auto!important;
@@ -137,44 +98,18 @@ select {font-size:16px!important}
   }
 }
 
-@media(max-width:390px){
-  .nav-menu:not(:where(.home-surface, .home-surface *)) {padding-left:18px!important;padding-right:18px!important}
-  .nav-controls:not(:where(.home-surface, .home-surface *)) {grid-template-columns:1fr!important}
-  .lang-dropdown-wrapper:not(:where(.home-surface, .home-surface *)) {grid-column:auto!important}
-
-}
-
 /* ===== INTERACTION RELIABILITY · journey, skip, native pointer ===== */
 /* Room H expands after it has entered the viewport. Keeping that large, dynamic
    region on a transformed/filter compositing layer makes iOS WebKit retain the
    old paint bounds, so the newly revealed content can exist without rendering. */
 
-#room-h .h-journey.aw-stage,
-#room-h .h-journey.aw-stage.aw-in {
-  opacity: 1 !important;
-  transform: none !important;
-  filter: none !important;
-  transition: none !important;
-  will-change: auto !important;
-}
-.h-detail-panel[hidden] {
-  display: none !important;
-}
-.h-detail-panel.is-open:not([hidden]) {
-  display: block !important;
-  animation: hDetailReveal .45s cubic-bezier(.23,1,.32,1) both;
-}
 @keyframes hDetailReveal {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
-.h-details-toggle,
-#timeline-toggle-btn {
+#timeline-toggle-btn:not(:where(.reading-surface, .reading-surface *)) {
   min-height: 48px !important;
   touch-action: manipulation;
-}
-.h-detail-panel {
-  scroll-margin-top: 88px;
 }
 
 /* The intro exit is a primary control, not decorative microcopy. */
@@ -229,9 +164,6 @@ select {font-size:16px!important}
   html.aw-custom-cursor [contenteditable="true"] { cursor: text !important; }
   #cursor-glow { display: none !important; }
 }
-@media(prefers-reduced-motion:reduce) {
-  .h-detail-panel.is-open:not([hidden]) { animation: none !important; }
-}
 
 /* ===== ACCESSIBILITY LANDMARKS ===== */
 .skip-link {
@@ -281,8 +213,7 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .e-msg,
 .sand-msg,
 .warmth-item,
-.shard-text,
-.sync-box p {
+.shard-text {
   line-height: 1.9 !important;
 }
 
@@ -294,16 +225,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 #room-t .warmth-item,
 #room-a .sand-msg {
   text-wrap: pretty;
-}
-
-#room-h .h-detail-panel {
-  max-width: 1040px;
-  margin-inline: auto;
-}
-
-#room-h .h-secondary-summary .g-card,
-#room-h #h-summary .j-card {
-  min-width: 0;
 }
 
 @media (max-width: 900px) {
@@ -360,55 +281,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
     margin-bottom: 64px !important;
   }
 
-  #room-h .h-detail-panel {
-    padding-top: 40px !important;
-  }
-
-  #room-h .h-timeline-title {
-    margin-top: 64px !important;
-    margin-bottom: 24px !important;
-    line-height: 1.7 !important;
-    letter-spacing: .22em !important;
-  }
-
-  #room-h .h-secondary-summary,
-  #room-h #h-summary {
-    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
-    gap: 12px !important;
-    margin-bottom: 56px !important;
-  }
-
-  #room-h #h-summary .j-card:last-child {
-    grid-column: 1 / -1;
-  }
-
-  #room-h .h-secondary-summary .g-card,
-  #room-h #h-summary .j-card {
-    min-height: 142px !important;
-    padding: 22px 12px !important;
-  }
-
-  #room-h .sync-box {
-    margin: 52px 0 !important;
-  }
-
-  #room-h .home-quote {
-    margin: 64px auto 48px !important;
-    padding: 40px 16px !important;
-  }
-
-  #room-h .h-timeline {
-    margin-top: 64px !important;
-  }
-
-  #room-h .lighthouse {
-    margin: 56px auto !important;
-  }
-
-  #room-h .share-action-box {
-    gap: 12px !important;
-    margin-top: 40px !important;
-  }
 }
 
 @media (max-width: 480px) {
@@ -417,25 +289,13 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
     font-size: clamp(32px,10vw,40px) !important;
   }
 
-  #room-h #g-summary .visitor-card {
-    min-height: 190px !important;
-  }
-
-  #room-h #g-summary .visitor-card .g-num,
-  #room-h #g-summary .visitor-card .g-num.lux-counter {
-    min-height: 84px !important;
-    font-size: clamp(58px,20vw,82px) !important;
-  }
 }
 
 /* EMPATH v15 · semantic controls, focus and support notice */
 #creator-btn:not(:where(.home-surface, .home-surface *)),
 #fortune-spark,
 #breathe-btn,
-.lighthouse-flame,
-.footer-privacy-btn:not(:where(.home-surface, .home-surface *)),
-.hsp-tooltip-close:not(:where(.home-surface, .home-surface *)),
-.lang-option:not(:where(.home-surface, .home-surface *)) {
+.footer-privacy-btn:not(:where(.home-surface, .home-surface *)) {
   appearance: none;
   -webkit-appearance: none;
   font: inherit;
@@ -444,9 +304,7 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 #creator-btn:not(:where(.home-surface, .home-surface *)),
 #fortune-spark,
 #breathe-btn,
-.lighthouse-flame,
-.footer-privacy-btn:not(:where(.home-surface, .home-surface *)),
-.hsp-tooltip-close:not(:where(.home-surface, .home-surface *)) {
+.footer-privacy-btn:not(:where(.home-surface, .home-surface *)) {
   border: 0;
   background: transparent;
   color: inherit;
@@ -461,12 +319,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
   border-radius: 50%;
 }
 
-.lighthouse-flame {
-  width: auto;
-  margin-inline: auto;
-  padding: 4px 10px;
-}
-
 .footer-privacy-btn:not(:where(.home-surface, .home-surface *)) {
   padding: 3px 5px;
   color: rgba(255,255,255,.5);
@@ -477,47 +329,12 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 
 .footer-privacy-btn:hover:not(:where(.home-surface, .home-surface *)) { color: var(--gold); }
 
-.hsp-tooltip-close:not(:where(.home-surface, .home-surface *)) {
-  min-width: 32px;
-  min-height: 32px;
-  padding: 0;
-  cursor: pointer;
-}
-
-.lang-option:not(:where(.home-surface, .home-surface *)) {
-  display: block;
-  width: 100%;
-  padding: 12px 16px;
-  border: 0;
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
 /* EMPATH v20 · calmer entry and clearer Room H hierarchy */
 html.empath-home-page .csslight-ribbon {
   display: none !important;
 }
 
-.h-long-term-head {
-  margin: 16px 0 54px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid rgba(255,255,255,.1);
-}
-.h-long-term-head p { margin: 0 0 14px; color: rgba(201,168,76,.55); font: 11px 'Cormorant Garamond',serif; letter-spacing: .32em; }
-.h-long-term-head h3 { margin: 0 0 15px; color: rgba(242,232,217,.92); font: 400 clamp(28px,4vw,44px)/1.2 'Noto Serif TC',serif; letter-spacing: .08em; }
-.h-long-term-head span { color: rgba(232,230,225,.44); font: 13px/1.9 'Noto Serif TC',serif; letter-spacing: .06em; }
-
-#emotion-week:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-#emotion-year,
-#h-long-term { scroll-margin-top: 110px; }
-
-@media (max-width: 700px) {
-
-  .h-long-term-head { margin-bottom: 38px; }
-}
+#emotion-week:not(:where(.reading-room, .reading-surface, .reading-surface *)) { scroll-margin-top: 110px; }
 
 :where(button, a, input, textarea, select, [tabindex]):focus-visible:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
   outline: 2px solid var(--gold);
@@ -759,7 +576,6 @@ html.empath-inapp .room-content {
     --empath-inapp-bottom: 12px;
   }
   html.empath-inapp-instagram nav:not(:where(.home-surface, .home-surface *)),
-html.empath-inapp-instagram .nav-menu:not(:where(.home-surface, .home-surface *)),
 html.empath-inapp-instagram .empath-inapp-tip {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
