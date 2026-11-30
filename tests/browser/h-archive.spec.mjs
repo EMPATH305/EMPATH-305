@@ -48,6 +48,7 @@ for(const width of [375,1440]){
   await expect(page.locator('.future-letter-content')).toContainText('<em>Plain text stays plain.</em>');
   await expect(page.locator('.future-letter-content em')).toHaveCount(0);
   expect((await page.evaluate(readingAudit)).issues).toEqual([]);
+  await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'});});
   await info.attach(`h-archive-${width}.png`,{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
   for(const lang of ['en','de','ja','zh']){await page.evaluate(lang=>window.switchLang(lang),lang);expect((await page.evaluate(readingAudit)).issues).toEqual([]);}
   await page.evaluate(()=>window.toggleHSP());expect((await page.evaluate(readingAudit)).issues).toEqual([]);
@@ -67,7 +68,11 @@ for(const width of [375,1440]){
   await nav.locator('#lang-select-btn').click();await nav.locator('[data-lang="en"]').click();
   await expect(nav.locator('#current-lang-display')).toHaveText('English (US)');
   await nav.locator('#hsp-btn').click();await expect(page.locator('body')).toHaveClass(/hsp-mode/);
+  // Reduced-motion still permits a 0.01ms CSS transition. Audit its settled state.
+  await expect(nav.locator('#hsp-btn')).toHaveCSS('background-color','rgb(217, 217, 214)');
+  await expect(nav.locator('#hsp-btn')).toHaveCSS('color','rgb(13, 27, 42)');
   const audit=await page.evaluate(readingAudit);expect(audit.issues).toEqual([]);
+  await expect(page.locator('#toast')).toHaveCSS('opacity','0');
   if(room==='h')await info.attach(`room-navigation-${width}.png`,{body:await page.screenshot(),contentType:'image/png'});
   if(width<900){await nav.locator('#hamburger-btn').focus();await page.keyboard.press('Enter');await expect(nav.locator('#hamburger-btn')).toHaveAttribute('aria-expanded','false');await expect(nav.locator('#hamburger-btn')).toBeFocused();}
  });
