@@ -70,7 +70,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Noto+Serif+TC:wght@300;400;700&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=24.3.0">
+<link rel="stylesheet" href="styles.css?v=24.4.0">
 <script>
 /* EMPATH CONCEPTUAL ENTRY · paint guard */
 try {
@@ -86,7 +86,7 @@ try {
 <a class="skip-link" href="#main-content">跳至主要內容</a>
 
 <!-- 創作者公告按鈕與 Modal -->
-<button type="button" id="creator-btn" aria-label="開啟創作者公告" title="創作者公告" onclick="window.openCreator()" style="position:fixed; bottom:90px; left:40px; z-index:900; font-size:24px; cursor:pointer; opacity:0.6; transition:all 0.3s; filter:grayscale(100%);">✉️</button>
+
 
 <div id="creator-modal" class="share-modal" role="dialog" aria-modal="true" aria-labelledby="creator-modal-title" aria-hidden="true" tabindex="-1" onclick="if(event.target===this) window.closeCreator()">
   <div class="wrapped-card" style="max-width: 500px; text-align: left; padding: 40px 32px;">
@@ -225,15 +225,19 @@ try {
   </div>
 </div>
 <div class="star-tooltip" id="star-tooltip"></div>
-<button type="button" id="btt-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
-<!-- 幸運微光彩蛋 (左下角) -->
-<button type="button" id="fortune-spark" aria-label="接收宇宙的低語" onclick="window.crackFortune()" title="點擊接收宇宙的低語">✦</button>
-  
-<!-- 1. 靈魂跟隨 (游標專屬微光) -->
+
+<!-- 共用工具：保留原本的操作與捲動顯示條件 -->
+<div class="utility-dock home-surface">
+  <button class="utility-tool" type="button" id="creator-btn" aria-label="開啟創作者公告" title="創作者公告" onclick="window.openCreator()"><span aria-hidden="true">信</span></button>
+  <button class="utility-tool" type="button" id="fortune-spark" aria-label="接收宇宙的低語" onclick="window.crackFortune()" title="點擊接收宇宙的低語"><span aria-hidden="true">語</span></button>
+  <button class="utility-tool" type="button" id="breathe-btn" aria-label="開始深呼吸引導" onclick="window.startBreathe()" title="深呼吸"><span aria-hidden="true">息</span></button>
+  <button class="utility-tool" type="button" id="btt-btn" aria-label="回到頂端" onclick="window.scrollTo({top:0, behavior:'smooth'})"><span aria-hidden="true">↑</span></button>
+</div>
+<!-- 游標專屬微光 -->
 <div id="cursor-glow"></div>
 
-<!-- 2. 同步呼吸引導 (右下角按鈕與全螢幕畫布) -->
-<button type="button" id="breathe-btn" aria-label="開始深呼吸引導" onclick="window.startBreathe()" title="深呼吸">🌀</button>
+<!-- 同步呼吸引導畫布 -->
+
 <div id="breathe-overlay" role="dialog" aria-modal="true" aria-label="深呼吸引導" aria-hidden="true" tabindex="-1" onclick="window.stopBreathe()">
     <div class="breathe-circle"></div>
     <div class="breathe-text" id="breathe-text">吸氣...</div>
@@ -362,7 +366,7 @@ try {
 
 </main>
 
-<footer>
+<footer class="home-surface">
   <p class="footer-farewell" data-zh="你帶走的，比你放下的更多。" data-en="You carry away more than you left behind." data-ja="手放したものより、多くのものを持ち帰る。" data-es="Te llevas más de lo que dejaste atrás." data-fr="Vous repartez avec plus que ce que vous avez déposé." data-de="Du nimmst mehr mit, als du zurückgelassen hast." data-zh-cn="你带走的，比你放下的更多。">你帶走的，比你放下的更多。</p>
   <div class="footer-main">
     <div class="footer-left" data-zh="Every Moment As Truth Heals" data-en="Every Moment As Truth Heals" data-ja="Every Moment As Truth Heals" data-es="Every Moment As Truth Heals" data-fr="Every Moment As Truth Heals" data-de="Every Moment As Truth Heals" data-zh-cn="Every Moment As Truth Heals">Every Moment As Truth Heals</div>
@@ -371,8 +375,8 @@ try {
   </div>
   
   <!-- 新增：About 與 Privacy 連結 -->
-  <div style="display:flex; gap:24px; font-size:12px; color:rgba(255,255,255,0.5); margin-bottom: 24px; font-family:'Noto Sans TC',sans-serif; letter-spacing:1px; flex-wrap:wrap; justify-content:center;">
-      <a href="https://www.behance.net/gallery/251309763/EMPATH-Every-Moment-As-Truth-Heals?platform=direct" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">About EMPATH (Behance)</a>
+  <div class="footer-links">
+      <a href="https://www.behance.net/gallery/251309763/EMPATH-Every-Moment-As-Truth-Heals?platform=direct" target="_blank" rel="noopener noreferrer">About EMPATH (Behance)</a>
       <button type="button" class="footer-privacy-btn" onclick="window.openPrivacy()" data-zh="隱私與承諾" data-en="Privacy Philosophy">隱私與承諾</button>
   </div>
 
@@ -430,7 +434,7 @@ try {
 
 
 <script defer src="collective-calendar.js?v=21.1.0"></script>
-<script src="interactions.js?v=24.3.0"></script>
+<script src="interactions.js?v=24.4.0"></script>
 <script src="room-router.js?v=20.5"></script>
 <script type="module" src="private-weather.mjs?v=24.0.0"></script>
 

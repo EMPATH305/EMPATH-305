@@ -95,16 +95,6 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 }
 body:not(.page-scrolled) nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {background:linear-gradient(180deg,rgba(2,6,10,.72),transparent);border-bottom-color:transparent;}
 
-#creator-btn:not(:where(.home-surface, .home-surface *)),
-#fortune-spark,
-#breathe-btn {transition:opacity .5s ease,transform .5s ease,filter .5s ease!important;}
-body:not(.page-scrolled) #creator-btn:not(:where(.home-surface, .home-surface *)),
-body:not(.page-scrolled) #fortune-spark,
-body:not(.page-scrolled) #breathe-btn {opacity:0!important;pointer-events:none;transform:translateY(8px) scale(.92)!important;}
-body.page-scrolled #creator-btn:not(:where(.home-surface, .home-surface *)),
-body.page-scrolled #fortune-spark,
-body.page-scrolled #breathe-btn {opacity:.42;}
-
 #hero.guide-active{z-index:1400;overflow:visible;}
 .guide-backdrop{
   display:none;position:fixed;inset:0;z-index:1490;

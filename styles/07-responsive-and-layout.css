@@ -62,9 +62,7 @@ select {font-size:16px!important}
   .wrapped-card{width:calc(100vw - 32px)!important;max-width:520px!important;max-height:calc(var(--empath-vh) - 32px - var(--empath-safe-top) - var(--empath-safe-bottom))!important;overflow-y:auto!important;padding:32px 20px!important}
   .star-tooltip{padding-bottom:calc(32px + var(--empath-safe-bottom))!important}
   .toast{bottom:calc(18px + var(--empath-safe-bottom))!important;width:calc(100vw - 32px)!important;max-width:520px!important;padding:14px 18px!important;text-align:center!important}
-  #btt-btn{bottom:calc(18px + var(--empath-safe-bottom))!important;right:max(18px,var(--empath-safe-right))!important}
-  #creator-btn:not(:where(.home-surface, .home-surface *)) {left:max(16px,var(--empath-safe-left))!important;bottom:calc(76px + var(--empath-safe-bottom))!important}
-  #breathe-btn{right:max(18px,var(--empath-safe-right))!important;bottom:calc(76px + var(--empath-safe-bottom))!important}
+
 }
 
 @media(max-width:480px){
@@ -292,42 +290,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 }
 
 /* EMPATH v15 · semantic controls, focus and support notice */
-#creator-btn:not(:where(.home-surface, .home-surface *)),
-#fortune-spark,
-#breathe-btn,
-.footer-privacy-btn:not(:where(.home-surface, .home-surface *)) {
-  appearance: none;
-  -webkit-appearance: none;
-  font: inherit;
-}
-
-#creator-btn:not(:where(.home-surface, .home-surface *)),
-#fortune-spark,
-#breathe-btn,
-.footer-privacy-btn:not(:where(.home-surface, .home-surface *)) {
-  border: 0;
-  background: transparent;
-  color: inherit;
-}
-
-#creator-btn:not(:where(.home-surface, .home-surface *)),
-#fortune-spark,
-#breathe-btn {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 50%;
-}
-
-.footer-privacy-btn:not(:where(.home-surface, .home-surface *)) {
-  padding: 3px 5px;
-  color: rgba(255,255,255,.5);
-  text-decoration: underline;
-  cursor: pointer;
-  transition: color .3s ease;
-}
-
-.footer-privacy-btn:hover:not(:where(.home-surface, .home-surface *)) { color: var(--gold); }
 
 /* EMPATH v20 · calmer entry and clearer Room H hierarchy */
 html.empath-home-page .csslight-ribbon {
@@ -466,18 +428,6 @@ html.empath-inapp .room-content {
 
   html.empath-inapp .empath-entry-skip {
     bottom: calc(22px + var(--empath-safe-bottom) + var(--empath-vv-bottom) + var(--empath-inapp-bottom)) !important;
-  }
-
-  html.empath-inapp #creator-btn:not(:where(.home-surface, .home-surface *)) {
-    bottom: calc(76px + var(--empath-safe-bottom) + var(--empath-vv-bottom) + var(--empath-inapp-bottom) + var(--empath-inapp-tip-reserve)) !important;
-  }
-
-  html.empath-inapp #breathe-btn {
-    bottom: calc(76px + var(--empath-safe-bottom) + var(--empath-vv-bottom) + var(--empath-inapp-bottom) + var(--empath-inapp-tip-reserve)) !important;
-  }
-
-  html.empath-inapp #btt-btn {
-    bottom: calc(18px + var(--empath-safe-bottom) + var(--empath-vv-bottom) + var(--empath-inapp-bottom) + var(--empath-inapp-tip-reserve)) !important;
   }
 
   html.empath-inapp body.empath-inapp-tip-open {
