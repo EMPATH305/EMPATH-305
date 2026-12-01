@@ -37,7 +37,7 @@ for (const width of [375, 1440]) for (const room of ['index', 'e', 'm', 'p', 'a'
     if (room !== 'index') {
       await page.locator('#creator-btn').click();
       await expect(page.locator('#creator-modal')).toHaveAttribute('aria-hidden','false');
-    await expect.poll(() => page.locator('#creator-modal').evaluate(el => el.contains(document.activeElement))).toBe(true);
+      await expect.poll(() => page.locator('#creator-modal').evaluate(el => el.contains(document.activeElement))).toBe(true);
       await page.keyboard.press('Escape');
       await expect(page.locator('#creator-modal')).toHaveAttribute('aria-hidden','true');
       await expect(page.locator('#creator-btn')).toBeFocused();
@@ -57,11 +57,11 @@ for (const width of [375, 1440]) for (const room of ['index', 'e', 'm', 'p', 'a'
     await expect(page.locator('#fortune-spark')).toHaveClass(/is-resting/);
     await expect(page.locator('#fortune-spark')).toHaveCSS('pointer-events','none');
     await expect(page.locator('#fortune-spark')).toHaveCSS('opacity','1');
-    await page.locator('.footer-privacy-btn').click();
+    await page.locator('footer [onclick="window.openPrivacy()"]').click();
     await expect(page.locator('#privacy-modal')).toHaveAttribute('aria-hidden','false');
     await expect.poll(() => page.locator('#privacy-modal').evaluate(el => el.contains(document.activeElement))).toBe(true);
     await page.keyboard.press('Escape');
-    await expect(page.locator('.footer-privacy-btn')).toBeFocused();
+    await expect(page.locator('footer [onclick="window.openPrivacy()"]')).toBeFocused();
     await page.evaluate(() => window.switchLang('de'));
     expect((await page.evaluate(readingAudit)).issues).toEqual([]);
     await page.locator('footer').scrollIntoViewIfNeeded();
@@ -71,7 +71,7 @@ for (const width of [375, 1440]) for (const room of ['index', 'e', 'm', 'p', 'a'
     // Isolate dock geometry from live scroll/resize updates to the root viewport variable.
     // This checks CSS reservation, not a real mobile keyboard.
     await dock.evaluate(el => el.style.setProperty('--empath-vv-bottom','180px'));
-    const reserved = await dock.boundingBox(); expect(reserved.y + reserved.height).toBeLessThanOrEqual(704);
+    await expect.poll(async () => { const r = await dock.boundingBox(); return r.y + r.height; }).toBeLessThanOrEqual(704);
     await dock.evaluate(el => el.style.removeProperty('--empath-vv-bottom'));
     await page.locator('#btt-btn').click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);

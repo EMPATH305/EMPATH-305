@@ -32,7 +32,7 @@ for(const width of [375,1440]){
   await expect(page.locator('.h-details-toggle')).toHaveAttribute('aria-expanded','true');
   await page.locator('#timeline-toggle-btn').click();
   await expect(page.locator('#timeline-toggle-btn')).toHaveAttribute('aria-expanded','true');
-  expect(await page.locator('#h-events').evaluate(el=>el.clientHeight>=el.scrollHeight-1)).toBe(true);
+  await expect.poll(() => page.locator('#h-events').evaluate(el=>el.clientHeight>=el.scrollHeight-1)).toBe(true);
   await page.locator('#timeline-toggle-btn').click();
   await expect(page.locator('#timeline-toggle-btn')).toHaveAttribute('aria-expanded','false');
   await page.locator('#future-letter-input').fill('給未來的自己\nA quiet memory.');
