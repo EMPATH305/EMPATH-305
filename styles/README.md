@@ -27,3 +27,5 @@ Homepage components carry `.home-surface`. Legacy shared controls exclude that s
 M and H use `.reading-surface` on the selected sections and `.reading-room` on their root. Earlier shared styles exclude those surfaces; dedicated rules are consolidated in `10-room-reading.css`. H annual and long-term sections use the same reading surface with consolidated rules in `11-h-archive.css`. All six room headers reuse the navigation in `09-home.css`; their tokens are scoped to `nav.room-navigation`.
 
 All seven footers and the fixed utility dock reuse `09-home.css`. Prior footer/button declarations are retired, not overridden. The dock retains the existing scroll thresholds and safe viewport offsets; fortune cooldown presentation is normalized without changing its timer. Dialog contents retain their original styles.
+
+E writing controls use `.e-writing-surface.reading-surface` and `12-e-writing.css`. Crisis support remains outside that wrapper; E feed and drift reading controls retain their styles.

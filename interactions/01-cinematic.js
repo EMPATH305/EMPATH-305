@@ -191,6 +191,22 @@
     new MutationObserver(normalize).observe(archive, { childList: true, characterData: true, subtree: true });
   }
 
+  function setupWritingPresentation() {
+    const surface = document.querySelector('.e-writing-surface');
+    if (!surface) return;
+    const normalize = () => {
+      for (const element of surface.querySelectorAll('.e-warning, .e-mode-btn, .e-tool-btn')) {
+        for (const node of element.childNodes) {
+          if (node.nodeType !== Node.TEXT_NODE) continue;
+          const clean = node.textContent.replace(/[⌨✍🗑✦∗]\uFE0F?/gu, '').trim();
+          if (clean !== node.textContent) node.textContent = clean;
+        }
+      }
+    };
+    normalize();
+    new MutationObserver(normalize).observe(surface, { childList: true, characterData: true, subtree: true });
+  }
+
   function setupReadingNotes() {
     const room = document.querySelector('.reading-room');
     const description = room?.querySelector('.desc-wrap');
@@ -219,6 +235,7 @@
     setupNoise();
     setupHomePresentation();
     setupReadingNotes();
+    setupWritingPresentation();
     setupArchivePresentation();
     setupRoomStages();
     setupHeroParallax();
