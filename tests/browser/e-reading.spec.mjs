@@ -19,7 +19,8 @@ async function prepare(page, receive) {
   await page.goto('/room-e.html');
   await page.waitForFunction(() => typeof window.receiveDriftLetter === 'function' && !!window.EmpathSafety);
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('.e-feed-container .data-state')).toHaveCount(1);
+  // Wait for the initial cache snapshot before replacing the data boundary with fixtures.
+  await expect(page.locator('.e-feed-container .data-state')).toHaveAttribute('data-status', /^(empty|error)$/);
 }
 
 for (const width of [375, 1440]) {
