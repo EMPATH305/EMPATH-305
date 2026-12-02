@@ -1,23 +1,9 @@
 /* ===== E ROOM ===== */
-#room-e{background: radial-gradient(circle at 70% 30%, #1a2a3a 0%, #0c1824 60%);}
-#room-e .room-letter{color:var(--e);} #room-e .room-tag{color:var(--e);}
-#room-e .send-btn{border-color:var(--e);color:var(--e);}
-#room-e .send-btn:hover{background:rgba(123,143,161,.15); box-shadow: 0 0 16px rgba(123,143,161,0.3); transform: translateY(-2px);}
-.e-warning{ font-size:13px; color:var(--amber); margin-bottom:16px; letter-spacing:1px; line-height:1.6; opacity: 0.95; }
-.e-anon-label{ font-size:12px;letter-spacing:3px;color:rgba(123,143,161,.8);margin-bottom:8px; font-weight:bold;}
+
 .e-char-count:not(:where(.reading-room, .reading-surface, .reading-surface *)) {font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:1px;}
 
 /* ===== E 房間：塗鴉模式專用樣式 ===== */
-.e-mode-toggle { display: flex; gap: 12px; margin-bottom: 16px; }
-.e-mode-btn { background: rgba(0,0,0,0.3); border: 1px solid rgba(123,143,161,0.3); color: rgba(123,143,161,0.6); padding: 10px 20px; border-radius: 20px; font-size: 13px; cursor: pointer; transition: all 0.3s; font-family: 'Noto Sans TC', sans-serif; letter-spacing: 1px; font-weight: bold;}
-.e-mode-btn.active { border-color: var(--e); color: var(--e); background: rgba(123,143,161,0.15); box-shadow: 0 0 10px rgba(123,143,161,0.2); }
-.e-mode-btn:hover { background: rgba(123,143,161,0.2); color: var(--fog); }
 
-#e-draw-wrap { display: none; width: 100%; max-width: 600px; position: relative; }
-#e-draw-canvas { display:block; width:100%; height:220px; position:relative; z-index:1; background:rgba(0,0,0,0.45); border:1px dashed rgba(123,143,161,0.5); border-radius:6px; cursor:crosshair; touch-action:none; -ms-touch-action:none; pointer-events:auto; user-select:none; -webkit-user-select:none; box-shadow:inset 0 2px 15px rgba(0,0,0,0.5); }
-.e-draw-tools { position:absolute; z-index:2; bottom:12px; right:12px; display:flex; gap:8px; }
-.e-tool-btn { background: rgba(8, 13, 18, 0.8); border: 1px solid rgba(123,143,161,0.4); color: rgba(123,143,161,0.9); padding: 6px 14px; font-size: 11px; border-radius: 4px; cursor: pointer; letter-spacing: 2px; transition: all 0.2s;}
-.e-tool-btn:hover { background: rgba(123,143,161,0.3); color: var(--white); }
 .e-msg-img { max-width: 100%; border-radius: 4px; margin-top: 12px; opacity: 0.85; filter: contrast(1.2); }
 
 .e-feed-container { position:relative; max-width:600px; margin-top:40px; }
@@ -27,15 +13,6 @@
 .e-feed-fade { position:absolute; bottom:0; left:0; right:0; height:80px; background:linear-gradient(to bottom, transparent, #0c1824); pointer-events:none; display:none; }
 .e-expand-btn { display:none; align-items:center; justify-content:center; gap:8px; margin: 20px auto 0; padding:12px 28px; background:rgba(123,143,161,0.05); border:1px solid rgba(123,143,161,0.4); border-radius:24px; font-family:'Noto Serif TC',serif; font-size:13px; letter-spacing:2px; color:var(--e); cursor:pointer; transition:all 0.3s; }
 .e-expand-btn:hover { background:rgba(123,143,161,0.15); border-color:var(--e); box-shadow: 0 4px 15px rgba(123,143,161,0.2); }
-
-.e-delivery-choice{max-width:600px;margin-top:24px;padding-top:22px;border-top:1px solid rgba(123,143,161,.18);}
-.e-delivery-choice[hidden]{display:none;}
-.e-delivery-label{margin:0 0 12px;font:400 12px 'Noto Sans TC',sans-serif;letter-spacing:.18em;color:rgba(232,230,225,.62);}
-.e-delivery-options{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;}
-.e-delivery-btn{min-height:48px;padding:10px 16px;border:1px solid rgba(123,143,161,.28);background:rgba(3,10,17,.24);color:rgba(232,230,225,.56);font:400 12px 'Noto Serif TC',serif;line-height:1.55;letter-spacing:.08em;cursor:pointer;transition:border-color .3s ease,background .3s ease,color .3s ease,transform .3s ease;}
-.e-delivery-btn:hover{border-color:rgba(123,143,161,.62);color:var(--fog);transform:translateY(-1px);}
-.e-delivery-btn.active{border-color:rgba(154,184,207,.72);background:rgba(123,143,161,.12);color:#e3edf4;box-shadow:inset 0 0 24px rgba(123,143,161,.07);}
-.e-delivery-hint{min-height:22px;margin:12px 0 0;font-size:11px;line-height:1.8;letter-spacing:.07em;color:rgba(232,230,225,.42);}
 
 .e-drift-dock{position:relative;isolation:isolate;width:min(720px,100%);margin:76px 0 52px;padding:clamp(28px,5vw,52px);border:1px solid rgba(123,143,161,.2);background:radial-gradient(circle at 80% 10%,rgba(110,145,174,.12),transparent 42%),rgba(2,9,15,.28);overflow:hidden;}
 .e-drift-dock::before{content:'✉';position:absolute;right:28px;top:14px;z-index:-1;font:300 clamp(76px,12vw,126px) 'Cormorant Garamond',serif;color:rgba(123,143,161,.055);transform:rotate(-7deg);}
@@ -54,8 +31,7 @@
 .e-drift-letter .content-safety-actions{margin-top:26px;}
 
 @media(max-width:600px){
-  .e-delivery-options{grid-template-columns:1fr;}
-  .e-delivery-btn{width:100%;}
+
   .e-drift-dock{margin-top:58px;padding:30px 22px;}
   .e-drift-dock::before{right:10px;font-size:82px;}
   .e-drift-receive-btn{width:100%;}

@@ -113,7 +113,6 @@ body {
     line-height: 1 !important;
     letter-spacing: 0.2em !important;
 }
-.e-tool-btn,
 .echo-btn {
     font-size: 11px !important;
     font-weight: 400 !important;
@@ -123,7 +122,6 @@ body {
 /* 03 — 克制的線條與器物邊角 */
 .onboarding-box,
 .ob-btn,
-#e-draw-canvas,
 .star-tooltip,
 .a-warning-mask,
 .t-panel,
@@ -169,8 +167,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .action-btn:not(:where(.reading-surface, .reading-surface *)),
 .ob-btn,
-.e-mode-btn,
-.e-tool-btn,
 .echo-btn {
     transition:
         color 320ms ease,
@@ -206,17 +202,7 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
 
 /* 05 — 三個高密度區域的章節留白 */
 /* E：輸入儀式與公共留言牆分章 */
-#room-e .e-mode-toggle {
-    margin-bottom: 24px !important;
-}
-#room-e .input-area,
-#room-e #e-draw-wrap {
-    margin-bottom: 32px !important;
-}
-#room-e .send-btn {
-    margin-top: 8px !important;
-    margin-bottom: 80px !important;
-}
+
 #room-e .e-feed-container {
     margin-top: 0 !important;
     padding-top: 48px !important;

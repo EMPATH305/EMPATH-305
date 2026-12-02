@@ -324,29 +324,7 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 /* ===== ART DIRECTION V1 · E / M / P + quiet navigation ===== */
 
 /* E — an anonymous correspondence archive */
-#room-e{
-  display:grid!important;grid-template-columns:minmax(320px,.82fr) minmax(390px,1.18fr)!important;
-  grid-template-areas:
-    "compose archive"!important;
-  column-gap:clamp(64px,9vw,150px)!important;align-items:start!important;align-content:center!important;
-  padding:clamp(120px,12vw,184px) clamp(32px,8vw,132px)!important;
-  background:
-    radial-gradient(circle at 78% 44%,rgba(123,143,161,.07),transparent 33%),
-    linear-gradient(115deg,#09131d 0 48%,#071019 48% 100%)!important;
-}
-#room-e::after{content:'ARCHIVE OF UNFINISHED LETTERS';position:absolute;right:clamp(28px,4vw,64px);top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font:10px 'Cormorant Garamond',serif;letter-spacing:.32em;color:rgba(232,230,225,.15)}
-#room-e>.e-compose-panel{grid-area:compose!important;position:relative!important;width:100%!important;min-width:0!important;align-self:start!important}
-#room-e .e-compose-panel>.room-title-wrap{margin-bottom:32px!important}
-#room-e .e-compose-panel>.desc-wrap{margin-bottom:24px!important}
-#room-e .e-compose-panel>.e-warning{margin:0 0 24px!important}
-#room-e .e-compose-panel>.e-anon-label{margin:0 0 16px!important}
-#room-e .e-compose-panel>.e-mode-toggle{margin:0 0 8px!important;display:flex!important;gap:8px!important}
-#room-e .e-compose-panel>.e-mode-hint{margin:0 0 20px!important;color:rgba(232,230,225,.4)!important;font-size:11px!important;line-height:1.8!important;letter-spacing:.08em!important}
-#room-e .e-compose-panel>#e-input{width:100%!important;margin:0!important;min-height:168px!important}
-#room-e .e-compose-panel>#e-char{display:block!important;margin:8px 0 0!important;text-align:right!important}
-#room-e .e-compose-panel>#e-draw-wrap{width:100%!important;margin:0!important}
-#room-e .e-compose-panel>br{display:none!important}
-#room-e .e-compose-panel>#e-submit-btn{margin:24px 0 0!important}
+
 #room-e>.e-feed-container{grid-area:archive!important;align-self:center!important;width:100%!important;max-width:none!important;height:min(66vh,660px);overflow:hidden;padding:64px 0 92px 54px!important;border-top:0!important;border-left:1px solid rgba(123,143,161,.18)!important}
 #room-e>.e-feed-container.is-expanded{height:auto!important;max-height:none!important;overflow:visible!important;align-self:start!important}
 #room-e>.e-feed-container::before{content:'RECEIVED / ANONYMOUS';position:absolute;left:54px;top:16px;font:10px 'Cormorant Garamond',serif;letter-spacing:.34em;color:rgba(123,143,161,.56)}
@@ -423,10 +401,7 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 
 @media(max-width:900px){
 
-  #room-e{display:block!important;padding:112px 24px 80px!important;background:#09131d!important}
-  #room-e>.e-compose-panel{display:block!important}
   #room-e>.e-feed-container{height:auto!important;margin-top:88px!important;padding:64px 0 48px 24px!important}
-  #room-e::after{display:none}
 
   #room-p>.step-wrapper:has(#p-input){padding-left:24px!important;margin:64px 0 80px!important}
   #room-p .p-vessel{grid-template-columns:1fr!important;padding:32px 20px!important}

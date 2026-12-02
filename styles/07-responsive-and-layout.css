@@ -9,8 +9,7 @@
 
   .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;overflow-x:clip!important}
 
-  #room-e,
-#room-p,
+  #room-p,
 #room-t {height:auto!important;min-height:var(--empath-vh)!important;overflow-y:visible!important}
 
   #room-a{height:auto!important;min-height:var(--empath-vh)!important}
@@ -32,11 +31,9 @@ button {max-width:100%!important}
 input,
 select {font-size:16px!important}
 
-  #room-e{padding-left:max(20px,var(--empath-safe-left))!important;padding-right:max(20px,var(--empath-safe-right))!important}
-  #room-e>.e-compose-panel,#room-e>.e-feed-container{max-width:100%!important;min-width:0!important}
+  #room-e>.e-feed-container {max-width:100%!important;min-width:0!important}
   #room-e>.e-feed-container{overflow:visible!important}
   #room-e .e-msg,#room-e .e-msg>div{max-width:100%!important;overflow-wrap:anywhere!important}
-  #e-draw-wrap,#e-draw-canvas{max-width:100%!important}
 
   #room-p>.step-wrapper:has(#p-input){width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
   #room-p .p-vessel,#room-p #p-canvas,#room-p .kintsugi-board{width:100%!important;max-width:100%!important}
