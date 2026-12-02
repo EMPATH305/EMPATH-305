@@ -4,38 +4,7 @@
 
 /* ===== E 房間：塗鴉模式專用樣式 ===== */
 
-.e-msg-img { max-width: 100%; border-radius: 4px; margin-top: 12px; opacity: 0.85; filter: contrast(1.2); }
-
-.e-feed-container { position:relative; max-width:600px; margin-top:40px; }
-.e-feed{ display:flex;flex-direction:column;gap:16px; }
-.e-msg{ background:rgba(0,0,0,.3);padding:24px 28px;border-left:2px solid rgba(123,143,161,.5);border-radius:0 6px 6px 0;font-size:15px;line-height:2;color:var(--fog);animation:fadeSlideIn .5s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.3);}
-.e-msg-anon{font-size:11px;color:rgba(123,143,161,.8);letter-spacing:3px;margin-bottom:8px;} .e-msg-time{font-size:11px;color:rgba(255,255,255,.3);margin-top:10px;letter-spacing:1px;}
-.e-feed-fade { position:absolute; bottom:0; left:0; right:0; height:80px; background:linear-gradient(to bottom, transparent, #0c1824); pointer-events:none; display:none; }
-.e-expand-btn { display:none; align-items:center; justify-content:center; gap:8px; margin: 20px auto 0; padding:12px 28px; background:rgba(123,143,161,0.05); border:1px solid rgba(123,143,161,0.4); border-radius:24px; font-family:'Noto Serif TC',serif; font-size:13px; letter-spacing:2px; color:var(--e); cursor:pointer; transition:all 0.3s; }
-.e-expand-btn:hover { background:rgba(123,143,161,0.15); border-color:var(--e); box-shadow: 0 4px 15px rgba(123,143,161,0.2); }
-
-.e-drift-dock{position:relative;isolation:isolate;width:min(720px,100%);margin:76px 0 52px;padding:clamp(28px,5vw,52px);border:1px solid rgba(123,143,161,.2);background:radial-gradient(circle at 80% 10%,rgba(110,145,174,.12),transparent 42%),rgba(2,9,15,.28);overflow:hidden;}
-.e-drift-dock::before{content:'✉';position:absolute;right:28px;top:14px;z-index:-1;font:300 clamp(76px,12vw,126px) 'Cormorant Garamond',serif;color:rgba(123,143,161,.055);transform:rotate(-7deg);}
-.e-drift-kicker{margin:0 0 14px;font:400 10px 'Noto Sans TC',sans-serif;letter-spacing:.32em;color:rgba(145,176,199,.62);}
-.e-drift-dock h2{margin:0 0 18px;font:300 clamp(25px,4vw,38px) 'Noto Serif TC',serif;letter-spacing:.1em;color:rgba(242,244,246,.9);}
-.e-drift-copy{max-width:570px;margin:0 0 28px;font-size:13px;line-height:2;letter-spacing:.08em;color:rgba(232,230,225,.54);}
-.e-drift-receive-btn{min-height:48px;padding:12px 24px;border:1px solid rgba(145,176,199,.5);background:transparent;color:rgba(205,222,234,.88);font:400 12px 'Noto Serif TC',serif;letter-spacing:.12em;cursor:pointer;transition:.35s ease;}
-.e-drift-receive-btn:hover{background:rgba(123,143,161,.1);border-color:rgba(175,205,226,.8);box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(-1px);}
-.e-drift-receive-btn:disabled{opacity:.45;cursor:wait;transform:none;}
-.e-drift-status{min-height:24px;margin:16px 0 0;font-size:12px;line-height:1.8;letter-spacing:.07em;color:rgba(180,203,219,.62);}
-.e-drift-letter{position:relative;margin-top:28px;padding:32px clamp(22px,5vw,42px);border:1px solid rgba(203,218,229,.22);background:linear-gradient(145deg,rgba(232,238,242,.08),rgba(123,143,161,.035));box-shadow:0 24px 60px rgba(0,0,0,.2);}
-.e-drift-letter[hidden]{display:none;}
-.e-drift-letter::after{content:'';position:absolute;top:-1px;right:-1px;width:28px;height:28px;background:linear-gradient(225deg,#0c1824 49%,rgba(198,216,228,.22) 50%,rgba(198,216,228,.06) 53%);}
-.e-drift-letter-label{margin:0 0 22px;font:400 10px 'Noto Sans TC',sans-serif;letter-spacing:.26em;color:rgba(160,189,209,.68);}
-.e-drift-letter blockquote{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:300 clamp(15px,2.4vw,18px) 'Noto Serif TC',serif;line-height:2.15;letter-spacing:.06em;color:rgba(241,239,234,.88);}
 .e-drift-letter .content-safety-actions{margin-top:26px;}
-
-@media(max-width:600px){
-
-  .e-drift-dock{margin-top:58px;padding:30px 22px;}
-  .e-drift-dock::before{right:10px;font-size:82px;}
-  .e-drift-receive-btn{width:100%;}
-}
 
 /* ===== M ROOM ===== */
 

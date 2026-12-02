@@ -11,7 +11,8 @@
   min-height: 100svh;
   padding: calc(144px + env(safe-area-inset-top, 0px)) clamp(24px, 6vw, 96px) var(--reading-s8);
 }
-#room-e > .e-compose-panel { grid-area: compose; position: relative; width: 100%; min-width: 0; }
+#room-e > .e-compose-column { grid-area: compose; min-width: 0; }
+#room-e .e-compose-panel { position: relative; width: 100%; min-width: 0; }
 .e-writing-surface { max-width: 640px; }
 .e-writing-surface .desc-wrap { margin-bottom: var(--reading-s3); }
 .e-writing-surface .e-warning { margin: 0 0 var(--reading-s6); color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.8; }

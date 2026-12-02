@@ -191,6 +191,19 @@
     new MutationObserver(normalize).observe(archive, { childList: true, characterData: true, subtree: true });
   }
 
+  function setupEReadingPresentation() {
+    const feed = document.querySelector('#room-e .e-feed-container');
+    if (!feed) return;
+    const markContent = () => {
+      for (const element of feed.querySelectorAll('.data-state, .e-msg > div:not(.content-safety-actions), .e-msg-img')) {
+        element.classList.add('reading-surface');
+      }
+    };
+    // Only presentation classes: preserve user text and all safety controls.
+    markContent();
+    new MutationObserver(markContent).observe(feed, { childList: true, subtree: true });
+  }
+
   function setupWritingPresentation() {
     const surface = document.querySelector('.e-writing-surface');
     if (!surface) return;
@@ -236,6 +249,7 @@
     setupHomePresentation();
     setupReadingNotes();
     setupWritingPresentation();
+    setupEReadingPresentation();
     setupArchivePresentation();
     setupRoomStages();
     setupHeroParallax();

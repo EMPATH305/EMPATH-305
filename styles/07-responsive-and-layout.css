@@ -31,10 +31,6 @@ button {max-width:100%!important}
 input,
 select {font-size:16px!important}
 
-  #room-e>.e-feed-container {max-width:100%!important;min-width:0!important}
-  #room-e>.e-feed-container{overflow:visible!important}
-  #room-e .e-msg,#room-e .e-msg>div{max-width:100%!important;overflow-wrap:anywhere!important}
-
   #room-p>.step-wrapper:has(#p-input){width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
   #room-p .p-vessel,#room-p #p-canvas,#room-p .kintsugi-board{width:100%!important;max-width:100%!important}
   #room-p .shard{max-width:100%!important;overflow:hidden!important}
@@ -66,7 +62,6 @@ select {font-size:16px!important}
 
   .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;min-width:0!important;white-space:normal!important;text-align:center!important}
 
-  #room-e>.e-feed-container{padding-left:16px!important;border-left:0!important}
   #room-p>.step-wrapper:has(#p-input){padding-left:0!important}
   #room-a .a-warning-mask{padding:32px 18px!important}
   #room-t .t-panel,#room-t .t-send-panel{padding-left:0!important;padding-right:0!important}
@@ -205,15 +200,10 @@ select {font-size:16px!important}
 }
 
 textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.e-msg,
 .sand-msg,
 .warmth-item,
 .shard-text {
   line-height: 1.9 !important;
-}
-
-#room-e .e-msg {
-  max-width: 64ch !important;
 }
 
 #room-p .shard-text,
@@ -226,10 +216,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
   .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     font-size: 14px !important;
     line-height: 1.95 !important;
-  }
-
-  #room-e > .e-feed-container {
-    margin-top: 64px !important;
   }
 
   #room-p,

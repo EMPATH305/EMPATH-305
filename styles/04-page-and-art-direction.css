@@ -236,7 +236,6 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 }
 .room .send-btn:hover:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {transform:translateX(130%);}
 
-.e-msg,
 .sand-msg,
 .warmth-item,
 .shard,
@@ -247,7 +246,6 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
   backdrop-filter:blur(8px);
   transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s ease,box-shadow .45s ease,background .45s ease;
 }
-.e-msg:hover,
 .sand-msg:hover,
 .warmth-item:hover,
 .shard:hover {
@@ -329,25 +327,6 @@ body.visual-ready .room .desc-wrap.is-revealed:not(:where(.reading-room, .readin
 }
 
 /* E 房間留言卡片：相容目前實際使用的 .e-msg */
-.e-feed-item,
-.e-msg {
-    border-left: 1px solid rgba(123,143,161,0.25) !important;
-    border-radius: 0 !important;
-    padding: 20px 24px !important;
-    background: transparent !important;
-    position: relative;
-}
-.e-feed-item::before,
-.e-msg::before {
-    content: '✦';
-    position: absolute;
-    left: -8px;
-    top: 20px;
-    font-size: 10px;
-    color: rgba(123,143,161,0.6);
-    background: var(--bg, #07111b);
-    padding: 2px 0;
-}
 
 /* P 房間碎片卡：更克制、更日式 */
 .shard {
