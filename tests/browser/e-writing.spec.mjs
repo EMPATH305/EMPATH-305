@@ -16,6 +16,7 @@ for (const width of [375, 1440]) {
     await page.goto('/room-e.html');
     await page.waitForFunction(() => typeof window.setEMode === 'function');
     await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('#room-e')).toHaveCSS('display', width > 1000 ? 'grid' : 'block');
     const input = page.locator('#e-input');
     await expect(page.locator('.e-writing-surface .presence-spark')).toHaveCount(1);
     expect((await page.evaluate(readingAudit)).issues).toEqual([]);

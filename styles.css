@@ -662,13 +662,12 @@ html.empath-home-page #room-t,
 html.empath-home-page #room-h { display: none !important; }
 
 html.empath-room-page #hero,
-html.empath-room-page #room-e,
+html.empath-room-page:not(.empath-room-e) #room-e,
 html.empath-room-page #room-m,
 html.empath-room-page #room-p,
 html.empath-room-page #room-a,
 html.empath-room-page #room-t,
 html.empath-room-page #room-h { display: none !important; }
-html.empath-room-e #room-e,
 html.empath-room-m #room-m,
 html.empath-room-p #room-p,
 html.empath-room-a #room-a,
