@@ -77,6 +77,10 @@ for (const width of [375, 1440]) {
     await expect(page.locator('.warmth-message')).toHaveCount(6);
     const first = page.locator('#btn-fixture-long');
     await first.focus();
+    // Exercise keyboard focus after the preceding mouse pagination clicks.
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(first).toBeFocused();
     await expect(first).toHaveCSS('outline-style', 'solid');
     await page.keyboard.press('Enter');
     await expect(page.locator('#toast')).toContainText('共鳴沒有送出');
