@@ -1,0 +1,39 @@
+/* T: a writing desk and a quiet explanation of resonance.
+   Public feed and safety actions retain their existing rules. */
+#room-t.reading-room {
+  --reading-accent: var(--reading-t);
+  --t: var(--reading-t);
+  --room-accent: 217, 138, 102;
+  min-height: 100svh;
+  padding: calc(144px + env(safe-area-inset-top, 0px)) clamp(24px, 6vw, 96px) var(--reading-s8);
+}
+#room-t > .reading-surface { max-width: 640px; }
+#room-t .t-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(48px, 6vw, 96px); width: 100%; margin-top: var(--reading-s8); }
+#room-t .t-layout > div { min-width: 0; }
+#room-t .t-layout > div:first-child { grid-column: 2; grid-row: 1; }
+#room-t .t-writing-column { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: var(--reading-s12); }
+.t-writing-column :is(.t-send-panel, .t-echo-panel) { padding: var(--reading-s4) 0 0; border-top: 1px solid var(--reading-line); }
+.t-writing-column .t-panel-title { margin: 0 0 var(--reading-s3); color: var(--reading-paper); font-size: 24px; font-weight: 400; line-height: 1.6; }
+.t-writing-column #t-input { display: block; width: 100%; min-height: 240px; padding: var(--reading-s2); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); color: var(--reading-paper); background: var(--reading-bg); font-size: var(--reading-body); line-height: 1.9; resize: vertical; }
+.t-writing-column #t-input::placeholder { color: var(--reading-muted); opacity: 1; }
+.t-writing-column #t-input:focus { border-color: var(--reading-accent); }
+.t-writing-column #t-char { margin: var(--reading-s1) 0 0; text-align: right; color: var(--reading-muted); font-size: var(--reading-xs); }
+.t-writing-column .t-send-panel > br { display: none; }
+.t-writing-column #t-submit-btn { display: block; width: 100%; min-height: 48px; margin-top: var(--reading-s4); padding: var(--reading-s2); color: var(--reading-paper); background: var(--reading-bg); border: 1px solid var(--reading-accent); border-radius: var(--reading-radius); font-size: var(--reading-sm); font-weight: 400; line-height: 1.7; white-space: normal; overflow-wrap: anywhere; }
+.t-writing-column #t-submit-btn:hover { background: #192638; }
+.t-writing-column #t-submit-btn:disabled { cursor: wait; color: var(--reading-muted); }
+.t-writing-column .echo-pulse-ring { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: var(--reading-s4) 0; border: 1px solid var(--reading-accent); border-radius: var(--reading-radius); }
+.t-writing-column .echo-heart { color: var(--reading-accent); font-size: 28px; line-height: 1; }
+.t-writing-column .echo-label { color: var(--reading-accent); font-size: var(--reading-sm); margin: 0 0 var(--reading-s2); }
+.t-writing-column .t-echo-copy { color: var(--reading-muted); font-size: var(--reading-body); line-height: 1.9; margin: 0; }
+.t-writing-column .presence-spark { visibility: hidden; min-height: 24px; margin-top: var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); line-height: 1.8; }
+.t-writing-column .presence-spark.show { visibility: visible; }
+.t-writing-column .presence-spark .spark-icon { display: none; }
+.t-writing-column #my-warmth-echo-msg { margin-top: var(--reading-s3); padding-top: var(--reading-s2); border-top: 1px solid var(--reading-line); color: var(--reading-accent); font-size: var(--reading-sm); line-height: 1.9; overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+  #room-t.reading-room { padding: calc(112px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) var(--reading-s8) max(24px, env(safe-area-inset-left, 0px)); }
+  #room-t > .reading-surface { margin-inline: auto; }
+  #room-t .t-layout { grid-template-columns: minmax(0, 1fr); gap: var(--reading-s12); max-width: 640px; margin-inline: auto; }
+  #room-t .t-layout > div:first-child { grid-column: 1; grid-row: 2; }
+  #room-t .t-writing-column { grid-column: 1; grid-row: 1; }
+}

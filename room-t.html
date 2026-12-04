@@ -70,7 +70,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Noto+Serif+TC:wght@300;400;700&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=24.6.0">
+<link rel="stylesheet" href="styles.css?v=24.7.0">
 <script>
 /* EMPATH CONCEPTUAL ENTRY · paint guard */
 try {
@@ -302,15 +302,15 @@ try {
 </nav>
 
 <main id="main-content">
-<section id="room-t" class="room">
+<section id="room-t" class="room reading-room">
   <div class="room-letter">T</div>
-  <p class="room-tag">T — Temperature / Truth</p>
-  <div class="room-title-wrap">
+  <p class="room-tag reading-surface">T — Temperature / Truth</p>
+  <div class="room-title-wrap reading-surface">
       <h1 class="room-title" data-zh="能量共振" data-en="Energy Resonance" data-ja="エネルギー共鳴" data-es="Resonancia" data-fr="Résonance" data-de="Resonanz" data-zh-cn="能量共振">能量共振</h1>
       <svg class="room-title-icon" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="2"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-18a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 7v5l3 3"/></svg>
   </div>
   
-  <div class="desc-wrap">
+  <div class="desc-wrap reading-surface">
       <p class="room-desc" onclick="window.speakText(this.textContent)" data-zh-title="點擊聆聽" data-en-title="Click to listen" data-ja-title="クリックして聴く" data-es-title="Haz clic para escuchar" data-fr-title="Cliquez pour écouter" data-de-title="Klicken zum Anhören" data-zh-cn-title="点击聆听" data-uk-title="Натисніть, щоб послухати" data-pl-title="Kliknij, aby posłuchać" title="點擊聆聽文字" 
          data-zh="照亮他人，也被人照亮。送出你的溫暖，接收陌生人的 Echo Pulse——不是按讚，是心跳。" 
          data-en="Light up others, and be illuminated. Send warmth and receive Echo Pulses from strangers—not likes, but heartbeats." 
@@ -334,7 +334,7 @@ try {
         <p class="echo-count" id="t-echo-count"></p>
       </div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:24px;">
+    <div class="t-writing-column reading-surface">
       <div class="t-send-panel">
         <p class="t-panel-title" data-zh="傳送你的溫暖" data-en="Send Your Warmth" data-ja="温もりを送る" data-es="Envía tu Calidez" data-fr="Envoyez votre Chaleur" data-de="Sende deine Wärme" data-zh-cn="传送你的温暖">傳送你的溫暖</p>
         <textarea class="input-area" id="t-input" rows="4" maxlength="500" aria-label="要送給他人的溫暖" oninput="document.getElementById('t-char').textContent = this.value.length + ' / 500'"
@@ -352,11 +352,11 @@ try {
         <br>
         <button type="button" class="send-btn" id="t-submit-btn" onclick="window.submitT()" data-zh="把溫暖送出去" data-en="Send the Warmth Out" data-ja="温もりを送り出す" data-es="Envía la Calidez" data-fr="Envoyer la chaleur" data-de="Sende die Wärme hinaus" data-zh-cn="把温暖送出去">把溫暖送出去</button>
       </div>
-      <div class="t-panel" style="text-align:center;">
-        <p class="t-panel-title" style="text-align:center;">Echo Pulse</p>
-        <div class="echo-pulse-ring"><span class="echo-heart">🕯️</span></div>
+      <div class="t-panel t-echo-panel">
+        <p class="t-panel-title">Echo Pulse</p>
+        <div class="echo-pulse-ring"><span class="echo-heart" aria-hidden="true">脈</span></div>
         <p class="echo-label" data-zh="共鳴之震 — 情感不被量化" data-en="Echo Pulse — Emotion Unquantified" data-ja="共鳴の波 — 感情は数値化されない" data-es="Pulso de Eco — Emoción no cuantificada" data-fr="Pulso d'Écho — Émotion non quantifiée" data-de="Echo-Puls — Emotion unquantifiziert" data-zh-cn="共鸣之震 — 情感不被量化">共鳴之震 — 情感不被量化</p>
-        <p style="font-size:13px;color:var(--muted);line-height:1.9;" data-zh="當有人感應到你的溫暖<br>你收到一次如心跳般的微震動<br>不顯示數字" data-en="When someone feels your warmth,<br>you receive a gentle vibration like a heartbeat.<br>No numbers shown." data-ja="誰かがあなたの温もりを感じた時<br>心臓の鼓動のような微かな振動が届きます<br>数字は表示されません" data-es="Cuando alguien siente tu calidez,<br>recibes una suave vibración como un latido.<br>No se muestran números." data-fr="Quand quelqu'un ressent votre chaleur,<br>vous recevez une vibration comme un battement de cœur.<br>Aucun chiffre n'est affiché." data-de="Wenn jemand deine Wärme spürt,<br>erhältst du eine sanfte Vibration wie einen Herzschlag.<br>Keine Zahlen werden angezeigt." data-zh-cn="当有人感应到你的温暖<br>你收到一次如心跳般的微震动<br>不显示数字">
+        <p class="t-echo-copy" data-zh="當有人感應到你的溫暖<br>你收到一次如心跳般的微震動<br>不顯示數字" data-en="When someone feels your warmth,<br>you receive a gentle vibration like a heartbeat.<br>No numbers shown." data-ja="誰かがあなたの温もりを感じた時<br>心臓の鼓動のような微かな振動が届きます<br>数字は表示されません" data-es="Cuando alguien siente tu calidez,<br>recibes una suave vibración como un latido.<br>No se muestran números." data-fr="Quand quelqu'un ressent votre chaleur,<br>vous recevez une vibration comme un battement de cœur.<br>Aucun chiffre n'est affiché." data-de="Wenn jemand deine Wärme spürt,<br>erhältst du eine sanfte Vibration wie einen Herzschlag.<br>Keine Zahlen werden angezeigt." data-zh-cn="当有人感应到你的温暖<br>你收到一次如心跳般的微震动<br>不显示数字">
           當有人感應到你的溫暖<br>你收到一次如心跳般的微震動<br>不顯示數字
         </p>
       </div>
@@ -434,7 +434,7 @@ try {
 
 
 <script defer src="collective-calendar.js?v=21.1.0"></script>
-<script src="interactions.js?v=24.6.0"></script>
+<script src="interactions.js?v=24.7.0"></script>
 <script src="room-router.js?v=20.5"></script>
 <script type="module" src="private-weather.mjs?v=24.0.0"></script>
 

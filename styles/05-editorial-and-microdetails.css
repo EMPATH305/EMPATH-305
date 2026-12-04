@@ -36,10 +36,7 @@
 .t-feed {
     gap: 24px !important;
 }
-.t-layout {
-    gap: 32px !important;
-    margin-top: 48px !important;
-}
+
 .shard,
 .sand-msg,
 .warmth-item {
@@ -95,7 +92,7 @@ body {
     color: rgba(232,230,225,0.38) !important;
 }
 .p-step-label,
-.t-panel-title {
+.t-panel-title:not(:where(.reading-surface, .reading-surface *)) {
     font-size: 13px !important;
     font-weight: 500 !important;
     line-height: 1.6 !important;
@@ -120,8 +117,7 @@ body {
 .ob-btn,
 .star-tooltip,
 .a-warning-mask,
-.t-panel,
-.t-send-panel,
+.t-panel:not(:where(.reading-surface, .reading-surface *)),
 .action-btn:not(:where(.reading-surface, .reading-surface *)),
 .wrapped-card,
 .close-modal-btn,
@@ -141,8 +137,7 @@ body {
     background: transparent !important;
     box-shadow: none !important;
 }
-.t-panel,
-.t-send-panel,
+.t-panel:not(:where(.reading-surface, .reading-surface *)),
 .onboarding-box,
 .wrapped-card {
     border: 1px solid rgba(232,230,225,0.08) !important;

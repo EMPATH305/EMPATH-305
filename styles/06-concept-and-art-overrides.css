@@ -370,21 +370,10 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 #room-a .crisis-support{grid-column:1/13!important;grid-row:10!important;margin-top:72px!important}
 
 /* T — a two-way threshold: send on the left, receive on the right */
-#room-t{padding:clamp(120px,11vw,170px) clamp(28px,7vw,112px)!important;background:linear-gradient(90deg,#120d09 0 49.9%,#0d0b0a 50.1% 100%)!important}
-#room-t>.room-tag,#room-t>.room-title-wrap,#room-t>.desc-wrap{max-width:560px!important}
-#room-t .t-layout{position:relative!important;width:100%!important;max-width:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(64px,9vw,144px)!important;margin-top:96px!important}
-#room-t .t-layout::before{content:'EXCHANGE';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgba(232,168,124,.25) 20% 80%,transparent);font:10px 'Cormorant Garamond',serif;letter-spacing:.32em;color:rgba(232,168,124,.32);writing-mode:vertical-rl;padding-top:24px}
-#room-t .t-layout>div:first-child{grid-column:2!important;grid-row:1!important}
-#room-t .t-layout>div:nth-child(2){grid-column:1!important;grid-row:1!important}
-#room-t .t-layout>div:first-child::before,#room-t .t-layout>div:nth-child(2)::before{display:block;margin-bottom:22px;font:10px 'Cormorant Garamond',serif;letter-spacing:.34em;color:rgba(232,168,124,.5)}
-#room-t .t-layout>div:first-child::before{content:'02 / RECEIVE'}
-#room-t .t-layout>div:nth-child(2)::before{content:'01 / SEND'}
-#room-t .t-panel,#room-t .t-send-panel{padding:32px 0!important;background:transparent!important;border:0!important;border-top:1px solid rgba(232,168,124,.2)!important;border-radius:0!important;box-shadow:none!important}
+
+#room-t .t-panel:not(:where(.reading-surface, .reading-surface *)) {padding:32px 0!important;background:transparent!important;border:0!important;border-top:1px solid rgba(232,168,124,.2)!important;border-radius:0!important;box-shadow:none!important}
 #room-t .t-feed{max-height:620px!important;padding-right:20px!important;gap:0!important}
 #room-t .warmth-item{padding:28px 24px!important;border:0!important;border-bottom:1px solid rgba(232,168,124,.12)!important;background:transparent!important}
-#room-t .t-send-panel #t-input{min-height:180px!important;padding:28px 0!important}
-#room-t #t-submit-btn{margin-top:24px!important}
-#room-t .echo-pulse-ring{width:132px!important;height:132px!important;margin:44px auto 24px!important}
 
 /* H — the final chapter, not another dashboard */
 
@@ -404,11 +393,6 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
   #room-a #a-char{margin-top:-26px!important;margin-right:12px!important}
   #room-a .a-ritual-actions{margin-top:28px!important}
   #room-a #a-feed-wrapper{margin-top:88px!important}
-  #room-t{background:#110d09!important}
-  #room-t .t-layout{grid-template-columns:1fr!important;gap:72px!important;margin-top:72px!important}
-  #room-t .t-layout::before{display:none!important}
-  #room-t .t-layout>div:first-child{grid-column:1!important;grid-row:2!important}
-  #room-t .t-layout>div:nth-child(2){grid-column:1!important;grid-row:1!important}
 
 }
 @media(max-width:560px){#room-p .kintsugi-board{grid-template-columns:1fr!important}}
@@ -419,7 +403,6 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 .scroll-hint,
 .behance-float,
 .warmth-pulse,
-.echo-heart,
 .presence-spark.show,
 .lux-input-spark::after {animation-play-state:paused!important}
 body.empath-motion-idle #room-e .room-letter,

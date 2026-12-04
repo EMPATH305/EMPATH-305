@@ -198,13 +198,11 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 .a-note{ font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:rgba(122,158,159,.7);margin-top:28px;letter-spacing:1px; line-height:1.8; }
 
 /* ===== T ROOM ===== */
-#room-t{background: radial-gradient(circle at 50% 50%, rgba(232,168,124,0.05) 0%, #140f08 70%);}
-#room-t .room-letter{color:var(--t);} #room-t .room-tag{color:var(--t);}
-#room-t .send-btn{border-color:var(--t);color:var(--t);}
-#room-t .send-btn:hover{background:rgba(232,168,124,.15); box-shadow: 0 0 16px rgba(232,168,124,0.3); transform: translateY(-2px);}
-.t-layout{ display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:880px;margin-top:40px; }
-.t-panel{background:rgba(0,0,0,.35);padding:32px;border:1px solid rgba(232,168,124,.3); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.4);}
-.t-panel-title{ font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;color:var(--white);margin-bottom:24px;letter-spacing:2px; }
+
+#room-t .room-letter{color:var(--t);}
+
+.t-panel:not(:where(.reading-surface, .reading-surface *)) {background:rgba(0,0,0,.35);padding:32px;border:1px solid rgba(232,168,124,.3); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.4);}
+.t-panel-title:not(:where(.reading-surface, .reading-surface *)) { font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;color:var(--white);margin-bottom:24px;letter-spacing:2px; }
 .t-feed{display:flex;flex-direction:column;gap:16px;max-height:450px;overflow-y:auto; padding-right: 12px;}
 .t-feed::-webkit-scrollbar{width:6px;} .t-feed::-webkit-scrollbar-thumb{background:rgba(232,168,124,.5); border-radius: 6px;}
 .warmth-item{ padding:20px 24px;background:rgba(232,168,124,.08);border-left:2px solid rgba(232,168,124,.5);border-radius:0 6px 6px 0;font-size:14px;line-height:2;color:var(--fog);position:relative;animation:fadeSlideIn .5s ease; box-shadow: 0 2px 10px rgba(0,0,0,0.2);}
@@ -219,13 +217,7 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 .t-load-more:hover,.t-load-more:focus-visible{border-color:rgba(232,168,124,.8);background:rgba(232,168,124,.1);transform:translateY(-2px);outline:2px solid rgba(232,168,124,.35);outline-offset:3px;}
 .t-page-status{margin:0;color:rgba(232,230,225,.48);font-size:11px;letter-spacing:1.5px;}
 .echo-count{ font-family:'Cormorant Garamond',serif;font-size:17px;color:rgba(232,168,124,.6);margin-top:24px; }
-.t-send-panel{background:rgba(0,0,0,.35);padding:32px;border:1px solid rgba(232,168,124,.3); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.4);} .t-send-panel .t-panel-title{margin-bottom:20px;}
-.echo-pulse-ring{ width:100px;height:100px;border-radius:50%;border:1px solid rgba(232,168,124,.5);display:flex;align-items:center;justify-content:center;margin:32px auto 16px;position:relative; box-shadow: inset 0 0 25px rgba(232,168,124,0.2); }
-.echo-pulse-ring::before{ content:'';position:absolute;top:-10px;left:-10px;right:-10px;bottom:-10px;border-radius:50%;border:1px solid rgba(232,168,124,.3); }
-.echo-pulse-ring::after{ content:'';position:absolute;top:-20px;left:-20px;right:-20px;bottom:-20px;border-radius:50%;border:1px solid rgba(232,168,124,.15); }
-.echo-heart{ font-size:36px;line-height:1;animation:echopulse 2s ease-in-out infinite; }
-@keyframes echopulse{0%,100%{transform:scale(1);}50%{transform:scale(1.15); text-shadow: 0 0 20px var(--amber);}}
-.echo-label{ text-align:center;font-size:13px;letter-spacing:2px;color:rgba(232,168,124,.8);margin-bottom:20px; font-weight: bold;}
+
 /* ===== Room T 全螢幕共振漣漪特效 (高強度修正版) ===== */
 .ripple-overlay {
   position: fixed;
@@ -406,7 +398,7 @@ body.weather-cosmic {
   nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px 20px; }
 
   .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 120px 20px 60px; } .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) { font-size: 80px; top: 80px; right: 16px; }
-  .t-layout, .kintsugi-board { grid-template-columns: 1fr; }
+  .kintsugi-board { grid-template-columns: 1fr; }
 
   #hero-quotes-toggle { display: inline-flex !important; margin: 0 auto 36px; align-items: center; }
   .onboarding-box { padding: 24px 20px; margin-bottom: 40px; }
@@ -424,7 +416,7 @@ body.weather-cosmic {
 
 }
 @media(max-width:480px){
-  .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 110px 16px 40px; } .t-panel, .t-send-panel { padding: 20px; } .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px; font-size: 15px; }
+  .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 110px 16px 40px; } .t-panel:not(:where(.reading-surface, .reading-surface *)) { padding: 20px; } .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px; font-size: 15px; }
 
     .step-wrapper { margin-bottom: 56px; }
 }
@@ -782,7 +774,6 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 
 #room-p{--room-accent:201,168,76;background:radial-gradient(ellipse at 24% 75%,rgba(201,168,76,.10),transparent 38%),linear-gradient(145deg,#100e08,#080704 62%,#050504);}
 #room-a{--room-accent:122,158,159;background:radial-gradient(ellipse at 76% 20%,rgba(76,130,132,.16),transparent 40%),linear-gradient(160deg,#0b1a24,#061014 58%,#04090c);}
-#room-t{--room-accent:232,168,124;background:radial-gradient(ellipse at 52% 42%,rgba(199,105,73,.12),transparent 40%),linear-gradient(145deg,#150e0b,#0b0806 64%,#060504);}
 
 .room:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {
   content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -860,8 +851,7 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 
 .sand-msg,
 .warmth-item,
-.shard,
-.t-send-panel {
+.shard {
   border-color:rgba(255,255,255,.085)!important;
   background:linear-gradient(145deg,rgba(255,255,255,.042),rgba(255,255,255,.014))!important;
   box-shadow:0 16px 45px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.024);
@@ -1066,10 +1056,7 @@ textarea:focus:not(:where(.reading-room, .reading-surface, .reading-surface *)) 
 .t-feed {
     gap: 24px !important;
 }
-.t-layout {
-    gap: 32px !important;
-    margin-top: 48px !important;
-}
+
 .shard,
 .sand-msg,
 .warmth-item {
@@ -1125,7 +1112,7 @@ body {
     color: rgba(232,230,225,0.38) !important;
 }
 .p-step-label,
-.t-panel-title {
+.t-panel-title:not(:where(.reading-surface, .reading-surface *)) {
     font-size: 13px !important;
     font-weight: 500 !important;
     line-height: 1.6 !important;
@@ -1150,8 +1137,7 @@ body {
 .ob-btn,
 .star-tooltip,
 .a-warning-mask,
-.t-panel,
-.t-send-panel,
+.t-panel:not(:where(.reading-surface, .reading-surface *)),
 .action-btn:not(:where(.reading-surface, .reading-surface *)),
 .wrapped-card,
 .close-modal-btn,
@@ -1171,8 +1157,7 @@ body {
     background: transparent !important;
     box-shadow: none !important;
 }
-.t-panel,
-.t-send-panel,
+.t-panel:not(:where(.reading-surface, .reading-surface *)),
 .onboarding-box,
 .wrapped-card {
     border: 1px solid rgba(232,230,225,0.08) !important;
@@ -1953,21 +1938,10 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 #room-a .crisis-support{grid-column:1/13!important;grid-row:10!important;margin-top:72px!important}
 
 /* T — a two-way threshold: send on the left, receive on the right */
-#room-t{padding:clamp(120px,11vw,170px) clamp(28px,7vw,112px)!important;background:linear-gradient(90deg,#120d09 0 49.9%,#0d0b0a 50.1% 100%)!important}
-#room-t>.room-tag,#room-t>.room-title-wrap,#room-t>.desc-wrap{max-width:560px!important}
-#room-t .t-layout{position:relative!important;width:100%!important;max-width:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(64px,9vw,144px)!important;margin-top:96px!important}
-#room-t .t-layout::before{content:'EXCHANGE';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgba(232,168,124,.25) 20% 80%,transparent);font:10px 'Cormorant Garamond',serif;letter-spacing:.32em;color:rgba(232,168,124,.32);writing-mode:vertical-rl;padding-top:24px}
-#room-t .t-layout>div:first-child{grid-column:2!important;grid-row:1!important}
-#room-t .t-layout>div:nth-child(2){grid-column:1!important;grid-row:1!important}
-#room-t .t-layout>div:first-child::before,#room-t .t-layout>div:nth-child(2)::before{display:block;margin-bottom:22px;font:10px 'Cormorant Garamond',serif;letter-spacing:.34em;color:rgba(232,168,124,.5)}
-#room-t .t-layout>div:first-child::before{content:'02 / RECEIVE'}
-#room-t .t-layout>div:nth-child(2)::before{content:'01 / SEND'}
-#room-t .t-panel,#room-t .t-send-panel{padding:32px 0!important;background:transparent!important;border:0!important;border-top:1px solid rgba(232,168,124,.2)!important;border-radius:0!important;box-shadow:none!important}
+
+#room-t .t-panel:not(:where(.reading-surface, .reading-surface *)) {padding:32px 0!important;background:transparent!important;border:0!important;border-top:1px solid rgba(232,168,124,.2)!important;border-radius:0!important;box-shadow:none!important}
 #room-t .t-feed{max-height:620px!important;padding-right:20px!important;gap:0!important}
 #room-t .warmth-item{padding:28px 24px!important;border:0!important;border-bottom:1px solid rgba(232,168,124,.12)!important;background:transparent!important}
-#room-t .t-send-panel #t-input{min-height:180px!important;padding:28px 0!important}
-#room-t #t-submit-btn{margin-top:24px!important}
-#room-t .echo-pulse-ring{width:132px!important;height:132px!important;margin:44px auto 24px!important}
 
 /* H — the final chapter, not another dashboard */
 
@@ -1987,11 +1961,6 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
   #room-a #a-char{margin-top:-26px!important;margin-right:12px!important}
   #room-a .a-ritual-actions{margin-top:28px!important}
   #room-a #a-feed-wrapper{margin-top:88px!important}
-  #room-t{background:#110d09!important}
-  #room-t .t-layout{grid-template-columns:1fr!important;gap:72px!important;margin-top:72px!important}
-  #room-t .t-layout::before{display:none!important}
-  #room-t .t-layout>div:first-child{grid-column:1!important;grid-row:2!important}
-  #room-t .t-layout>div:nth-child(2){grid-column:1!important;grid-row:1!important}
 
 }
 @media(max-width:560px){#room-p .kintsugi-board{grid-template-columns:1fr!important}}
@@ -2002,7 +1971,6 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 .scroll-hint,
 .behance-float,
 .warmth-pulse,
-.echo-heart,
 .presence-spark.show,
 .lux-input-spark::after {animation-play-state:paused!important}
 body.empath-motion-idle #room-e .room-letter,
@@ -2072,17 +2040,14 @@ body.empath-motion-idle #room-t .warmth-item:first-child .warmth-pulse {animatio
 
   .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;overflow-x:clip!important}
 
-  #room-p,
-#room-t {height:auto!important;min-height:var(--empath-vh)!important;overflow-y:visible!important}
+  #room-p {height:auto!important;min-height:var(--empath-vh)!important;overflow-y:visible!important}
 
   #room-a{height:auto!important;min-height:var(--empath-vh)!important}
   .room-content:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .room>.room-content:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .step-wrapper,
 .desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.t-layout,
-.t-panel,
-.t-send-panel {width:100%!important;max-width:100%!important;min-width:0!important}
+.t-panel:not(:where(.reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;min-width:0!important}
   .room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;overflow:visible!important}
   .room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)) {max-width:100%!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.15!important}
   .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {max-width:100%!important;overflow-wrap:anywhere!important}
@@ -2104,8 +2069,6 @@ select {font-size:16px!important}
   #room-a .a-warning-mask{height:auto!important;min-height:0!important}
   #room-a .a-ritual-actions>*{width:100%!important}
 
-  #room-t{padding-left:max(20px,var(--empath-safe-left))!important;padding-right:max(20px,var(--empath-safe-right))!important}
-  #room-t .t-layout{height:auto!important;overflow:visible!important}
   #room-t .t-feed{width:100%!important;max-width:100%!important;max-height:none!important;overflow:visible!important;padding-right:0!important}
   #room-t .warmth-item{max-width:100%!important;overflow-wrap:anywhere!important}
   #room-t .t-load-more{width:100%;min-width:0;min-height:48px}
@@ -2127,7 +2090,7 @@ select {font-size:16px!important}
 
   #room-p>.step-wrapper:has(#p-input){padding-left:0!important}
   #room-a .a-warning-mask{padding:32px 18px!important}
-  #room-t .t-panel,#room-t .t-send-panel{padding-left:0!important;padding-right:0!important}
+  #room-t .t-panel:not(:where(.reading-surface, .reading-surface *)) {padding-left:0!important;padding-right:0!important}
 
   .empath-entry-question,.empath-room-ritual-line{max-width:calc(100vw - 28px)!important;padding-left:8px!important;padding-right:8px!important;overflow-wrap:anywhere!important}
 }
@@ -2281,8 +2244,7 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
     line-height: 1.95 !important;
   }
 
-  #room-p,
-#room-t {
+  #room-p {
     padding: 104px var(--empath-mobile-gutter) 76px !important;
   }
 
@@ -2314,11 +2276,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 
   #room-a .a-warning-mask {
     padding: 30px 20px !important;
-  }
-
-  #room-t .t-layout {
-    gap: 56px !important;
-    margin-top: 56px !important;
   }
 
   #room-h > .desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
@@ -3707,4 +3664,43 @@ body.weather-cosmic .weather-dot { background: var(--reading-m); }
 @media (max-width: 1000px) {
   .e-compose-column, .e-public-reading { max-width: 640px; margin-inline: auto; }
   .e-public-reading { margin-top: var(--reading-s12); }
+}
+/* T: a writing desk and a quiet explanation of resonance.
+   Public feed and safety actions retain their existing rules. */
+#room-t.reading-room {
+  --reading-accent: var(--reading-t);
+  --t: var(--reading-t);
+  --room-accent: 217, 138, 102;
+  min-height: 100svh;
+  padding: calc(144px + env(safe-area-inset-top, 0px)) clamp(24px, 6vw, 96px) var(--reading-s8);
+}
+#room-t > .reading-surface { max-width: 640px; }
+#room-t .t-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(48px, 6vw, 96px); width: 100%; margin-top: var(--reading-s8); }
+#room-t .t-layout > div { min-width: 0; }
+#room-t .t-layout > div:first-child { grid-column: 2; grid-row: 1; }
+#room-t .t-writing-column { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: var(--reading-s12); }
+.t-writing-column :is(.t-send-panel, .t-echo-panel) { padding: var(--reading-s4) 0 0; border-top: 1px solid var(--reading-line); }
+.t-writing-column .t-panel-title { margin: 0 0 var(--reading-s3); color: var(--reading-paper); font-size: 24px; font-weight: 400; line-height: 1.6; }
+.t-writing-column #t-input { display: block; width: 100%; min-height: 240px; padding: var(--reading-s2); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); color: var(--reading-paper); background: var(--reading-bg); font-size: var(--reading-body); line-height: 1.9; resize: vertical; }
+.t-writing-column #t-input::placeholder { color: var(--reading-muted); opacity: 1; }
+.t-writing-column #t-input:focus { border-color: var(--reading-accent); }
+.t-writing-column #t-char { margin: var(--reading-s1) 0 0; text-align: right; color: var(--reading-muted); font-size: var(--reading-xs); }
+.t-writing-column .t-send-panel > br { display: none; }
+.t-writing-column #t-submit-btn { display: block; width: 100%; min-height: 48px; margin-top: var(--reading-s4); padding: var(--reading-s2); color: var(--reading-paper); background: var(--reading-bg); border: 1px solid var(--reading-accent); border-radius: var(--reading-radius); font-size: var(--reading-sm); font-weight: 400; line-height: 1.7; white-space: normal; overflow-wrap: anywhere; }
+.t-writing-column #t-submit-btn:hover { background: #192638; }
+.t-writing-column #t-submit-btn:disabled { cursor: wait; color: var(--reading-muted); }
+.t-writing-column .echo-pulse-ring { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: var(--reading-s4) 0; border: 1px solid var(--reading-accent); border-radius: var(--reading-radius); }
+.t-writing-column .echo-heart { color: var(--reading-accent); font-size: 28px; line-height: 1; }
+.t-writing-column .echo-label { color: var(--reading-accent); font-size: var(--reading-sm); margin: 0 0 var(--reading-s2); }
+.t-writing-column .t-echo-copy { color: var(--reading-muted); font-size: var(--reading-body); line-height: 1.9; margin: 0; }
+.t-writing-column .presence-spark { visibility: hidden; min-height: 24px; margin-top: var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); line-height: 1.8; }
+.t-writing-column .presence-spark.show { visibility: visible; }
+.t-writing-column .presence-spark .spark-icon { display: none; }
+.t-writing-column #my-warmth-echo-msg { margin-top: var(--reading-s3); padding-top: var(--reading-s2); border-top: 1px solid var(--reading-line); color: var(--reading-accent); font-size: var(--reading-sm); line-height: 1.9; overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+  #room-t.reading-room { padding: calc(112px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) var(--reading-s8) max(24px, env(safe-area-inset-left, 0px)); }
+  #room-t > .reading-surface { margin-inline: auto; }
+  #room-t .t-layout { grid-template-columns: minmax(0, 1fr); gap: var(--reading-s12); max-width: 640px; margin-inline: auto; }
+  #room-t .t-layout > div:first-child { grid-column: 1; grid-row: 2; }
+  #room-t .t-writing-column { grid-column: 1; grid-row: 1; }
 }

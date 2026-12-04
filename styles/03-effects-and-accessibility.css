@@ -85,7 +85,7 @@
   nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px 20px; }
 
   .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 120px 20px 60px; } .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) { font-size: 80px; top: 80px; right: 16px; }
-  .t-layout, .kintsugi-board { grid-template-columns: 1fr; }
+  .kintsugi-board { grid-template-columns: 1fr; }
 
   #hero-quotes-toggle { display: inline-flex !important; margin: 0 auto 36px; align-items: center; }
   .onboarding-box { padding: 24px 20px; margin-bottom: 40px; }
@@ -103,7 +103,7 @@
 
 }
 @media(max-width:480px){
-  .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 110px 16px 40px; } .t-panel, .t-send-panel { padding: 20px; } .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px; font-size: 15px; }
+  .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 110px 16px 40px; } .t-panel:not(:where(.reading-surface, .reading-surface *)) { padding: 20px; } .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px; font-size: 15px; }
 
     .step-wrapper { margin-bottom: 56px; }
 }

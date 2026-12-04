@@ -160,7 +160,6 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 
 #room-p{--room-accent:201,168,76;background:radial-gradient(ellipse at 24% 75%,rgba(201,168,76,.10),transparent 38%),linear-gradient(145deg,#100e08,#080704 62%,#050504);}
 #room-a{--room-accent:122,158,159;background:radial-gradient(ellipse at 76% 20%,rgba(76,130,132,.16),transparent 40%),linear-gradient(160deg,#0b1a24,#061014 58%,#04090c);}
-#room-t{--room-accent:232,168,124;background:radial-gradient(ellipse at 52% 42%,rgba(199,105,73,.12),transparent 40%),linear-gradient(145deg,#150e0b,#0b0806 64%,#060504);}
 
 .room:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {
   content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -238,8 +237,7 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 
 .sand-msg,
 .warmth-item,
-.shard,
-.t-send-panel {
+.shard {
   border-color:rgba(255,255,255,.085)!important;
   background:linear-gradient(145deg,rgba(255,255,255,.042),rgba(255,255,255,.014))!important;
   box-shadow:0 16px 45px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.024);
