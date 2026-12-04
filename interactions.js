@@ -22,7 +22,7 @@
     const selector = [
       '.room-tag', '.room-title-wrap', '.desc-wrap', '.e-mode-toggle',
       '.input-area', '#e-draw-wrap', '.m-input-wrap', '.step-wrapper',
-      '.a-warning-mask', '.t-layout', '.h-journey'
+      '.a-warning-mask', '.h-journey'
     ].join(',');
     const items = qsa(selector).filter(element => !element.closest('.reading-surface'));
     items.forEach((element, index) => {
@@ -204,6 +204,30 @@
     new MutationObserver(markContent).observe(feed, { childList: true, subtree: true });
   }
 
+  function setupTWritingPresentation() {
+    const surface = document.querySelector('.t-writing-column');
+    if (!surface) return;
+    const normalizeNotice = () => {
+      const submit = surface.querySelector('#t-submit-btn');
+      for (const node of submit?.childNodes || []) {
+        if (node.nodeType !== Node.TEXT_NODE) continue;
+        const clean = node.textContent.replace(/^✨\s*/, '');
+        if (clean !== node.textContent) node.textContent = clean;
+      }
+      const notice = surface.querySelector('#my-warmth-echo-msg');
+      if (!notice) return;
+      // The backend owns the message/count; the stylesheet owns its presentation.
+      if (notice.hasAttribute('style')) notice.removeAttribute('style');
+      for (const node of notice.childNodes) {
+        if (node.nodeType !== Node.TEXT_NODE) continue;
+        const clean = node.textContent.replace(/^✦\s*/, '');
+        if (clean !== node.textContent) node.textContent = clean;
+      }
+    };
+    normalizeNotice();
+    new MutationObserver(normalizeNotice).observe(surface, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+  }
+
   function setupWritingPresentation() {
     const surface = document.querySelector('.e-writing-surface');
     if (!surface) return;
@@ -249,6 +273,7 @@
     setupHomePresentation();
     setupReadingNotes();
     setupWritingPresentation();
+    setupTWritingPresentation();
     setupEReadingPresentation();
     setupArchivePresentation();
     setupRoomStages();
