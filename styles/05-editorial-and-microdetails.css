@@ -32,14 +32,12 @@
     padding: 0 0 0 24px !important;
 }
 .kintsugi-board,
-.a-feed,
-.t-feed {
+.a-feed {
     gap: 24px !important;
 }
 
 .shard,
-.sand-msg,
-.warmth-item {
+.sand-msg {
     padding: 24px !important;
 }
 
@@ -72,8 +70,7 @@ body {
     letter-spacing: 0.04em !important;
 }
 .shard-text,
-.sand-msg-text,
-.warmth-item {
+.sand-msg-text {
     font-size: 15px !important;
     font-weight: 300 !important;
     line-height: 2 !important;
@@ -91,8 +88,7 @@ body {
     letter-spacing: 0.16em !important;
     color: rgba(232,230,225,0.38) !important;
 }
-.p-step-label,
-.t-panel-title:not(:where(.reading-surface, .reading-surface *)) {
+.p-step-label {
     font-size: 13px !important;
     font-weight: 500 !important;
     line-height: 1.6 !important;
@@ -106,18 +102,12 @@ body {
     line-height: 1 !important;
     letter-spacing: 0.2em !important;
 }
-.echo-btn {
-    font-size: 11px !important;
-    font-weight: 400 !important;
-    letter-spacing: 0.14em !important;
-}
 
 /* 03 — 克制的線條與器物邊角 */
 .onboarding-box,
 .ob-btn,
 .star-tooltip,
 .a-warning-mask,
-.t-panel:not(:where(.reading-surface, .reading-surface *)),
 .action-btn:not(:where(.reading-surface, .reading-surface *)),
 .wrapped-card,
 .close-modal-btn,
@@ -125,19 +115,16 @@ body {
     border-radius: 2px !important;
 }
 .shard,
-.sand-msg,
-.warmth-item {
+.sand-msg {
     border-radius: 0 !important;
 }
 .shard,
-.sand-msg,
-.warmth-item {
+.sand-msg {
     border: none !important;
     border-left: 1px solid rgba(var(--room-accent), 0.3) !important;
     background: transparent !important;
     box-shadow: none !important;
 }
-.t-panel:not(:where(.reading-surface, .reading-surface *)),
 .onboarding-box,
 .wrapped-card {
     border: 1px solid rgba(232,230,225,0.08) !important;
@@ -155,8 +142,7 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
 /* 04 — 沈靜一致的 UI 動態 */
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .action-btn:not(:where(.reading-surface, .reading-surface *)),
-.ob-btn,
-.echo-btn {
+.ob-btn {
     transition:
         color 320ms ease,
         background-color 320ms ease,
@@ -165,8 +151,7 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
         transform 320ms cubic-bezier(.22,.61,.36,1) !important;
 }
 .shard,
-.sand-msg,
-.warmth-item {
+.sand-msg {
     transition:
         border-color 400ms ease,
         background-color 400ms ease,
@@ -174,8 +159,7 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
         transform 400ms cubic-bezier(.22,.61,.36,1) !important;
 }
 .shard:hover,
-.sand-msg:hover,
-.warmth-item:hover {
+.sand-msg:hover {
     transform: translateY(-1px) !important;
     border-color: rgba(var(--room-accent),0.48) !important;
     background: rgba(var(--room-accent),0.025) !important;
@@ -293,10 +277,12 @@ body.aw-ready .room .aw-stage.aw-in {
 
 /* 5 — 精緻游標 */
 @media (pointer:fine) and (min-width:769px) {
-    html.aw-custom-cursor,html.aw-custom-cursor body,
-    html.aw-custom-cursor a,html.aw-custom-cursor button,
-    html.aw-custom-cursor [role="button"],html.aw-custom-cursor .shard,
-    html.aw-custom-cursor .echo-btn { cursor:none !important; }
+    html.aw-custom-cursor,
+html.aw-custom-cursor body,
+html.aw-custom-cursor a,
+html.aw-custom-cursor button,
+html.aw-custom-cursor [role="button"],
+html.aw-custom-cursor .shard { cursor:none !important; }
     html.aw-custom-cursor input,html.aw-custom-cursor textarea,
     html.aw-custom-cursor [contenteditable="true"] { cursor:text !important; }
     #cursor-glow {
@@ -403,14 +389,12 @@ body.aw-ready .room .aw-stage.aw-in {
 }
 
 /* 3 — 留言逐則被接收 */
-#t-feed > .lux-feed-item,
 #a-feed > .lux-feed-item {
     opacity:0;
     transform:translate3d(0,14px,0);
     animation:luxFeedReceive 700ms cubic-bezier(.23,1,.32,1) forwards !important;
     animation-delay:var(--feed-delay,0ms) !important;
 }
-#t-feed > .lux-feed-steady,
 #a-feed > .lux-feed-steady {
     opacity:1 !important;
     transform:none !important;

@@ -371,10 +371,6 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 
 /* T — a two-way threshold: send on the left, receive on the right */
 
-#room-t .t-panel:not(:where(.reading-surface, .reading-surface *)) {padding:32px 0!important;background:transparent!important;border:0!important;border-top:1px solid rgba(232,168,124,.2)!important;border-radius:0!important;box-shadow:none!important}
-#room-t .t-feed{max-height:620px!important;padding-right:20px!important;gap:0!important}
-#room-t .warmth-item{padding:28px 24px!important;border:0!important;border-bottom:1px solid rgba(232,168,124,.12)!important;background:transparent!important}
-
 /* H — the final chapter, not another dashboard */
 
 #room-h>.room-tag:not(:where(.reading-room, .reading-surface, .reading-surface *)) {margin-left:auto!important;margin-right:auto!important}
@@ -402,13 +398,11 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 .room .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .scroll-hint,
 .behance-float,
-.warmth-pulse,
 .presence-spark.show,
 .lux-input-spark::after {animation-play-state:paused!important}
 body.empath-motion-idle #room-e .room-letter,
-body.empath-motion-idle #room-p .room-letter,
-body.empath-motion-idle #room-t .warmth-item:first-child .warmth-pulse {animation-play-state:running!important}
-#room-t .warmth-item:not(:first-child) .warmth-pulse{animation:none!important;opacity:.24!important;transform:none!important;box-shadow:0 0 5px rgba(232,168,124,.28)!important}
+body.empath-motion-idle #room-p .room-letter {animation-play-state:running!important}
+
 .lux-input-host.has-input-energy .lux-input-spark::after{left:calc(100% - 5px)!important;opacity:.72!important;transform:none!important}
 .empath-contrast-flash{position:fixed!important;inset:0!important;z-index:9999999!important;pointer-events:none!important;opacity:0!important;background:rgba(232,230,225,.115)!important;mix-blend-mode:screen!important}
 .empath-contrast-flash.is-active{animation:empathContrastFlash 300ms cubic-bezier(.22,.61,.36,1) both!important}
