@@ -225,7 +225,7 @@ body.anniversary-mode .sand-timer-fill {
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .action-btn:not(:where(.reading-surface, .reading-surface *)) { padding: 16px 32px; }
 .ob-btn { padding: 16px 24px; }
-.e-msg, .sand-msg { padding: 24px 32px; }
+.sand-msg { padding: 24px 32px; }
 .warmth-item { padding: 24px; }
 
 /* 讓靈魂鑰匙的輸入框也跟著一起極簡化 */

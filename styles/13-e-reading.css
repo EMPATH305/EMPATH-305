@@ -1,0 +1,35 @@
+/* E reading: complete messages, ordinary paper-like rules, no decorative motion.
+   Safety action styles and dialogs are intentionally owned by their existing CSS. */
+.e-public-reading { grid-area: archive; min-width: 0; align-self: start; }
+.e-feed-container { position: relative; width: 100%; min-width: 0; }
+.e-feed-container::before { content: 'RECEIVED / ANONYMOUS'; display: block; margin-bottom: var(--reading-s3); color: var(--reading-muted); font: var(--reading-xs)/1.8 'Noto Serif TC', serif; letter-spacing: .02em; text-transform: lowercase; }
+.e-feed { display: grid; gap: 0; }
+.e-msg { min-width: 0; padding: var(--reading-s3) 0; border-bottom: 1px solid var(--reading-line); color: var(--reading-paper); font: var(--reading-body)/1.9 'Noto Serif TC', serif; letter-spacing: .02em; }
+.e-msg > .reading-surface { overflow-wrap: anywhere; }
+.e-msg > .reading-surface:not(.e-msg-anon, .e-msg-time, img) { white-space: pre-wrap; font-size: var(--reading-body); line-height: 1.9; }
+.e-msg-anon.reading-surface { margin-bottom: var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); text-transform: lowercase; }
+.e-msg-time.reading-surface { margin-top: var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); }
+.e-msg-img { display: block; max-width: 100%; height: auto; margin-block: var(--reading-s2); border-radius: var(--reading-radius); }
+/* Keep the controller's fade hook, while showing every rendered message fully. */
+.e-feed-fade { position: absolute; width: 0; height: 0; visibility: hidden; pointer-events: none; }
+.e-expand-btn { display: none; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: var(--reading-s3); padding: var(--reading-s2); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); background: var(--reading-bg); color: var(--reading-paper); font-size: var(--reading-sm); cursor: pointer; }
+.e-public-reading .data-state { display: grid; gap: var(--reading-s2); min-height: 112px; padding-block: var(--reading-s3); color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.9; }
+.e-public-reading .data-state[hidden] { display: none; }
+.e-public-reading .embedded-browser-help { display: block; font-size: var(--reading-sm); color: var(--reading-muted); }
+.e-public-reading .data-state-retry { justify-self: start; min-height: 48px; padding: var(--reading-s1) var(--reading-s2); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); color: var(--reading-paper); background: var(--reading-bg); font-size: var(--reading-sm); }
+.e-drift-dock { margin-top: var(--reading-s12); padding-top: var(--reading-s4); border-top: 1px solid var(--reading-line); min-width: 0; }
+.e-drift-kicker.reading-surface { margin: 0 0 var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); text-transform: lowercase; }
+#e-drift-title { margin: 0 0 var(--reading-s3); color: var(--reading-paper); font-size: clamp(24px, 2.6vw, 32px); font-weight: 400; line-height: 1.6; overflow-wrap: anywhere; }
+.e-drift-copy { margin: 0 0 var(--reading-s3); color: var(--reading-muted); font-size: var(--reading-body); line-height: 1.9; }
+.e-drift-receive-btn { width: 100%; min-height: 48px; padding: var(--reading-s2); border: 1px solid var(--reading-accent); border-radius: var(--reading-radius); background: var(--reading-bg); color: var(--reading-paper); font-size: var(--reading-sm); cursor: pointer; }
+.e-drift-receive-btn:disabled { cursor: wait; }
+.e-expand-btn:hover, .e-drift-receive-btn:hover, .e-public-reading .data-state-retry:hover { border-color: var(--reading-accent); background: #192638; }
+.e-drift-status { min-height: 24px; margin: var(--reading-s2) 0 0; color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.9; overflow-wrap: anywhere; }
+.e-drift-letter { margin-top: var(--reading-s4); padding-top: var(--reading-s3); border-top: 1px solid var(--reading-line); }
+.e-drift-letter[hidden] { display: none; }
+.e-drift-letter-label.reading-surface { margin: 0 0 var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); }
+#e-drift-letter-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--reading-body); line-height: 1.9; }
+@media (max-width: 1000px) {
+  .e-compose-column, .e-public-reading { max-width: 640px; margin-inline: auto; }
+  .e-public-reading { margin-top: var(--reading-s12); }
+}

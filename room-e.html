@@ -70,7 +70,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Noto+Serif+TC:wght@300;400;700&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=24.5.0">
+<link rel="stylesheet" href="styles.css?v=24.6.0">
 <script>
 /* EMPATH CONCEPTUAL ENTRY · paint guard */
 try {
@@ -304,6 +304,7 @@ try {
 <main id="main-content">
 <section id="room-e" class="room reading-room">
   <div class="room-letter">E</div>
+  <div class="e-compose-column">
   <div class="e-compose-panel">
   <div class="e-writing-surface reading-surface">
   <p class="room-tag">E — Emptiness / Exit</p>
@@ -379,23 +380,26 @@ try {
   </div>
 
   <section class="e-drift-dock" aria-labelledby="e-drift-title">
-      <p class="e-drift-kicker">LETTER DRIFT · ONE STRANGER</p>
-      <h2 id="e-drift-title" data-zh="拾起一封漂來的信" data-en="Pick up a drifting letter" data-ja="漂ってきた手紙を拾う" data-zh-cn="拾起一封漂来的信">拾起一封漂來的信</h2>
-      <p class="e-drift-copy" data-zh="它只會抵達一個人。你不會知道寄件者，寄件者也不會知道是你。" data-en="It reaches one person only. You will not know the sender, and they will not know you." data-ja="手紙が届くのは、たったひとり。互いの名前を知ることはありません。" data-zh-cn="它只会抵达一个人。你不会知道寄件者，寄件者也不会知道是你。">它只會抵達一個人。你不會知道寄件者，寄件者也不會知道是你。</p>
-      <button type="button" class="e-drift-receive-btn" id="e-drift-receive-btn" onclick="window.receiveDriftLetter()" data-zh="看看今天有沒有信漂來" data-en="See if a letter has arrived" data-ja="今日、手紙が届いているか見る" data-zh-cn="看看今天有没有信漂来">看看今天有沒有信漂來</button>
-      <p class="e-drift-status" id="e-drift-status" aria-live="polite"></p>
+      <p class="e-drift-kicker reading-surface">LETTER DRIFT · ONE STRANGER</p>
+      <h2 class="reading-surface" id="e-drift-title" data-zh="拾起一封漂來的信" data-en="Pick up a drifting letter" data-ja="漂ってきた手紙を拾う" data-zh-cn="拾起一封漂来的信">拾起一封漂來的信</h2>
+      <p class="e-drift-copy reading-surface" data-zh="它只會抵達一個人。你不會知道寄件者，寄件者也不會知道是你。" data-en="It reaches one person only. You will not know the sender, and they will not know you." data-ja="手紙が届くのは、たったひとり。互いの名前を知ることはありません。" data-zh-cn="它只会抵达一个人。你不会知道寄件者，寄件者也不会知道是你。">它只會抵達一個人。你不會知道寄件者，寄件者也不會知道是你。</p>
+      <button type="button" class="e-drift-receive-btn reading-surface" id="e-drift-receive-btn" onclick="window.receiveDriftLetter()" data-zh="看看今天有沒有信漂來" data-en="See if a letter has arrived" data-ja="今日、手紙が届いているか見る" data-zh-cn="看看今天有没有信漂来">看看今天有沒有信漂來</button>
+      <p class="e-drift-status reading-surface" id="e-drift-status" aria-live="polite"></p>
       <article class="e-drift-letter" id="e-drift-letter" hidden>
-          <p class="e-drift-letter-label" data-zh="一封來自陌生人的信" data-en="A letter from a stranger" data-ja="見知らぬ誰かからの手紙" data-zh-cn="一封来自陌生人的信">一封來自陌生人的信</p>
-          <blockquote id="e-drift-letter-text"></blockquote>
+          <p class="e-drift-letter-label reading-surface" data-zh="一封來自陌生人的信" data-en="A letter from a stranger" data-ja="見知らぬ誰かからの手紙" data-zh-cn="一封来自陌生人的信">一封來自陌生人的信</p>
+          <blockquote class="reading-surface" id="e-drift-letter-text"></blockquote>
           <div id="e-drift-letter-actions"></div>
       </article>
   </section>
   
+  </div>
+  <div class="e-public-reading">
   <div class="e-feed-container">
     <div class="e-feed" id="e-feed"></div>
     <div class="e-feed-fade" id="e-feed-fade"></div>
   </div>
-  <button type="button" id="e-expand-btn" class="e-expand-btn" onclick="window.toggleEFeed()"></button>
+  <button type="button" id="e-expand-btn" class="e-expand-btn reading-surface" onclick="window.toggleEFeed()"></button>
+  </div>
 
 </section>
 
@@ -469,7 +473,7 @@ try {
 
 
 <script defer src="collective-calendar.js?v=21.1.0"></script>
-<script src="interactions.js?v=24.5.0"></script>
+<script src="interactions.js?v=24.6.0"></script>
 <script src="room-router.js?v=20.5"></script>
 <script type="module" src="private-weather.mjs?v=24.0.0"></script>
 

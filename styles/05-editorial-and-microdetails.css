@@ -33,7 +33,6 @@
 }
 .kintsugi-board,
 .a-feed,
-.e-feed,
 .t-feed {
     gap: 24px !important;
 }
@@ -41,7 +40,6 @@
     gap: 32px !important;
     margin-top: 48px !important;
 }
-.e-msg,
 .shard,
 .sand-msg,
 .warmth-item {
@@ -78,14 +76,12 @@ body {
 }
 .shard-text,
 .sand-msg-text,
-.warmth-item,
-.e-msg {
+.warmth-item {
     font-size: 15px !important;
     font-weight: 300 !important;
     line-height: 2 !important;
     letter-spacing: 0.035em !important;
 }
-.e-msg-time,
 .shard-healed-tag,
 .sand-timer-label,
 .sand-time-left,
@@ -132,13 +128,11 @@ body {
 .toast {
     border-radius: 2px !important;
 }
-.e-msg,
 .shard,
 .sand-msg,
 .warmth-item {
     border-radius: 0 !important;
 }
-.e-msg,
 .shard,
 .sand-msg,
 .warmth-item {
@@ -175,7 +169,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
         opacity 320ms ease,
         transform 320ms cubic-bezier(.22,.61,.36,1) !important;
 }
-.e-msg,
 .shard,
 .sand-msg,
 .warmth-item {
@@ -185,7 +178,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
         opacity 400ms ease,
         transform 400ms cubic-bezier(.22,.61,.36,1) !important;
 }
-.e-msg:hover,
 .shard:hover,
 .sand-msg:hover,
 .warmth-item:hover {
@@ -202,12 +194,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
 
 /* 05 — 三個高密度區域的章節留白 */
 /* E：輸入儀式與公共留言牆分章 */
-
-#room-e .e-feed-container {
-    margin-top: 0 !important;
-    padding-top: 48px !important;
-    border-top: 1px solid rgba(232,230,225,0.06) !important;
-}
 
 /* P：茶碗、進度與碎片牆分章 */
 #room-p .p-vessel {
@@ -422,7 +408,6 @@ body.aw-ready .room .aw-stage.aw-in {
 }
 
 /* 3 — 留言逐則被接收 */
-#e-feed > .lux-feed-item,
 #t-feed > .lux-feed-item,
 #a-feed > .lux-feed-item {
     opacity:0;
@@ -430,7 +415,6 @@ body.aw-ready .room .aw-stage.aw-in {
     animation:luxFeedReceive 700ms cubic-bezier(.23,1,.32,1) forwards !important;
     animation-delay:var(--feed-delay,0ms) !important;
 }
-#e-feed > .lux-feed-steady,
 #t-feed > .lux-feed-steady,
 #a-feed > .lux-feed-steady {
     opacity:1 !important;

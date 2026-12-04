@@ -33,7 +33,7 @@
 
   function setupFeedRhythm() {
     const seen = new Map();
-    const feeds = ['e-feed','t-feed','a-feed']
+    const feeds = ['t-feed','a-feed']
       .map(id => document.getElementById(id))
       .filter(Boolean);
     feeds.forEach(feed => seen.set(feed,new Set()));

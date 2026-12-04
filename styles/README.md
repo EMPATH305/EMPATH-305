@@ -15,8 +15,10 @@ Edit these source files, then run `npm run build:css`. Commit both the sources a
 | 07-responsive-and-layout.css | Mobile/in-app viewport, accessibility and layout overrides |
 | 08-room-and-community-refinements.css | Later room refinements, community safety and calendar |
 | 09-home.css | Consolidated homepage: navigation, hero, check-in, entrances and footer |
-| 11-h-archive.css | H annual calendar, private archive and future letters |
 | 10-room-reading.css | M reading/writing stage and H introduction, route and seven-day view |
+| 11-h-archive.css | H annual calendar, private archive and future letters |
+| 12-e-writing.css | E writing controls and room layout |
+| 13-e-reading.css | E public feed and drift-letter reading |
 
 The browser continues to request only `styles.css`; source files are not linked or precached individually. Concatenation adds no separators and performs no minification, URL rewriting or reordering. Relative asset URLs remain relative to root `styles.css`.
 
@@ -28,4 +30,4 @@ M and H use `.reading-surface` on the selected sections and `.reading-room` on t
 
 All seven footers and the fixed utility dock reuse `09-home.css`. Prior footer/button declarations are retired, not overridden. The dock retains the existing scroll thresholds and safe viewport offsets; fortune cooldown presentation is normalized without changing its timer. Dialog contents retain their original styles.
 
-E writing controls use `.e-writing-surface.reading-surface` and `12-e-writing.css`. Crisis support remains outside that wrapper; E feed and drift reading controls retain their styles.
+E writing controls use `.e-writing-surface.reading-surface` and `12-e-writing.css`. Crisis support remains outside that wrapper. E public feed and drift reading controls are consolidated in `13-e-reading.css`. Safety actions are deliberately outside `.reading-surface`; presentation code marks only text/image content and data states. The left column groups composition and drift reading; the right groups the public feed and its expand button so full messages are never clipped.
