@@ -20,6 +20,8 @@ for (const width of [375, 1440]) {
       }
       return route.fulfill({ headers: cors, contentType: 'application/json', body: JSON.stringify({ data: { accepted: true, totalVisitors: 0 } }) });
     });
+    // Test authored translations independently of the asynchronous external translator.
+    await page.route(/https:\/\/translate\.(?:google\.com|googleapis\.com|googleusercontent\.com)\//i, route => route.abort());
     await page.route(/firestore\.googleapis\.com|google-analytics\.com|googletagmanager\.com/i, route => route.abort());
     await page.addInitScript(() => {
       sessionStorage.setItem('empath_concept_entry_seen', 'true');
@@ -54,6 +56,7 @@ for (const width of [375, 1440]) {
     for (const lang of ['en', 'ja', 'es', 'fr', 'de', 'zh-cn', 'zh']) {
       await page.evaluate(lang => window.switchLang(lang), lang);
       await expect(input).toHaveValue(draft);
+      await expect(submit).toHaveText(await submit.getAttribute('data-' + lang));
       expect((await page.evaluate(readingAudit)).issues).toEqual([]);
     }
     await page.locator('.p-writing-surface .presence-spark').evaluate(el => el.classList.add('show'));
