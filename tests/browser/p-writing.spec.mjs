@@ -47,8 +47,12 @@ for (const width of [375, 1440]) {
     await expect(page.locator('#p-canvas')).toBeVisible();
     await expect(page.locator('#p-board.reading-surface')).toHaveCount(0);
     await expect(page.locator('.crisis-support')).toBeVisible();
+    // Show offscreen legacy stages in the full-page capture without editing their behavior.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(page.locator('#room-p > .step-wrapper').nth(1)).toHaveCSS('opacity', '1');
     await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo({ top: 0, behavior: 'instant' }); });
     await info.attach(`p-writing-${width}.png`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await input.fill('a'.repeat(510));
     await expect(input).toHaveValue('a'.repeat(500));
     await expect(page.locator('#p-char')).toHaveText('500 / 500');
