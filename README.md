@@ -9,9 +9,46 @@
 
 ---
 
-## v24.0 · 私人情緒氣象台首階段
+## 目前版本：v24.9.0
 
-H 房可自願開啟本機房間足跡，查看近 7／30 天的造訪天數。預設關閉，同一天同一房只記一次；不保存投稿原文、不推斷情緒，也不加入雲端備份。可暫停或清除，與既有自選心情、未來信各自保存。星圖卡片匯出與保留句子為下一階段。
+更新日期：2026-12-05。最新已發布項目為 **P 房介紹與投稿區的閱讀及操作整理**，見 [PR #85](https://github.com/EMPATH305/EMPATH-305/pull/85)。這是分批外觀更新，並非整個 P 房或全站改版已完成。
+
+| 階段 | 目前狀態 |
+| --- | --- |
+| v22 穩定性與監測 | 已建立投稿防重複、儲存容錯、技術監測與瀏覽器回歸測試；公開 App Check 強制執行仍需分階段評估。 |
+| v23 架構整理 | 已拆分前端、CSS、互動與 Functions 來源，並修正即時訂閱生命週期；v23.28 後已結束本輪發布驗收並進入 v24，詳見 [驗收紀錄與限制](docs/v23-acceptance.md)。 |
+| v24.0 私人情緒氣象台 | 已上線自願開啟、預設關閉的本機房間足跡摘要；匯出星圖卡片與保留句子尚未實作。 |
+| v24.1–v24.9 外觀整理 | 已完成首頁、共用導覽／頁尾／工具列，以及 M／H 指定閱讀區、E／T 投稿與閱讀區、P 介紹與投稿區。 |
+| 下一批 | P 房金繼畫布周邊、修補進度與公開碎片區，接著 A 房及全站最終驗收。 |
+
+### v24 版本更新紀錄
+
+| 版本 | 已完成內容 | 變更紀錄 |
+| --- | --- | --- |
+| v24.9 | P 房介紹與第一步投稿區左對齊，統一字級、輸入框及送出按鈕；移除舊效果，保留第二步金繼與安全介面。 | [#85](https://github.com/EMPATH305/EMPATH-305/pull/85) |
+| v24.8 | T 房公開留言、共振操作、分頁與回聲提示的閱讀整理。 | [#84](https://github.com/EMPATH305/EMPATH-305/pull/84) |
+| v24.7 | T 房介紹、投稿控制與 Echo Pulse 說明的字級、間距及動態整理。 | [#83](https://github.com/EMPATH305/EMPATH-305/pull/83) |
+| v24.6 | E 房公開留言與漂流信閱讀區整理，保留展開、隱藏、檢舉與拾信流程。 | [#82](https://github.com/EMPATH305/EMPATH-305/pull/82) |
+| v24.5 | E 房文字與繪圖投稿控制整理，保留模式切換與投稿行為。 | [#81](https://github.com/EMPATH305/EMPATH-305/pull/81) |
+| v24.4 | 七頁共用頁尾與固定工具列統一，收斂陰影、動態與重複規則。 | [#80](https://github.com/EMPATH305/EMPATH-305/pull/80) |
+| v24.3 | H 房年曆、私人封存與未來信閱讀整理，統一六房導覽。 | [#79](https://github.com/EMPATH305/EMPATH-305/pull/79) |
+| v24.2 | M 房閱讀／書寫區與 H 房介紹、動線、七日紀錄整理，改善手機留白。 | [#78](https://github.com/EMPATH305/EMPATH-305/pull/78) |
+| v24.1 | 首頁導覽、Hero、心情選擇、六入口、創作者按鈕與頁尾整理；保留藍黑底，使用裝飾漢字與同等權重的清單入口。 | [#77](https://github.com/EMPATH305/EMPATH-305/pull/77) |
+| v24.0 | 私人情緒氣象台首階段：近 7／30 天本機房間足跡摘要。 | [#76](https://github.com/EMPATH305/EMPATH-305/pull/76) |
+
+### v24.9 驗收與已知限制
+
+- [發布前 CI](https://github.com/EMPATH305/EMPATH-305/actions/runs/47503836771)：197 項程式測試（前端 89、後端 108）、106 項瀏覽器測試通過；另有 104 項刻意略過的重複專案案例，失敗與不穩定重試皆為 0。
+- P 投稿區已以 375px／1440px 檢查版面，涵蓋字數上限、鍵盤焦點、七種內建語言、HSP／減少動態、失敗保留原文及沿用 request ID 重試。完整截圖採減少動態模式，讓下方既有進場區塊完整顯示。
+- 自動化測試隔離 Functions、App Check 與 Firestore；不代表已驗證正式投稿、真實 iOS Safari 或 App 內瀏覽器。七頁 HTML 與 CSS、互動程式、Service Worker 的線上檔案已比對發布版本。
+- **待處理：外部 Google 翻譯競態。** 快速切換語言時，外部翻譯可能覆寫 P／T 按鈕文字。E／P／T 投稿測試隔離外部翻譯，只驗證內建文案切換；正式網站的既有整合未改，此問題尚未修復。
+- 本批保留作者文字、多語屬性、焦點與安全操作；未改後端、投稿資料流程及金繼畫布邏輯。全站 CSS 的 `!important` 由 916 降至 895，`box-shadow` 宣告由 58 降至 57；這是 v24.8 → v24.9 的差異，不代表全站已清除舊規則。
+
+### 私人情緒氣象台的目前範圍
+
+H 房可自願開啟本機房間足跡，查看近 7／30 天的造訪天數。預設關閉，同一天同一房只記一次；不保存投稿原文、不推斷情緒，也不加入雲端備份。可暫停或清除，與既有自選心情、未來信各自保存。星圖卡片匯出與保留句子尚未實作，詳見 [功能範圍](docs/v24-private-weather-scope.md)。
+
+以下 v19–v23 條目保留各版本發布當時的紀錄；其中「尚未完成／下一批」描述歷史進度，目前狀態以上方摘要為準。
 
 ## ✦ 關於 EMPATH (About the Sanctuary)
 
@@ -421,6 +458,12 @@ App Check 的觀察條件、查詢方式、啟用順序與回復程序記錄於 
 - 陪伴期限從開啟時計算，背景與等待加入回應的時間都計入；關閉後到達的加入回應不再啟動資源。過期後返回直接結束陪伴。
 - 前端快取更新至 v23.27.0，無須部署 Firebase。自動化測試使用模擬 DOM／時鐘與既有訂閱管理器，真機驗收仍列於 v23 清單。
 
+## ✦ v23.28 Mobile H/M layout and release gate
+
+- M 房手機星空保留獨立空間，限制代表星數量與光暈，點擊判定只包含實際繪出的星星；H 房改用直向旅程與單欄每日紀錄。
+- 瀏覽器回歸涵蓋 320／390／768px、密集高亮星星、文字邊界與點擊選取，詳見 [PR #75](https://github.com/EMPATH305/EMPATH-305/pull/75)。
+- 使用者接受本次排版後，v23 本輪發布驗收結束，進入 v24；實際裝置／瀏覽器矩陣未完整記錄，不能視為獨立驗證的 iOS 相容性結果。
+
 ### 首次部署 v20.5
 
 1. Firebase Authentication 啟用 Google 登入，並將正式網站網域加入 Authorized domains。
@@ -450,10 +493,37 @@ App Check 的觀察條件、查詢方式、啟用順序與回復程序記錄於 
 
 ### 開發與部署
 
+本機驗證（CI 使用 Node.js 22）：
+
 ```bash
+npm ci
+npm ci --prefix functions --ignore-scripts
 npm test
-npx firebase-tools deploy --only firestore:rules,firestore:indexes --project empath-62582
 ```
+
+需要瀏覽器回歸時，再執行：
+
+```bash
+npx playwright install --with-deps chromium
+npm run test:browser
+```
+
+| 修改來源 | 建置命令 | 必須一併提交的產物 |
+| --- | --- | --- |
+| `styles/` | `npm run build:css` | `styles.css` |
+| `interactions/` | `npm run build:interactions` | `interactions.js` |
+| `frontend/` | `npm run build:frontend` | `firebase-app.js` |
+
+請修改來源檔後建置，不直接修改生成檔；`npm test` 會核對三份產物與來源是否一致。樣式邊界見 [styles/README.md](styles/README.md)，前端來源說明見 [frontend/README.md](frontend/README.md)。
+
+GitHub Pages 發布靜態網站，不會部署 Firebase Functions 或資料庫規則。v24.1–v24.9 外觀更新無須部署後端；只有實際修改相應後端／規則並完成驗證時，才依變更範圍執行：
+
+```bash
+firebase deploy --project empath-62582 --only "functions:empath-backend"
+firebase deploy --project empath-62582 --only firestore:rules,firestore:indexes
+```
+
+目前網站資產與 Service Worker 版本為 `24.9.0`；`package.json` 的套件版本仍為 `24.0.0`，不作為這一系列外觀更新的發布版本依據。本次 README 整理不提高網站快取版本。
 
 Firebase App Check 的 reCAPTCHA Enterprise 網站金鑰是公開的客戶端識別值，可放入靜態網站；其安全性來自受限制的網域與後端驗證。應先觀察指標，再逐步啟用強制執行。
 
