@@ -103,7 +103,7 @@
 
 }
 @media(max-width:480px){
-  .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 110px 16px 40px; } .t-panel:not(:where(.reading-surface, .reading-surface *)) { padding: 20px; } .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px; font-size: 15px; }
+  .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 110px 16px 40px; }  .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px; font-size: 15px; }
 
     .step-wrapper { margin-bottom: 56px; }
 }
@@ -226,7 +226,6 @@ body.anniversary-mode .sand-timer-fill {
 .action-btn:not(:where(.reading-surface, .reading-surface *)) { padding: 16px 32px; }
 .ob-btn { padding: 16px 24px; }
 .sand-msg { padding: 24px 32px; }
-.warmth-item { padding: 24px; }
 
 /* 讓靈魂鑰匙的輸入框也跟著一起極簡化 */
 

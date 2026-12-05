@@ -236,7 +236,6 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 .room .send-btn:hover:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {transform:translateX(130%);}
 
 .sand-msg,
-.warmth-item,
 .shard {
   border-color:rgba(255,255,255,.085)!important;
   background:linear-gradient(145deg,rgba(255,255,255,.042),rgba(255,255,255,.014))!important;
@@ -245,7 +244,6 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
   transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s ease,box-shadow .45s ease,background .45s ease;
 }
 .sand-msg:hover,
-.warmth-item:hover,
 .shard:hover {
   transform:translateY(-3px);
   border-color:rgba(var(--room-accent),.32)!important;
@@ -361,15 +359,6 @@ body.visual-ready .room .desc-wrap.is-revealed:not(:where(.reading-room, .readin
 }
 
 /* T 房間溫暖卡：更輕盈 */
-.warmth-item {
-    border-left: 1px solid rgba(232,168,124,0.25) !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    padding: 20px 24px !important;
-    box-shadow: none !important;
-    font-size: 15px !important;
-    line-height: 2.2 !important;
-}
 
 /* 房間標題：加上極細的底部分隔線 */
 .room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {

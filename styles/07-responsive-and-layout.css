@@ -15,8 +15,7 @@
   .room-content:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .room>.room-content:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .step-wrapper,
-.desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.t-panel:not(:where(.reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;min-width:0!important}
+.desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;min-width:0!important}
   .room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;overflow:visible!important}
   .room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)) {max-width:100%!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.15!important}
   .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {max-width:100%!important;overflow-wrap:anywhere!important}
@@ -38,10 +37,6 @@ select {font-size:16px!important}
   #room-a .a-warning-mask{height:auto!important;min-height:0!important}
   #room-a .a-ritual-actions>*{width:100%!important}
 
-  #room-t .t-feed{width:100%!important;max-width:100%!important;max-height:none!important;overflow:visible!important;padding-right:0!important}
-  #room-t .warmth-item{max-width:100%!important;overflow-wrap:anywhere!important}
-  #room-t .t-load-more{width:100%;min-width:0;min-height:48px}
-
   #room-h .visitor-card {width:100%!important;max-width:100%!important}
 
   #room-h .action-btn{width:100%!important;min-width:0!important}
@@ -59,7 +54,6 @@ select {font-size:16px!important}
 
   #room-p>.step-wrapper:has(#p-input){padding-left:0!important}
   #room-a .a-warning-mask{padding:32px 18px!important}
-  #room-t .t-panel:not(:where(.reading-surface, .reading-surface *)) {padding-left:0!important;padding-right:0!important}
 
   .empath-entry-question,.empath-room-ritual-line{max-width:calc(100vw - 28px)!important;padding-left:8px!important;padding-right:8px!important;overflow-wrap:anywhere!important}
 }
@@ -140,10 +134,9 @@ select {font-size:16px!important}
   html.aw-custom-cursor,
   html.aw-custom-cursor body { cursor: auto !important; }
   html.aw-custom-cursor a,
-  html.aw-custom-cursor button,
-  html.aw-custom-cursor [role="button"],
-  html.aw-custom-cursor .shard,
-  html.aw-custom-cursor .echo-btn { cursor: pointer !important; }
+html.aw-custom-cursor button,
+html.aw-custom-cursor [role="button"],
+html.aw-custom-cursor .shard { cursor: pointer !important; }
   html.aw-custom-cursor input,
   html.aw-custom-cursor textarea,
   html.aw-custom-cursor [contenteditable="true"] { cursor: text !important; }
@@ -196,13 +189,11 @@ select {font-size:16px!important}
 
 textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .sand-msg,
-.warmth-item,
 .shard-text {
   line-height: 1.9 !important;
 }
 
 #room-p .shard-text,
-#room-t .warmth-item,
 #room-a .sand-msg {
   text-wrap: pretty;
 }

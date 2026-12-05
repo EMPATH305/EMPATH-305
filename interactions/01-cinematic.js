@@ -204,6 +204,26 @@
     new MutationObserver(markContent).observe(feed, { childList: true, subtree: true });
   }
 
+  function setupTReadingPresentation() {
+    const panel = document.querySelector('.t-reading-panel');
+    if (!panel) return;
+    const markContent = () => {
+      for (const element of panel.querySelectorAll('.data-state, .t-pagination, .echo-btn')) {
+        element.classList.add('reading-surface');
+      }
+      for (const element of panel.querySelectorAll('.warmth-item > div:not(.warmth-pulse, .content-safety-actions)')) {
+        element.classList.add('warmth-message', 'reading-surface');
+      }
+      for (const glyph of panel.querySelectorAll('.echo-btn .heart')) {
+        if (glyph.textContent !== '脈') glyph.textContent = '脈';
+        glyph.setAttribute('aria-hidden', 'true');
+      }
+    };
+    // Never replace a message or button: retain user text, labels and event listeners.
+    markContent();
+    new MutationObserver(markContent).observe(panel, { childList: true, subtree: true });
+  }
+
   function setupTWritingPresentation() {
     const surface = document.querySelector('.t-writing-column');
     if (!surface) return;
@@ -274,6 +294,7 @@
     setupReadingNotes();
     setupWritingPresentation();
     setupTWritingPresentation();
+    setupTReadingPresentation();
     setupEReadingPresentation();
     setupArchivePresentation();
     setupRoomStages();

@@ -1,0 +1,23 @@
+/* T public reading. Content and controls opt into reading typography;
+   safety actions keep their original subtree and styles. */
+.t-reading-panel { min-width: 0; padding-top: var(--reading-s4); border-top: 1px solid var(--reading-line); }
+.t-reading-panel > .t-panel-title { margin: 0 0 var(--reading-s3); color: var(--reading-paper); font-size: 24px; font-weight: 400; line-height: 1.6; }
+.t-feed { display: grid; gap: 0; width: 100%; min-width: 0; -webkit-user-select: text; user-select: text; }
+.warmth-item { min-width: 0; padding: var(--reading-s3) 0; border-bottom: 1px solid var(--reading-line); color: var(--reading-paper); font: var(--reading-body)/1.9 'Noto Serif TC', serif; letter-spacing: .02em; }
+.warmth-message { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--reading-body); line-height: 1.9; }
+.warmth-pulse { display: none; }
+.echo-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--reading-s1); min-height: 48px; margin-top: var(--reading-s3); padding: var(--reading-s1) var(--reading-s2); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); background: var(--reading-bg); color: var(--reading-paper); font-size: var(--reading-sm); line-height: 1.7; cursor: pointer; }
+.echo-btn .heart { color: var(--reading-accent); }
+.echo-btn:hover { border-color: var(--reading-accent); background: #192638; }
+.echo-btn.pulsed { border-color: var(--reading-accent); background: #233448; text-decoration: underline; text-underline-offset: .3em; cursor: default; }
+.t-pagination { display: grid; gap: var(--reading-s2); margin-top: var(--reading-s3); }
+.t-pagination[hidden] { display: none; }
+.t-load-more { width: 100%; min-height: 48px; padding: var(--reading-s2); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); background: var(--reading-bg); color: var(--reading-paper); font-size: var(--reading-sm); line-height: 1.7; overflow-wrap: anywhere; }
+.t-load-more:hover, .t-reading-panel .data-state-retry:hover { border-color: var(--reading-accent); background: #192638; }
+.t-page-status { margin: 0; color: var(--reading-muted); font-size: var(--reading-xs); }
+.echo-count { margin-top: var(--reading-s3); color: var(--reading-muted); font-size: var(--reading-sm); }
+.echo-count:empty { display: none; }
+.t-reading-panel .data-state { display: grid; gap: var(--reading-s2); min-height: 112px; padding-block: var(--reading-s3); color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.9; }
+.t-reading-panel .data-state[hidden] { display: none; }
+.t-reading-panel .embedded-browser-help { display: block; font-size: var(--reading-sm); color: var(--reading-muted); }
+.t-reading-panel .data-state-retry { justify-self: start; min-height: 48px; padding: var(--reading-s1) var(--reading-s2); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); background: var(--reading-bg); color: var(--reading-paper); font-size: var(--reading-sm); text-transform: lowercase; }

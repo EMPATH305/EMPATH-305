@@ -20,6 +20,7 @@ Edit these source files, then run `npm run build:css`. Commit both the sources a
 | 12-e-writing.css | E writing controls and room layout |
 | 13-e-reading.css | E public feed and drift-letter reading |
 | 14-t-writing.css | T introduction, writing controls and Echo Pulse explanation |
+| 15-t-reading.css | T public messages, resonance controls and pagination |
 
 The browser continues to request only `styles.css`; source files are not linked or precached individually. Concatenation adds no separators and performs no minification, URL rewriting or reordering. Relative asset URLs remain relative to root `styles.css`.
 
@@ -33,4 +34,4 @@ All seven footers and the fixed utility dock reuse `09-home.css`. Prior footer/b
 
 E writing controls use `.e-writing-surface.reading-surface` and `12-e-writing.css`. Crisis support remains outside that wrapper. E public feed and drift reading controls are consolidated in `13-e-reading.css`. Safety actions are deliberately outside `.reading-surface`; presentation code marks only text/image content and data states. The left column groups composition and drift reading; the right groups the public feed and its expand button so full messages are never clipped.
 
-T introduction and `.t-writing-column` use reading surfaces in `14-t-writing.css`. Shared panel rules exclude this column; the public stream and its safety actions retain their existing rules. Return-echo presentation removes only its generated inline decoration and leading ornamental star, preserving the backend notification text and count.
+T introduction and `.t-writing-column` use reading surfaces in `14-t-writing.css`. T public reading uses `15-t-reading.css`; legacy panel rules are retired. Presentation code marks only message text, resonance controls, pagination and data states. Safety actions retain their original subtree/styles, outside reading surfaces. Return-echo presentation removes only its generated inline decoration and leading ornamental star, preserving the backend notification text and count.
