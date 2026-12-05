@@ -88,7 +88,7 @@ body {
     letter-spacing: 0.16em !important;
     color: rgba(232,230,225,0.38) !important;
 }
-.p-step-label {
+.p-step-label:not(:where(.reading-surface, .reading-surface *)) {
     font-size: 13px !important;
     font-weight: 500 !important;
     line-height: 1.6 !important;

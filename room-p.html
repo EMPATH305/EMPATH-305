@@ -70,7 +70,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Noto+Serif+TC:wght@300;400;700&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=24.8.0">
+<link rel="stylesheet" href="styles.css?v=24.9.0">
 <script>
 /* EMPATH CONCEPTUAL ENTRY · paint guard */
 try {
@@ -302,15 +302,15 @@ try {
 </nav>
 
 <main id="main-content">
-<section id="room-p" class="room">
+<section id="room-p" class="room reading-room">
   <div class="room-letter">P</div>
-  <p class="room-tag">P — Piece / Pain</p>
-  <div class="room-title-wrap">
+  <p class="room-tag reading-surface">P — Piece / Pain</p>
+  <div class="room-title-wrap reading-surface">
       <h1 class="room-title" data-zh="碎片修補" data-en="Kintsugi Repair" data-ja="欠片の修復" data-es="Reparación Kintsugi" data-fr="Réparation Kintsugi" data-de="Kintsugi-Reparatur" data-zh-cn="碎片修补">碎片修補</h1>
       <svg class="room-title-icon" viewBox="0 0 24 24" fill="none" stroke="var(--p)" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
   </div>
   
-  <div class="desc-wrap">
+  <div class="desc-wrap reading-surface">
       <p class="room-desc" onclick="window.speakText(this.textContent)" data-zh-title="點擊聆聽" data-en-title="Click to listen" data-ja-title="クリックして聴く" data-es-title="Haz clic para escuchar" data-fr-title="Cliquez pour écouter" data-de-title="Klicken zum Anhören" data-zh-cn-title="点击聆听" data-uk-title="Натисніть, щоб послухати" data-pl-title="Kliknij, aby posłuchać" title="點擊聆聽文字" 
          data-zh="金繼 — 以金修補裂縫，讓破碎成為生命最美的紋理。點擊碎片，讓它重生。" 
          data-en="Kintsugi — repairing cracks with gold, turning brokenness into beautiful textures. Click a shard to heal it." 
@@ -326,7 +326,7 @@ try {
       <button type="button" class="tts-btn" aria-label="朗讀說明" onclick="window.speakText(this.previousElementSibling.textContent)" data-zh-title="點擊朗讀" title="點擊朗讀"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></button>
   </div>
 
-  <div class="step-wrapper">
+  <div class="step-wrapper p-writing-surface reading-surface">
       <div class="p-step-label" data-zh="STEP 1. 交付破碎" data-en="STEP 1. Cast Brokenness" data-ja="STEP 1. 欠片を預ける" data-es="PASO 1. Entregar Ruptura" data-fr="ÉTAPE 1. Jeter la Brisure" data-de="SCHRITT 1. Zerbrochenheit abgeben" data-zh-cn="STEP 1. 交付破碎">STEP 1. 交付破碎</div>
       <textarea class="input-area" id="p-input" rows="3" maxlength="500" aria-label="想交付修補的碎片" oninput="document.getElementById('p-char').textContent = this.value.length + ' / 500'"
         data-zh-ph="寫下你心中一塊碎片——一段傷痛、一個遺憾、一次失落……"
@@ -441,7 +441,7 @@ try {
 
 
 <script defer src="collective-calendar.js?v=21.1.0"></script>
-<script src="interactions.js?v=24.8.0"></script>
+<script src="interactions.js?v=24.9.0"></script>
 <script src="room-router.js?v=20.5"></script>
 <script type="module" src="private-weather.mjs?v=24.0.0"></script>
 

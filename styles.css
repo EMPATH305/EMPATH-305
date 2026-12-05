@@ -154,12 +154,9 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 .star-tooltip.active { opacity: 1; visibility: visible; pointer-events: auto; }
 
 /* ===== P ROOM ===== */
-#room-p{background: radial-gradient(circle at 30% 80%, rgba(201,168,76,0.05) 0%, #100e08 60%);}
-#room-p .room-letter{color:var(--p);} #room-p .room-tag{color:var(--p);}
-#room-p .send-btn{border-color:var(--p);color:var(--p);}
-#room-p .send-btn:hover{background:rgba(201,168,76,.15); box-shadow: 0 0 16px rgba(201,168,76,0.3); transform: translateY(-2px);}
-.step-wrapper { margin-bottom: 80px; }
-.p-step-label { font-family: 'Noto Serif TC', serif; font-size: 15px; font-weight: 700; color: var(--gold); letter-spacing: 3px; margin-bottom: 24px; border-bottom: 1px solid rgba(201,168,76,0.4); padding-bottom: 8px; display: inline-block; }
+
+.step-wrapper:not(:where(.reading-surface, .reading-surface *)) { margin-bottom: 80px; }
+.p-step-label:not(:where(.reading-surface, .reading-surface *)) { font-family: 'Noto Serif TC', serif; font-size: 15px; font-weight: 700; color: var(--gold); letter-spacing: 3px; margin-bottom: 24px; border-bottom: 1px solid rgba(201,168,76,0.4); padding-bottom: 8px; display: inline-block; }
 .p-vessel{ max-width:540px;margin-bottom:36px;position:relative; }
 #p-canvas{ width:100%;height:380px;display:block;background:transparent;border:none;}
 .p-canvas-hint{ font-size:12px;letter-spacing:2px;color:rgba(201,168,76,.7);text-align:center;margin-top:16px; line-height: 1.8; }
@@ -400,7 +397,7 @@ body.weather-cosmic {
 @media(max-width:480px){
   .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 110px 16px 40px; }  .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px; font-size: 15px; }
 
-    .step-wrapper { margin-bottom: 56px; }
+    .step-wrapper:not(:where(.reading-surface, .reading-surface *)) { margin-bottom: 56px; }
 }
 /* 手機版 Room M 專屬星空與排版優化 */
 @media(max-width: 768px) {
@@ -753,7 +750,6 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
   isolation:isolate;
 }
 
-#room-p{--room-accent:201,168,76;background:radial-gradient(ellipse at 24% 75%,rgba(201,168,76,.10),transparent 38%),linear-gradient(145deg,#100e08,#080704 62%,#050504);}
 #room-a{--room-accent:122,158,159;background:radial-gradient(ellipse at 76% 20%,rgba(76,130,132,.16),transparent 40%),linear-gradient(160deg,#0b1a24,#061014 58%,#04090c);}
 
 .room:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {
@@ -1078,7 +1074,7 @@ body {
     letter-spacing: 0.16em !important;
     color: rgba(232,230,225,0.38) !important;
 }
-.p-step-label {
+.p-step-label:not(:where(.reading-surface, .reading-surface *)) {
     font-size: 13px !important;
     font-weight: 500 !important;
     line-height: 1.6 !important;
@@ -1852,9 +1848,7 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 /* M — the sky is the interface */
 
 /* P — a balanced wall of fragments */
-#room-p{padding:clamp(120px,11vw,176px) clamp(28px,7vw,112px)!important;background:radial-gradient(circle at 72% 50%,rgba(201,168,76,.045),transparent 36%),#0a1117!important}
-#room-p>.room-tag,#room-p>.room-title-wrap,#room-p>.desc-wrap{max-width:520px!important;margin-left:0!important}
-#room-p>.step-wrapper:has(#p-input){width:min(100%,560px)!important;margin:72px 0 104px!important;padding-left:64px!important;border-left:1px solid rgba(201,168,76,.2)!important}
+
 #room-p>.step-wrapper:has(.p-vessel){width:100%!important;max-width:none!important}
 #room-p .p-vessel{display:grid!important;width:100%!important;max-width:none!important;grid-template-columns:minmax(300px,.85fr) minmax(320px,1.15fr)!important;gap:clamp(40px,7vw,112px)!important;align-items:center!important;padding:clamp(36px,5vw,72px)!important;border:1px solid rgba(201,168,76,.1)!important;background:rgba(0,0,0,.14)!important}
 #room-p #p-canvas{width:100%!important;max-width:540px!important;height:auto!important;justify-self:center}
@@ -1901,7 +1895,6 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 
 @media(max-width:900px){
 
-  #room-p>.step-wrapper:has(#p-input){padding-left:24px!important;margin:64px 0 80px!important}
   #room-p .p-vessel{grid-template-columns:1fr!important;padding:32px 20px!important}
   #room-p .kintsugi-board{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
   #room-p .shard,#room-p .shard:nth-child(n){grid-column:span 1!important;min-height:180px!important;margin-top:0!important;transform:none!important}
@@ -1988,12 +1981,10 @@ body.empath-motion-idle #room-p .room-letter {animation-play-state:running!impor
 
   .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;overflow-x:clip!important}
 
-  #room-p {height:auto!important;min-height:var(--empath-vh)!important;overflow-y:visible!important}
-
   #room-a{height:auto!important;min-height:var(--empath-vh)!important}
   .room-content:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .room>.room-content:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.step-wrapper,
+.step-wrapper:not(:where(.reading-surface, .reading-surface *)),
 .desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;min-width:0!important}
   .room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;overflow:visible!important}
   .room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)) {max-width:100%!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.15!important}
@@ -2006,7 +1997,6 @@ button {max-width:100%!important}
 input,
 select {font-size:16px!important}
 
-  #room-p>.step-wrapper:has(#p-input){width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
   #room-p .p-vessel,#room-p #p-canvas,#room-p .kintsugi-board{width:100%!important;max-width:100%!important}
   #room-p .shard{max-width:100%!important;overflow:hidden!important}
   #room-p .shard-text{overflow-wrap:anywhere!important}
@@ -2031,7 +2021,6 @@ select {font-size:16px!important}
 
   .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;min-width:0!important;white-space:normal!important;text-align:center!important}
 
-  #room-p>.step-wrapper:has(#p-input){padding-left:0!important}
   #room-a .a-warning-mask{padding:32px 18px!important}
 
   .empath-entry-question,.empath-room-ritual-line{max-width:calc(100vw - 28px)!important;padding-left:8px!important;padding-right:8px!important;overflow-wrap:anywhere!important}
@@ -2181,15 +2170,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
   .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     font-size: 14px !important;
     line-height: 1.95 !important;
-  }
-
-  #room-p {
-    padding: 104px var(--empath-mobile-gutter) 76px !important;
-  }
-
-  #room-p > .step-wrapper:has(#p-input) {
-    margin: 52px 0 68px !important;
-    padding-left: 18px !important;
   }
 
   #room-p .p-vessel {
@@ -3666,3 +3646,29 @@ body.weather-cosmic .weather-dot { background: var(--reading-m); }
 .t-reading-panel .data-state[hidden] { display: none; }
 .t-reading-panel .embedded-browser-help { display: block; font-size: var(--reading-sm); color: var(--reading-muted); }
 .t-reading-panel .data-state-retry { justify-self: start; min-height: 48px; padding: var(--reading-s1) var(--reading-s2); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); background: var(--reading-bg); color: var(--reading-paper); font-size: var(--reading-sm); text-transform: lowercase; }
+/* P introduction and writing. Vessel, public shards and safety retain their rules. */
+#room-p.reading-room {
+  --reading-accent: var(--reading-p);
+  --p: var(--reading-p);
+  --room-accent: 201, 162, 74;
+  min-height: 100svh;
+  padding: calc(144px + env(safe-area-inset-top, 0px)) clamp(24px, 6vw, 96px) var(--reading-s8);
+}
+#room-p > .reading-surface { max-width: 640px; }
+.p-writing-surface { margin: var(--reading-s8) 0 var(--reading-s12); padding-top: var(--reading-s4); border-top: 1px solid var(--reading-line); }
+.p-writing-surface .p-step-label { display: block; margin: 0 0 var(--reading-s3); color: var(--reading-paper); font-size: 20px; font-weight: 400; line-height: 1.6; }
+.p-writing-surface #p-input { display: block; width: 100%; min-height: 240px; padding: var(--reading-s2); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); color: var(--reading-paper); background: var(--reading-bg); font-size: var(--reading-body); line-height: 1.9; resize: vertical; }
+.p-writing-surface #p-input::placeholder { color: var(--reading-muted); opacity: 1; }
+.p-writing-surface #p-input:focus { border-color: var(--reading-accent); }
+.p-writing-surface #p-char { margin: var(--reading-s1) 0 0; text-align: right; color: var(--reading-muted); font-size: var(--reading-xs); }
+.p-writing-surface > br { display: none; }
+.p-writing-surface #p-submit-btn { display: block; width: 100%; min-height: 48px; margin-top: var(--reading-s4); padding: var(--reading-s2); color: var(--reading-paper); background: var(--reading-bg); border: 1px solid var(--reading-accent); border-radius: var(--reading-radius); font-size: var(--reading-sm); font-weight: 400; line-height: 1.7; white-space: normal; overflow-wrap: anywhere; }
+.p-writing-surface #p-submit-btn:hover { background: #192638; }
+.p-writing-surface #p-submit-btn:disabled { cursor: wait; color: var(--reading-muted); }
+.p-writing-surface .presence-spark { visibility: hidden; min-height: 24px; margin-top: var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); line-height: 1.8; }
+.p-writing-surface .presence-spark.show { visibility: visible; }
+.p-writing-surface .presence-spark .spark-icon { display: none; }
+@media (max-width: 1000px) {
+  #room-p.reading-room { padding: calc(112px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) var(--reading-s8) max(24px, env(safe-area-inset-left, 0px)); }
+  #room-p > .reading-surface { margin-inline: auto; }
+}
