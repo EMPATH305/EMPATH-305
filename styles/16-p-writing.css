@@ -1,0 +1,26 @@
+/* P introduction and writing. Vessel, public shards and safety retain their rules. */
+#room-p.reading-room {
+  --reading-accent: var(--reading-p);
+  --p: var(--reading-p);
+  --room-accent: 201, 162, 74;
+  min-height: 100svh;
+  padding: calc(144px + env(safe-area-inset-top, 0px)) clamp(24px, 6vw, 96px) var(--reading-s8);
+}
+#room-p > .reading-surface { max-width: 640px; }
+.p-writing-surface { margin: var(--reading-s8) 0 var(--reading-s12); padding-top: var(--reading-s4); border-top: 1px solid var(--reading-line); }
+.p-writing-surface .p-step-label { display: block; margin: 0 0 var(--reading-s3); color: var(--reading-paper); font-size: 20px; font-weight: 400; line-height: 1.6; }
+.p-writing-surface #p-input { display: block; width: 100%; min-height: 240px; padding: var(--reading-s2); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); color: var(--reading-paper); background: var(--reading-bg); font-size: var(--reading-body); line-height: 1.9; resize: vertical; }
+.p-writing-surface #p-input::placeholder { color: var(--reading-muted); opacity: 1; }
+.p-writing-surface #p-input:focus { border-color: var(--reading-accent); }
+.p-writing-surface #p-char { margin: var(--reading-s1) 0 0; text-align: right; color: var(--reading-muted); font-size: var(--reading-xs); }
+.p-writing-surface > br { display: none; }
+.p-writing-surface #p-submit-btn { display: block; width: 100%; min-height: 48px; margin-top: var(--reading-s4); padding: var(--reading-s2); color: var(--reading-paper); background: var(--reading-bg); border: 1px solid var(--reading-accent); border-radius: var(--reading-radius); font-size: var(--reading-sm); font-weight: 400; line-height: 1.7; white-space: normal; overflow-wrap: anywhere; }
+.p-writing-surface #p-submit-btn:hover { background: #192638; }
+.p-writing-surface #p-submit-btn:disabled { cursor: wait; color: var(--reading-muted); }
+.p-writing-surface .presence-spark { visibility: hidden; min-height: 24px; margin-top: var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); line-height: 1.8; }
+.p-writing-surface .presence-spark.show { visibility: visible; }
+.p-writing-surface .presence-spark .spark-icon { display: none; }
+@media (max-width: 1000px) {
+  #room-p.reading-room { padding: calc(112px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) var(--reading-s8) max(24px, env(safe-area-inset-left, 0px)); }
+  #room-p > .reading-surface { margin-inline: auto; }
+}

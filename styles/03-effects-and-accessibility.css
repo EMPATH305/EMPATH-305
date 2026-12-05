@@ -105,7 +105,7 @@
 @media(max-width:480px){
   .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 110px 16px 40px; }  .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px; font-size: 15px; }
 
-    .step-wrapper { margin-bottom: 56px; }
+    .step-wrapper:not(:where(.reading-surface, .reading-surface *)) { margin-bottom: 56px; }
 }
 /* 手機版 Room M 專屬星空與排版優化 */
 @media(max-width: 768px) {

@@ -204,6 +204,20 @@
     new MutationObserver(markContent).observe(feed, { childList: true, subtree: true });
   }
 
+  function setupPWritingPresentation() {
+    const surface = document.querySelector('.p-writing-surface');
+    if (!surface) return;
+    const normalize = () => {
+      for (const node of surface.querySelector('#p-submit-btn')?.childNodes || []) {
+        if (node.nodeType !== Node.TEXT_NODE) continue;
+        const clean = node.textContent.replace(/^✨\s*/, '');
+        if (clean !== node.textContent) node.textContent = clean;
+      }
+    };
+    normalize();
+    new MutationObserver(normalize).observe(surface, { childList: true, characterData: true, subtree: true });
+  }
+
   function setupTReadingPresentation() {
     const panel = document.querySelector('.t-reading-panel');
     if (!panel) return;
@@ -294,6 +308,7 @@
     setupReadingNotes();
     setupWritingPresentation();
     setupTWritingPresentation();
+    setupPWritingPresentation();
     setupTReadingPresentation();
     setupEReadingPresentation();
     setupArchivePresentation();

@@ -12,12 +12,9 @@
 .star-tooltip.active { opacity: 1; visibility: visible; pointer-events: auto; }
 
 /* ===== P ROOM ===== */
-#room-p{background: radial-gradient(circle at 30% 80%, rgba(201,168,76,0.05) 0%, #100e08 60%);}
-#room-p .room-letter{color:var(--p);} #room-p .room-tag{color:var(--p);}
-#room-p .send-btn{border-color:var(--p);color:var(--p);}
-#room-p .send-btn:hover{background:rgba(201,168,76,.15); box-shadow: 0 0 16px rgba(201,168,76,0.3); transform: translateY(-2px);}
-.step-wrapper { margin-bottom: 80px; }
-.p-step-label { font-family: 'Noto Serif TC', serif; font-size: 15px; font-weight: 700; color: var(--gold); letter-spacing: 3px; margin-bottom: 24px; border-bottom: 1px solid rgba(201,168,76,0.4); padding-bottom: 8px; display: inline-block; }
+
+.step-wrapper:not(:where(.reading-surface, .reading-surface *)) { margin-bottom: 80px; }
+.p-step-label:not(:where(.reading-surface, .reading-surface *)) { font-family: 'Noto Serif TC', serif; font-size: 15px; font-weight: 700; color: var(--gold); letter-spacing: 3px; margin-bottom: 24px; border-bottom: 1px solid rgba(201,168,76,0.4); padding-bottom: 8px; display: inline-block; }
 .p-vessel{ max-width:540px;margin-bottom:36px;position:relative; }
 #p-canvas{ width:100%;height:380px;display:block;background:transparent;border:none;}
 .p-canvas-hint{ font-size:12px;letter-spacing:2px;color:rgba(201,168,76,.7);text-align:center;margin-top:16px; line-height: 1.8; }

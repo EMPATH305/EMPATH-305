@@ -9,12 +9,10 @@
 
   .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;overflow-x:clip!important}
 
-  #room-p {height:auto!important;min-height:var(--empath-vh)!important;overflow-y:visible!important}
-
   #room-a{height:auto!important;min-height:var(--empath-vh)!important}
   .room-content:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .room>.room-content:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.step-wrapper,
+.step-wrapper:not(:where(.reading-surface, .reading-surface *)),
 .desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;min-width:0!important}
   .room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;overflow:visible!important}
   .room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)) {max-width:100%!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.15!important}
@@ -27,7 +25,6 @@ button {max-width:100%!important}
 input,
 select {font-size:16px!important}
 
-  #room-p>.step-wrapper:has(#p-input){width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
   #room-p .p-vessel,#room-p #p-canvas,#room-p .kintsugi-board{width:100%!important;max-width:100%!important}
   #room-p .shard{max-width:100%!important;overflow:hidden!important}
   #room-p .shard-text{overflow-wrap:anywhere!important}
@@ -52,7 +49,6 @@ select {font-size:16px!important}
 
   .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;min-width:0!important;white-space:normal!important;text-align:center!important}
 
-  #room-p>.step-wrapper:has(#p-input){padding-left:0!important}
   #room-a .a-warning-mask{padding:32px 18px!important}
 
   .empath-entry-question,.empath-room-ritual-line{max-width:calc(100vw - 28px)!important;padding-left:8px!important;padding-right:8px!important;overflow-wrap:anywhere!important}
@@ -202,15 +198,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
   .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     font-size: 14px !important;
     line-height: 1.95 !important;
-  }
-
-  #room-p {
-    padding: 104px var(--empath-mobile-gutter) 76px !important;
-  }
-
-  #room-p > .step-wrapper:has(#p-input) {
-    margin: 52px 0 68px !important;
-    padding-left: 18px !important;
   }
 
   #room-p .p-vessel {
