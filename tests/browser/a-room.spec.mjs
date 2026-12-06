@@ -89,6 +89,10 @@ for (const width of [375, 1440]) {
     await expect(page.locator('#a-release-witness-copy')).toContainText('7');
     await expect(page.locator('#a-release-witness-copy')).not.toContainText(draft);
     await expect(submit).toHaveText('交給時間帶走');
+    // Resume the page through the real post-submission dialog before testing its controls.
+    await expect(page.locator('#tonight-echo')).toHaveAttribute('aria-hidden', 'false');
+    await page.locator('#tonight-echo-close').click();
+    await expect(page.locator('#tonight-echo')).toHaveAttribute('aria-hidden', 'true');
     for (const lang of ['en', 'ja', 'es', 'fr', 'de', 'zh-cn', 'zh']) {
       await page.evaluate(lang => window.switchLang(lang), lang);
       await expect(page.locator('#a-release-witness-copy')).toContainText('42');
