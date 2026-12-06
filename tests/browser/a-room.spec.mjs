@@ -6,7 +6,8 @@ const original = readFileSync(new URL('../../firebase-app.js', import.meta.url),
 const needle = "(snapshot) => {\n        const feed = document.getElementById('a-feed');";
 if (!original.includes(needle)) throw new Error('A snapshot boundary changed; inspect the renderer before updating this fixture.');
 // Expose the existing snapshot callback, without duplicating or replacing its rendering logic.
-const fixtureSource = original.replace(needle, "window.__fixtureRenderA = (snapshot) => {\n        const feed = document.getElementById('a-feed');");
+const fixtureSource = original.replace(needle, "window.__fixtureRenderA = (snapshot) => {\n        const feed = document.getElementById('a-feed');")
+  .replace('function handleDataError(room,error) {', 'window.__fixtureDataError = handleDataError;\nwindow.__fixtureDisconnect = unsubscribeAll;\nfunction handleDataError(room,error) {');
 async function prepare(page, submit, runningClock = false) {
   await page.route(/\/firebase-app\.js\?/, route => route.fulfill({ contentType: 'application/javascript', body: fixtureSource }));
   await page.route(/firebasejs\/10\.8\.1\/firebase-app-check\.js$/, route => route.fulfill({ contentType: 'application/javascript', body: 'export class ReCaptchaEnterpriseProvider {} export function initializeAppCheck() {}' }));
@@ -200,8 +201,17 @@ test('A expires locally, preserves consent and refreshes after page suspension',
   await expect(page.locator('.sand-msg')).toHaveCount(2);
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted:true })));
   await expect(page.locator('.sand-msg')).toHaveCount(0);
-  // A disconnected backend may show loading/error; expiry must not erase its retry affordance.
-  await expect(page.locator('#a-feed-wrapper > .data-state')).toHaveAttribute('data-status', /^(loading|error)$/);
+  // The SDK may emit an empty cache snapshot on resume; that is also a valid result.
+  await expect(page.locator('#a-feed-wrapper > .data-state')).toHaveAttribute('data-status', /^(empty|loading|error)$/);
+  // Isolate the clock from later SDK snapshots, then exercise the real error renderer.
+  await page.evaluate(() => window.__fixtureDisconnect());
+  await render(page);
+  await page.evaluate(() => window.__fixtureDataError('a', new Error('Fixture offline')));
+  await expect(page.locator('#a-feed-wrapper .data-state-retry')).toBeVisible();
+  await page.clock.fastForward(86401000);
+  await expect(page.locator('.sand-msg')).toHaveCount(0);
+  await expect(page.locator('#a-feed-wrapper > .data-state')).toHaveAttribute('data-status','error');
+  await expect(page.locator('#a-feed-wrapper .data-state-retry')).toBeVisible();
 });
 
 test('late translation loads apply only the latest language, including a return to Chinese', async ({ page }) => {
@@ -233,7 +243,7 @@ test('late translation loads apply only the latest language, including a return 
 });
 
 test('submission feedback restores the current language after its delay', async ({ page }) => {
-  await prepare(page, route => route.fulfill({ headers:cors, contentType:'application/json', body:JSON.stringify({data:{accepted:true,roomStats:{total:1,sameKind:1}}}) }));
+  await prepare(page, route => route.fulfill({ headers:cors, contentType:'application/json', body:JSON.stringify({data:{accepted:true,id:'fixture-language',roomStats:{totalReleased:1,sameKind:1}}}) }));
   await page.locator('#a-input').fill('測試成功提示期間切換語言');
   await page.locator('#a-submit-btn').click();
   await expect(page.locator('#a-submit-btn')).toHaveCSS('pointer-events','none');
