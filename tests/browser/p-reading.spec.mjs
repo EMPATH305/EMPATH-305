@@ -117,6 +117,7 @@ for (const width of [375, 1440]) {
       expect((await page.evaluate(readingAudit)).issues).toEqual([]);
     }
     await expect(page.locator('#toast')).not.toHaveClass(/show/);
+    await expect(page.locator('#toast')).toHaveCSS('opacity', '0');
     await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo({ top: 0, behavior: 'instant' }); });
     await info.attach(`p-reading-${width}.png`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
     await first.locator('[data-safety-copy="hide"]').click();
