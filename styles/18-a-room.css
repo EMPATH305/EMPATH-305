@@ -1,5 +1,5 @@
 /* A: composition and sand reading. Consent, safety and canvas logic retain their boundaries. */
-#room-a.reading-room { --reading-accent: var(--reading-a); min-height: 100svh; padding: 0; }
+#room-a.reading-room { --reading-accent: var(--reading-a); --room-accent: 122, 158, 159; font-family: inherit; min-height: 100svh; padding: 0; }
 #room-a .room-content { position: relative; z-index: 1; width: 100%; max-width: 1280px; margin-inline: auto; padding: calc(144px + env(safe-area-inset-top, 0px)) clamp(24px, 6vw, 80px) var(--reading-s8); }
 .a-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(48px, 6vw, 96px); align-items: start; }
 .a-introduction, .a-writing-surface { min-width: 0; --a: var(--reading-a); }
