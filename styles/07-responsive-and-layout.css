@@ -9,7 +9,7 @@
 
   .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) {width:100%!important;max-width:100%!important;overflow-x:clip!important}
 
-  #room-a{height:auto!important;min-height:var(--empath-vh)!important}
+
   .room-content:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .room>.room-content:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .step-wrapper:not(:where(.reading-surface, .reading-surface *)),
@@ -29,10 +29,10 @@ select {font-size:16px!important}
 
 
 
-  #room-a .room-content{height:auto!important;min-height:var(--empath-vh)!important;padding-top:calc(104px + var(--empath-safe-top))!important;padding-left:max(20px,var(--empath-safe-left))!important;padding-right:max(20px,var(--empath-safe-right))!important;padding-bottom:calc(80px + var(--empath-safe-bottom))!important}
-  #room-a #a-feed-wrapper,#room-a .a-warning-mask,#room-a .a-feed{width:100%!important;max-width:100%!important}
+
+  #room-a .a-warning-mask {width:100%!important;max-width:100%!important}
   #room-a .a-warning-mask{height:auto!important;min-height:0!important}
-  #room-a .a-ritual-actions>*{width:100%!important}
+
 
   #room-h .visitor-card {width:100%!important;max-width:100%!important}
 
@@ -182,14 +182,11 @@ html.aw-custom-cursor [role="button"] { cursor: pointer !important; }
   max-width: var(--empath-reading-measure) !important;
 }
 
-textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.sand-msg {
+textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
   line-height: 1.9 !important;
 }
 
-#room-a .sand-msg {
-  text-wrap: pretty;
-}
+
 
 @media (max-width: 900px) {
   .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
@@ -201,17 +198,11 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 
 
 
-  #room-a .room-content {
-    padding: 104px var(--empath-mobile-gutter) 76px !important;
-  }
 
-  #room-a #a-input {
-    margin-top: 34px !important;
-  }
 
-  #room-a #a-feed-wrapper {
-    margin-top: 64px !important;
-  }
+
+
+
 
   #room-a .a-warning-mask {
     padding: 30px 20px !important;

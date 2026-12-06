@@ -8,7 +8,7 @@ for (const page of pages) {
   const html = readFileSync(page, 'utf8');
 
   for (const asset of requiredAssets) {
-    const visualVersion = '24.10.0';
+    const visualVersion = '24.11.0';
     const expected = visualVersion ? asset.replace('styles.css?v=24.0.0', `styles.css?v=${visualVersion}`).replace('interactions.js?v=20.5', `interactions.js?v=${visualVersion}`) : asset;
     assert(html.includes(expected), `${page}: missing versioned asset ${asset}`);
   }
@@ -46,6 +46,7 @@ const styles = readFileSync('styles.css', 'utf8');
 const rules = readFileSync('firestore.rules', 'utf8');
 const roomE = readFileSync('room-e.html', 'utf8');
 const roomA = readFileSync('room-a.html', 'utf8');
+assert(roomA.includes('class="a-writing-surface reading-surface"'), 'Room A composition must have a dedicated reading surface');
 const roomH = readFileSync('room-h.html', 'utf8');
 const soulCrypto = readFileSync('soul-crypto.mjs', 'utf8');
 const collectiveCalendar = readFileSync('collective-calendar.js', 'utf8');
@@ -53,9 +54,6 @@ assert(collectiveCalendar.includes("en-u-ca-chinese"), 'Collective calendar must
 assert(collectiveCalendar.includes('empath_collective_grief_seen_'), 'Collective calendar must avoid repeating within a session');
 assert(collectiveCalendar.includes('copy.textContent = messageFor(moment)'), 'Collective calendar copy must use safe DOM text rendering');
 assert(!collectiveCalendar.includes('.innerHTML'), 'Collective calendar must not render HTML strings');
-assert(/#room-a\s+\.a-collective-count\s*\{[^}]*grid-column:\s*7\/13!important;[^}]*grid-row:\s*6!important;/s.test(styles), 'Room A collective count must occupy the right content column');
-assert(/#room-a\s+\.a-release-witness\s*\{[^}]*grid-column:\s*7\/13!important;[^}]*grid-row:\s*7!important;/s.test(styles), 'Room A witness must remain below the anonymous aggregate');
-assert(/#room-a\s+#a-feed-wrapper\s*\{[^}]*grid-column:\s*1\/13!important;[^}]*grid-row:\s*9!important;/s.test(styles), 'Room A feed must remain below the witness and safety note');
 assert(/where\(["']expireAt["'],\s*["']>["'],\s*roomAQueryCutoff\(\)\)/.test(appSource), 'Room A must hide expired records at query time');
 assert(appSource.includes('Date.now() + 10000'), 'Room A query cutoff must stay ahead of Firestore request.time');
 assert(appSource.includes('PUBLIC_CONTENT_RETENTION_MS = 180 * 24 * 60 * 60 * 1000'), 'Public room content must use a 180-day retention window');
@@ -212,7 +210,7 @@ for (const icon of manifest.icons) {
 }
 
 const serviceWorker = readFileSync('sw.js', 'utf8');
-assert(serviceWorker.includes('empath-cache-v24.10.0'), 'Service worker cache must match the v24.10.0 assets');
+assert(serviceWorker.includes('empath-cache-v24.11.0'), 'Service worker cache must match the v24.11.0 assets');
 assert(serviceWorker.includes("'./firebase-client.mjs'"), 'Service worker must precache the Firebase client boundary');
 assert(serviceWorker.includes("'./browser-runtime.mjs'"), 'Service worker must precache embedded-browser detection');
 assert(serviceWorker.includes("'./room-e-controller.mjs'"), 'Service worker must precache the Room E controller');

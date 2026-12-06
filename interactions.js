@@ -204,6 +204,26 @@
     new MutationObserver(markContent).observe(feed, { childList: true, subtree: true });
   }
 
+  function setupAPresentation() {
+    const room = document.querySelector('#room-a.reading-room');
+    if (!room) return;
+    const normalize = () => {
+      for (const element of room.querySelectorAll('.sand-msg-text, .sand-timer-wrap, #a-feed-wrapper > .data-state')) {
+        element.classList.add('reading-surface');
+      }
+      // Fixed ornaments only. Visitor words and protected consent/safety UI are untouched.
+      for (const element of room.querySelectorAll('#gravity-btn, #blow-btn, #a-submit-btn, .a-note')) {
+        for (const node of element.childNodes) {
+          if (node.nodeType !== Node.TEXT_NODE) continue;
+          const clean = node.textContent.replace(/[📳🌬✨✦∗]\uFE0F?/gu, '');
+          if (clean !== node.textContent) node.textContent = clean;
+        }
+      }
+    };
+    normalize();
+    new MutationObserver(normalize).observe(room, { childList: true, characterData: true, subtree: true });
+  }
+
   function setupPWritingPresentation() {
     const surface = document.querySelector('.p-writing-surface');
     if (!surface) return;
@@ -329,6 +349,7 @@
     setupWritingPresentation();
     setupTWritingPresentation();
     setupPWritingPresentation();
+    setupAPresentation();
     setupPReadingPresentation();
     setupTReadingPresentation();
     setupEReadingPresentation();
@@ -630,7 +651,7 @@
     const seen = new Map();
     const feeds = ['a-feed']
       .map(id => document.getElementById(id))
-      .filter(Boolean);
+      .filter(feed => feed && !feed.closest('.reading-room'));
     feeds.forEach(feed => seen.set(feed,new Set()));
     const animateChildren = feed => {
       const known = seen.get(feed);

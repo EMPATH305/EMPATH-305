@@ -31,13 +31,9 @@
 .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     padding: 0 0 0 24px !important;
 }
-.a-feed {
-    gap: 24px !important;
-}
 
-.sand-msg {
-    padding: 24px !important;
-}
+
+
 
 /* 02 — 精裝詩集字體層次 */
 body {
@@ -67,14 +63,7 @@ body {
     line-height: 2.1 !important;
     letter-spacing: 0.04em !important;
 }
-.sand-msg-text {
-    font-size: 15px !important;
-    font-weight: 300 !important;
-    line-height: 2 !important;
-    letter-spacing: 0.035em !important;
-}
-.sand-timer-label,
-.sand-time-left,
+
 .char-count,
 [id$="-char"]:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     font-family: 'Cormorant Garamond', 'Noto Sans TC', sans-serif !important;
@@ -110,15 +99,8 @@ body {
 .toast {
     border-radius: 2px !important;
 }
-.sand-msg {
-    border-radius: 0 !important;
-}
-.sand-msg {
-    border: none !important;
-    border-left: 1px solid rgba(var(--room-accent), 0.3) !important;
-    background: transparent !important;
-    box-shadow: none !important;
-}
+
+
 .onboarding-box,
 .wrapped-card {
     border: 1px solid rgba(232,230,225,0.08) !important;
@@ -144,19 +126,8 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
         opacity 320ms ease,
         transform 320ms cubic-bezier(.22,.61,.36,1) !important;
 }
-.sand-msg {
-    transition:
-        border-color 400ms ease,
-        background-color 400ms ease,
-        opacity 400ms ease,
-        transform 400ms cubic-bezier(.22,.61,.36,1) !important;
-}
-.sand-msg:hover {
-    transform: translateY(-1px) !important;
-    border-color: rgba(var(--room-accent),0.48) !important;
-    background: rgba(var(--room-accent),0.025) !important;
-    box-shadow: none !important;
-}
+
+
 .send-btn:hover:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .action-btn:hover:not(:where(.reading-surface, .reading-surface *)) {
     transform: translateY(-1px) !important;
@@ -371,17 +342,8 @@ html.aw-custom-cursor [role="button"] { cursor:none !important; }
 }
 
 /* 3 — 留言逐則被接收 */
-#a-feed > .lux-feed-item {
-    opacity:0;
-    transform:translate3d(0,14px,0);
-    animation:luxFeedReceive 700ms cubic-bezier(.23,1,.32,1) forwards !important;
-    animation-delay:var(--feed-delay,0ms) !important;
-}
-#a-feed > .lux-feed-steady {
-    opacity:1 !important;
-    transform:none !important;
-    animation:none !important;
-}
+
+
 @keyframes luxFeedReceive {
     to { opacity:1; transform:translate3d(0,0,0); }
 }

@@ -42,8 +42,7 @@
 body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 /* 允許使用者在輸入框打字，或複製引言 */
 textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-input,
-.a-feed { -webkit-user-select: text; user-select: text; }
+input { -webkit-user-select: text; user-select: text; }
 /* Behance 連結外層對齊 */
 .creator-portfolio { text-align: center; margin-top: 60px; margin-bottom: 40px; opacity: 0.8; }
 /* 懸浮按鈕的靜態美學與動畫綁定 */
