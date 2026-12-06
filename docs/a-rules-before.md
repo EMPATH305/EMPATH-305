@@ -735,3 +735,14 @@ html.empath-room-a #room-a {display: block !important;}
 .a-release-witness {transition: none;}
 ```
 
+
+## 08-room-and-community-refinements.css — witness copy
+
+```css
+#a-release-witness-copy {
+  margin: 0;
+  color: rgba(220,235,233,.68);
+  font: 13px/1.95 'Noto Serif TC',serif;
+  letter-spacing: .055em;
+}
+```
