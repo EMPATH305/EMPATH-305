@@ -233,27 +233,23 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 
 
 /* A — writing directly into a field of passing sand */
-#room-a{min-height:100svh!important;padding:0!important;background:#071114!important;overflow:hidden!important}
+
 #room-a #sand-canvas{opacity:.72!important;mix-blend-mode:screen!important}
-#room-a .room-content{
-  width:100%!important;max-width:none!important;min-height:100svh!important;
-  padding:clamp(116px,12vh,152px) clamp(28px,7vw,112px) 96px!important;
-  display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:clamp(18px,2.4vw,38px)!important;align-content:start!important;
-}
-#room-a .room-tag{grid-column:1/5!important;grid-row:1!important}
-#room-a .room-title-wrap{grid-column:1/6!important;grid-row:2!important;border:0!important;margin-bottom:24px!important}
-#room-a .desc-wrap{grid-column:1/5!important;grid-row:3/7!important;align-self:start!important;max-width:420px!important;margin:0!important}
-#room-a .a-fade-hint{grid-column:7/13!important;grid-row:1!important;margin:0 0 18px!important;font:italic 12px 'Noto Serif TC',serif!important;letter-spacing:.15em!important}
-#room-a #a-input{grid-column:7/13!important;grid-row:2/5!important;align-self:stretch!important;min-height:260px!important;padding:40px!important;border:1px solid rgba(122,158,159,.22)!important;background:linear-gradient(135deg,rgba(7,17,20,.38),rgba(7,17,20,.08))!important;box-shadow:inset 0 -1px rgba(122,158,159,.32),0 40px 100px rgba(0,0,0,.18)!important;backdrop-filter:blur(2px)}
-#room-a #a-char{grid-column:12!important;grid-row:4!important;align-self:end!important;justify-self:end!important;margin:0 16px 14px 0!important}
-#room-a .a-ritual-actions{grid-column:7/13!important;grid-row:5!important;width:100%!important;max-width:none!important;margin:16px 0 0!important;padding-bottom:32px!important;border-bottom:1px solid rgba(122,158,159,.16)!important}
-#room-a .a-ritual-actions #a-timer-select{background:transparent!important;border:0!important;border-bottom:1px solid rgba(122,158,159,.32)!important;border-radius:0!important}
-#room-a .a-ritual-actions #gravity-btn,#room-a .a-ritual-actions #blow-btn{width:auto!important;flex:1 1 210px!important;margin-top:8px!important;opacity:.55!important}
-#room-a .a-collective-count{grid-column:7/13!important;grid-row:6!important;width:100%!important;max-width:none!important;margin:22px 0 0!important}
-#room-a .a-release-witness{grid-column:7/13!important;grid-row:7!important;width:100%!important;margin:26px 0 0!important}
-#room-a .a-note{grid-column:7/13!important;grid-row:8!important;margin:18px 0 0!important}
-#room-a #a-feed-wrapper{grid-column:1/13!important;grid-row:9!important;width:min(100%,1040px)!important;margin:112px auto 0!important}
-#room-a .a-warning-mask,#room-a .a-feed{max-width:none!important;width:100%!important}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#room-a .a-warning-mask {max-width:none!important;width:100%!important}
 #room-a .a-warning-mask{padding:64px!important;background:rgba(4,11,13,.62)!important;border:1px solid rgba(122,158,159,.16)!important;border-radius:0!important;box-shadow:none!important}
 #room-a .crisis-support{grid-column:1/13!important;grid-row:10!important;margin-top:72px!important}
 
@@ -265,19 +261,7 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 #room-h>.room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {justify-content:center!important;border:0!important;margin:0 auto 24px!important}
 #room-h>.desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {margin:0 auto 96px!important;max-width:430px!important;text-align:left!important}
 
-@media(max-width:900px){
 
-
-
-
-  #room-a{overflow:visible!important}
-  #room-a .room-content{display:block!important;padding:112px 24px 80px!important}
-  #room-a #a-input{min-height:220px!important;margin-top:44px!important;padding:28px 20px!important}
-  #room-a #a-char{margin-top:-26px!important;margin-right:12px!important}
-  #room-a .a-ritual-actions{margin-top:28px!important}
-  #room-a #a-feed-wrapper{margin-top:88px!important}
-
-}
 
 
 /* ===== EMPATH MOTION DIRECTION · 靜止是預設，動態是例外 ===== */

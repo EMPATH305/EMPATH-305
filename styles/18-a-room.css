@@ -1,0 +1,55 @@
+/* A: composition and sand reading. Consent, safety and canvas logic retain their boundaries. */
+#room-a.reading-room { --reading-accent: var(--reading-a); --room-accent: 122, 158, 159; font-family: inherit; min-height: 100svh; padding: 0; }
+#room-a .room-content { position: relative; z-index: 1; width: 100%; max-width: 1280px; margin-inline: auto; padding: calc(144px + env(safe-area-inset-top, 0px)) clamp(24px, 6vw, 80px) var(--reading-s8); }
+.a-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(48px, 6vw, 96px); align-items: start; }
+.a-introduction, .a-writing-surface { min-width: 0; --a: var(--reading-a); }
+.a-introduction .room-desc { overflow-wrap: anywhere; }
+.a-writing-surface .a-fade-hint { margin: 0 0 var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.9; }
+.a-writing-surface #a-input { display: block; width: 100%; min-height: 260px; padding: var(--reading-s2); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); color: var(--reading-paper); background: var(--reading-bg); font-size: var(--reading-body); line-height: 1.9; resize: vertical; -webkit-user-select: text; user-select: text; }
+.a-writing-surface #a-input::placeholder { color: var(--reading-muted); opacity: 1; }
+.a-writing-surface #a-input:focus { border-color: var(--reading-accent); }
+.a-writing-surface #a-char { margin: var(--reading-s1) 0 0; text-align: right; color: var(--reading-muted); font-size: var(--reading-xs); }
+.a-ritual-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--reading-s2); margin-top: var(--reading-s4); }
+.a-weight-kind { grid-column: 1 / -1; min-width: 0; margin: 0 0 var(--reading-s2); padding: 0 0 var(--reading-s3); border: 0; border-bottom: 1px solid var(--reading-line); }
+.a-weight-kind legend { margin-bottom: var(--reading-s2); color: var(--reading-paper); font-size: var(--reading-sm); line-height: 1.8; }
+.a-weight-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--reading-s1); }
+.a-weight-options label { display: flex; align-items: center; gap: var(--reading-s1); min-width: 0; min-height: 48px; cursor: pointer; }
+.a-weight-options label:last-child { grid-column: 1 / -1; }
+.a-weight-options input { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; accent-color: var(--reading-accent); }
+.a-weight-options span { color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.8; overflow-wrap: anywhere; }
+.a-weight-options input:checked + span { color: var(--reading-paper); text-decoration: underline; text-underline-offset: 5px; }
+#a-weight-privacy { margin: var(--reading-s2) 0 0; color: var(--reading-muted); font-size: var(--reading-xs); line-height: 1.9; }
+.a-writing-surface .send-btn, .a-writing-surface #a-timer-select { width: 100%; min-width: 0; min-height: 48px; margin: 0; padding: var(--reading-s2); color: var(--reading-paper); background: var(--reading-bg); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); font-family: inherit; font-size: var(--reading-sm); font-weight: 400; line-height: 1.7; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
+.a-writing-surface #a-submit-btn { border-color: var(--reading-accent); }
+.a-writing-surface .send-btn:hover { background: #192638; border-color: var(--reading-accent); }
+.a-writing-surface .send-btn:disabled { color: var(--reading-muted); cursor: wait; }
+.a-writing-surface .presence-spark { visibility: hidden; min-height: 24px; margin-top: var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); line-height: 1.8; }
+.a-writing-surface .presence-spark.show { visibility: visible; }
+.a-writing-surface .presence-spark .spark-icon { display: none; }
+.a-collective-count { margin: var(--reading-s4) 0 0; padding-top: var(--reading-s3); border-top: 1px solid var(--reading-line); color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.9; }
+.a-release-witness { margin-top: var(--reading-s4); padding-block: var(--reading-s3); border-block: 1px solid var(--reading-accent); }
+.a-release-witness-kicker { margin: 0 0 var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); text-transform: lowercase; }
+.a-release-witness h2 { margin: 0 0 var(--reading-s2); color: var(--reading-paper); font-size: 24px; font-weight: 400; line-height: 1.6; }
+#a-release-witness-copy { margin: 0; color: var(--reading-paper); font-size: var(--reading-body); line-height: 1.9; }
+.a-release-witness-boundary { margin: var(--reading-s3) 0 0; color: var(--reading-muted); font-size: var(--reading-xs); line-height: 1.9; }
+.a-writing-surface .a-note { margin: var(--reading-s3) 0 0; color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.9; }
+#room-a #a-feed-wrapper { position: relative; width: 100%; min-height: 200px; margin-top: var(--reading-s12); }
+.a-feed { -webkit-user-select: text; user-select: text; flex-direction: column; gap: var(--reading-s4); width: 100%; max-width: 100%; }
+.sand-msg { position: relative; min-width: 0; padding: var(--reading-s3) 0; border-top: 1px solid var(--reading-line); }
+.sand-msg-text { color: var(--reading-paper); font-size: var(--reading-body); line-height: 1.9; max-width: 72ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sand-timer-wrap { display: flex; align-items: center; gap: var(--reading-s2); margin-top: var(--reading-s3); max-width: 640px; }
+.sand-timer-label, .sand-time-left { color: var(--reading-muted); font-size: var(--reading-xs); line-height: 1.8; white-space: nowrap; text-transform: lowercase; }
+.sand-timer-bar { flex: 1; min-width: 16px; height: 2px; background: var(--reading-line); }
+.sand-timer-fill { height: 100%; background: var(--reading-accent); }
+.sand-dissolve-overlay { display: none; }
+#a-feed-wrapper > .data-state { margin-top: var(--reading-s3); color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.9; }
+#a-feed-wrapper .data-state-retry { min-height: 48px; margin: var(--reading-s2) 0 0; padding: var(--reading-s1) var(--reading-s2); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); background: var(--reading-bg); color: var(--reading-paper); font-size: var(--reading-sm); }
+@media (max-width: 1000px) {
+  #room-a .room-content { padding: calc(112px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) var(--reading-s8) max(24px, env(safe-area-inset-left, 0px)); }
+  .a-layout { grid-template-columns: minmax(0, 1fr); gap: var(--reading-s6); }
+  .a-introduction, .a-writing-surface { width: 100%; max-width: 640px; margin-inline: auto; }
+}
+@media (max-width: 480px) {
+  .a-ritual-actions { grid-template-columns: minmax(0, 1fr); }
+  .sand-timer-wrap { flex-wrap: wrap; gap: var(--reading-s1); }
+}

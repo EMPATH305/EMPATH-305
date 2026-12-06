@@ -158,7 +158,7 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
   isolation:isolate;
 }
 
-#room-a{--room-accent:122,158,159;background:radial-gradient(ellipse at 76% 20%,rgba(76,130,132,.16),transparent 40%),linear-gradient(160deg,#0b1a24,#061014 58%,#04090c);}
+
 
 .room:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {
   content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -234,18 +234,8 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 }
 .room .send-btn:hover:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {transform:translateX(130%);}
 
-.sand-msg {
-  border-color:rgba(255,255,255,.085)!important;
-  background:linear-gradient(145deg,rgba(255,255,255,.042),rgba(255,255,255,.014))!important;
-  box-shadow:0 16px 45px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.024);
-  backdrop-filter:blur(8px);
-  transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s ease,box-shadow .45s ease,background .45s ease;
-}
-.sand-msg:hover {
-  transform:translateY(-3px);
-  border-color:rgba(var(--room-accent),.32)!important;
-  box-shadow:0 24px 58px rgba(0,0,0,.25),0 0 28px rgba(var(--room-accent),.045);
-}
+
+
 .global-stats {
   color:rgba(255,255,255,.58);
   letter-spacing:.08em;
@@ -326,18 +316,8 @@ body.visual-ready .room .desc-wrap.is-revealed:not(:where(.reading-room, .readin
 
 
 /* A 房間沙畫留言：更沈靜 */
-.sand-msg {
-    border-left: 1px solid rgba(122,158,159,0.3) !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    padding: 24px 28px !important;
-    box-shadow: none !important;
-}
-.sand-msg-text {
-    font-size: 15px !important;
-    line-height: 2.3 !important;
-    letter-spacing: 0.5px;
-}
+
+
 
 /* T 房間溫暖卡：更輕盈 */
 

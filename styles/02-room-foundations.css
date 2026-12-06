@@ -30,26 +30,26 @@
 
 
 /* ===== A ROOM ===== */
-#room-a{background:linear-gradient(180deg,#0D1B2A 0%,#071014 100%);}
+
 #sand-canvas{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0.8;}
-#room-a .room-content{position:relative;z-index:1;}
-#room-a .room-letter{color:var(--a);} #room-a .room-tag{color:var(--a);}
-#room-a .send-btn{border-color:var(--a);color:var(--a);}
-#room-a .send-btn:hover{background:rgba(122,158,159,.15); box-shadow: 0 0 16px rgba(122,158,159,0.3); transform: translateY(-2px);}
+
+
+#room-a .send-btn:not(:where(.reading-surface, .reading-surface *)) {border-color:var(--a);color:var(--a);}
+#room-a .send-btn:hover:not(:where(.reading-surface, .reading-surface *)) {background:rgba(122,158,159,.15); box-shadow: 0 0 16px rgba(122,158,159,0.3); transform: translateY(-2px);}
 .a-warning-mask { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 32px; background: rgba(0,0,0,0.5); border: 1px dashed rgba(122,158,159,0.4); border-radius: 8px; max-width: 600px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); text-align: center; }
 .a-warning-mask p { font-size: 15px; line-height: 2.2; color: var(--dawn); letter-spacing: 1.5px; }
-.a-fade-hint { font-size: 13px; color: var(--a); margin-bottom: 12px; letter-spacing: 1.5px; font-style: italic; opacity: 0.8;}
-.a-feed{display:flex;flex-direction:column;gap:20px;max-width:600px;}
-.sand-msg{ background:rgba(0,0,0,.4);padding:26px 32px;border-left:2px solid rgba(122,158,159,.6);border-radius:0 6px 6px 0;position:relative;overflow:hidden;animation:fadeSlideIn .5s ease;transition:all 4s ease-in-out; box-shadow: 0 4px 15px rgba(0,0,0,0.4);}
-.sand-msg-text{font-size:15px;line-height:2;color:var(--fog); transition: filter 3s ease;}
-.sand-timer-wrap{ display:flex;align-items:center;gap:12px;margin-top:18px; }
-.sand-timer-label{font-size:11px;color:var(--a);letter-spacing:2px; font-weight:bold;}
-.sand-timer-bar{flex:1;height:3px;background:rgba(122,158,159,.25); border-radius: 3px; overflow:hidden;}
-.sand-timer-fill{height:100%;background:repeating-linear-gradient(90deg, var(--a), var(--a) 2px, transparent 2px, transparent 4px); transition:width 1s linear;}
-.sand-time-left{font-size:11px;color:rgba(122,158,159,.8);letter-spacing:1px;white-space:nowrap; font-weight:bold;}
-.sand-dissolve-overlay{ position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(7,16,20,.95) 0%,transparent 60%);opacity:0;pointer-events:none;transition:opacity 2s; }
-.sand-msg.dissolving { filter: blur(5px); opacity: 0; transform: translateY(20px) scale(0.96); }
-.a-note{ font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:rgba(122,158,159,.7);margin-top:28px;letter-spacing:1px; line-height:1.8; }
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ===== T ROOM ===== */
 

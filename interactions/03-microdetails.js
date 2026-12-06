@@ -35,7 +35,7 @@
     const seen = new Map();
     const feeds = ['a-feed']
       .map(id => document.getElementById(id))
-      .filter(Boolean);
+      .filter(feed => feed && !feed.closest('.reading-room'));
     feeds.forEach(feed => seen.set(feed,new Set()));
     const animateChildren = feed => {
       const known = seen.get(feed);
