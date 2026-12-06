@@ -1,0 +1,43 @@
+/* P reading: the model, canvas and safety actions retain their behavior. */
+.p-reading-panel { width: 100%; min-width: 0; margin-bottom: var(--reading-s8); }
+.p-reading-panel > .p-step-label { display: block; margin: 0 0 var(--reading-s3); font-size: 20px; font-weight: 400; line-height: 1.6; text-transform: lowercase; }
+.p-vessel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--reading-s8); align-items: center; padding-block: var(--reading-s3) var(--reading-s6); border-block: 1px solid var(--reading-line); margin-bottom: var(--reading-s8); }
+#p-canvas { display: block; width: 100%; max-width: 540px; height: 380px; grid-row: 1 / 3; justify-self: start; }
+.p-canvas-hint { max-width: 40em; margin: 0; font-size: var(--reading-body); line-height: 1.9; color: var(--reading-paper); }
+.p-progress { width: 100%; max-width: 400px; margin-top: var(--reading-s4); align-self: start; }
+.p-progress-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--reading-s2); margin-bottom: var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); text-transform: lowercase; }
+#global-healing-pct { color: var(--reading-accent); }
+.p-progress-track { height: 3px; background: var(--reading-line); overflow: hidden; }
+#global-healing-bar { width: 0; height: 100%; background: var(--reading-accent); }
+.kintsugi-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--reading-s4) var(--reading-s8); min-width: 0; width: 100%; align-items: start; }
+.shard { position: relative; min-width: 0; padding: var(--reading-s3) 0; border-top: 1px solid var(--reading-line); color: var(--reading-paper); font: var(--reading-body)/1.9 'Noto Serif TC', serif; letter-spacing: .02em; }
+.shard[role="button"] { cursor: pointer; }
+.shard[role="button"]:hover { border-top-color: var(--reading-accent); }
+.shard[aria-busy="true"] { cursor: wait; }
+.shard.healed { border-top-color: var(--reading-accent); }
+.shard.is-pagination-hidden { display: none; }
+.shard-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--reading-body); line-height: 1.9; }
+.shard.is-text-expanded .shard-text { display: block; overflow: visible; }
+.shard-glow { display: none; }
+.shard-healed-tag { display: none; margin-top: var(--reading-s3); color: var(--reading-accent); font-size: var(--reading-xs); }
+.shard.healed .shard-healed-tag { display: block; }
+.shard-expand, .kintsugi-load-more, .p-reading-panel .data-state-retry { min-height: 48px; max-width: 100%; padding: var(--reading-s1) var(--reading-s2); border: 1px solid var(--reading-line); border-radius: var(--reading-radius); background: var(--reading-bg); color: var(--reading-paper); font-size: var(--reading-sm); line-height: 1.7; cursor: pointer; text-transform: lowercase; }
+.shard-expand { display: block; width: fit-content; margin-top: var(--reading-s2); }
+.shard-expand:hover, .kintsugi-load-more:hover, .p-reading-panel .data-state-retry:hover { border-color: var(--reading-accent); background: #192638; }
+.shard:focus-visible { outline: 2px solid var(--reading-accent); outline-offset: 4px; }
+.kintsugi-pagination { display: grid; gap: var(--reading-s2); margin-top: var(--reading-s4); }
+.kintsugi-pagination[hidden], .kintsugi-load-more[hidden], .kintsugi-loading[hidden] { display: none; }
+.kintsugi-load-more { width: 100%; }
+.kintsugi-page-status, .kintsugi-loading { margin: 0; color: var(--reading-muted); font-size: var(--reading-xs); }
+.kintsugi-loading { padding-block: var(--reading-s3); }
+.p-healed-count { margin-top: var(--reading-s4); color: var(--reading-muted); font-size: var(--reading-sm); }
+.p-reading-panel .data-state { display: grid; gap: var(--reading-s2); min-height: 112px; padding-block: var(--reading-s3); color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.9; }
+.p-reading-panel .data-state[hidden] { display: none; }
+.p-reading-panel .embedded-browser-help { font-size: var(--reading-sm); color: var(--reading-muted); }
+.p-reading-panel .data-state-retry { justify-self: start; }
+@media (max-width: 760px) {
+  .p-vessel, .kintsugi-board { grid-template-columns: minmax(0, 1fr); }
+  #p-canvas { grid-row: auto; }
+  .p-vessel { gap: var(--reading-s3); margin-bottom: var(--reading-s6); }
+  .p-progress { margin-top: 0; }
+}

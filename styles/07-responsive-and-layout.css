@@ -25,9 +25,9 @@ button {max-width:100%!important}
 input,
 select {font-size:16px!important}
 
-  #room-p .p-vessel,#room-p #p-canvas,#room-p .kintsugi-board{width:100%!important;max-width:100%!important}
-  #room-p .shard{max-width:100%!important;overflow:hidden!important}
-  #room-p .shard-text{overflow-wrap:anywhere!important}
+
+
+
 
   #room-a .room-content{height:auto!important;min-height:var(--empath-vh)!important;padding-top:calc(104px + var(--empath-safe-top))!important;padding-left:max(20px,var(--empath-safe-left))!important;padding-right:max(20px,var(--empath-safe-right))!important;padding-bottom:calc(80px + var(--empath-safe-bottom))!important}
   #room-a #a-feed-wrapper,#room-a .a-warning-mask,#room-a .a-feed{width:100%!important;max-width:100%!important}
@@ -131,8 +131,7 @@ select {font-size:16px!important}
   html.aw-custom-cursor body { cursor: auto !important; }
   html.aw-custom-cursor a,
 html.aw-custom-cursor button,
-html.aw-custom-cursor [role="button"],
-html.aw-custom-cursor .shard { cursor: pointer !important; }
+html.aw-custom-cursor [role="button"] { cursor: pointer !important; }
   html.aw-custom-cursor input,
   html.aw-custom-cursor textarea,
   html.aw-custom-cursor [contenteditable="true"] { cursor: text !important; }
@@ -184,12 +183,10 @@ html.aw-custom-cursor .shard { cursor: pointer !important; }
 }
 
 textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.sand-msg,
-.shard-text {
+.sand-msg {
   line-height: 1.9 !important;
 }
 
-#room-p .shard-text,
 #room-a .sand-msg {
   text-wrap: pretty;
 }
@@ -200,14 +197,9 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)),
     line-height: 1.95 !important;
   }
 
-  #room-p .p-vessel {
-    padding: 28px 18px !important;
-    gap: 30px !important;
-  }
 
-  #room-p .kintsugi-board {
-    margin-top: 48px !important;
-  }
+
+
 
   #room-a .room-content {
     padding: 104px var(--empath-mobile-gutter) 76px !important;

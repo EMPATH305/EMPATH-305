@@ -70,7 +70,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Noto+Serif+TC:wght@300;400;700&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=24.9.0">
+<link rel="stylesheet" href="styles.css?v=24.10.0">
 <script>
 /* EMPATH CONCEPTUAL ENTRY · paint guard */
 try {
@@ -344,25 +344,25 @@ try {
       <button type="button" class="send-btn" id="p-submit-btn" onclick="window.submitP()" data-zh="以金接住裂痕" data-en="Hold the Fracture in Gold" data-ja="金でひびを受け止める" data-es="Sostén la Grieta con Oro" data-fr="Recueillir la faille en or" data-de="Halte den Riss mit Gold" data-zh-cn="以金接住裂痕">以金接住裂痕</button>
   </div>
 
-  <div class="step-wrapper">
-      <div class="p-step-label" style="margin-top:48px;" data-zh="STEP 2. 修補遺憾" data-en="STEP 2. Mend Regrets" data-ja="STEP 2. 後悔を修復する" data-es="PASO 2. Reparar Arrepentimientos" data-fr="ÉTAPE 2. Réparer les Regrets" data-de="SCHRITT 2. Reue reparieren" data-zh-cn="STEP 2. 修补遗憾">STEP 2. 修補遺憾</div>
-      <div class="p-vessel">
+  <div class="step-wrapper p-reading-panel">
+      <div class="p-step-label reading-surface" data-zh="STEP 2. 修補遺憾" data-en="STEP 2. Mend Regrets" data-ja="STEP 2. 後悔を修復する" data-es="PASO 2. Reparar Arrepentimientos" data-fr="ÉTAPE 2. Réparer les Regrets" data-de="SCHRITT 2. Reue reparieren" data-zh-cn="STEP 2. 修补遗憾">STEP 2. 修補遺憾</div>
+      <div class="p-vessel reading-surface">
         <canvas id="p-canvas" width="540" height="300" role="img" aria-label="金繼修補瓷器" data-zh-aria="金繼修補瓷器" data-en-aria="Kintsugi mended vessel"></canvas>
         <p class="p-canvas-hint" data-zh="點擊下面的碎片，全網會共同為瓷器縫補上金色裂痕<br>∗ 你今天過得很好嗎？那也很好。你可以直接往下點擊別人的卡片，親手幫全網點亮一條黃金裂痕。 ✦" data-en="Click the shards below to collaboratively mend the porcelain.<br>∗ Had a good day? Mend someone else's shard and light up a golden crack for the world. ✦" data-ja="下の欠片をクリックして、世界中で一緒に金継ぎを完成させましょう。<br>∗ 今日は良い一日でしたか？それなら誰かのカードをクリックして、世界に黄金のひび割れを灯してください。 ✦" data-es="Haz clic en los fragmentos a continuación para reparar juntos la porcelana.<br>∗ ¿Tuviste un buen día? Repara el fragmento de alguien más e ilumina una grieta dorada para el mundo. ✦" data-fr="Cliquez sur les éclats ci-dessous pour réparer ensemble la porcelaine.<br>∗ Vous avez passé une bonne journée ? Réparez l'éclat de quelqu'un d'autre et illuminez une fissure dorée pour le monde. ✦" data-de="Klicken Sie auf die Scherben unten, um das Porzellan gemeinsam zu flicken.<br>∗ Hattest du einen guten Tag? Flicke die Scherbe von jemand anderem und lass einen goldenen Riss für die Welt erstrahlen. ✦" data-zh-cn="点击下面的碎片，全网会共同为瓷器缝补上金色裂痕<br>∗ 你今天过得很好吗？那也很好。你可以直接往下点击别人的卡片，亲手帮全网点亮一条黄金裂痕。 ✦">點擊下面的碎片，全網會共同為瓷器縫補上金色裂痕<br>∗ 你今天過得很好嗎？那也很好。你可以直接往下點擊別人的卡片，親手幫全網點亮一條黃金裂痕。 ✦</p>
         <!-- 全球修補率進度環 (優雅的 HTML 介面版) -->
-        <div style="margin-top: 36px; max-width: 320px; margin-left: auto; margin-right: auto;">
-            <div style="display: flex; justify-content: space-between; font-family:'Noto Serif TC',serif; font-size:11px; letter-spacing:3px; color:var(--gold); margin-bottom:12px; font-weight:bold;">
+        <div class="p-progress">
+            <div class="p-progress-label">
                 <span>GLOBAL HEALING</span>
                 <span id="global-healing-pct">0%</span>
             </div>
-            <div style="width:100%; height:2px; background:rgba(255,255,255,0.1); border-radius:2px; overflow:hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);">
-                <div id="global-healing-bar" style="width:0%; height:100%; background:var(--gold); box-shadow:0 0 10px var(--gold); transition:width 1.5s cubic-bezier(0.2, 0.8, 0.3, 1);"></div>
+            <div class="p-progress-track">
+                <div id="global-healing-bar"></div>
             </div>
         </div>
       </div>
       
   <div class="kintsugi-board" id="p-board"></div>
-  <p class="p-healed-count" id="p-healed-count"></p>
+  <p class="p-healed-count reading-surface" id="p-healed-count"></p>
     
   <div class="crisis-support">
     <a href="tel:1925" class="crisis-link" data-zh="如果你正經歷難以承受的痛苦，請讓他人協助你承接。安心專線：1925 →" data-en="If you are experiencing overwhelming pain, please reach out. Crisis Line: 1925 →" data-ja="耐え難い苦痛を感じている場合は、助けを求めてください。クライシスライン：1925 →" data-es="Si estás experimentando un dolor abrumador, busca ayuda. Línea de crisis: 1925 →" data-fr="Si vous ressentez une douleur accablante, veuillez demander de l'aide. Ligne de crise : 1925 →" data-de="Wenn du überwältigenden Schmerz erlebst, suche bitte Hilfe. Krisentelefon: 1925 →" data-zh-cn="如果你正经历难以承受的痛苦，请让他人协助你承接。安心专线：1925 →" data-uk="Якщо ви відчуваєте нестерпний біль, будь ласка, зверніться по допомогу. Lifeline Ukraine: 7333 →" data-pl="Jeśli doświadczasz przytłaczającego bólu, poszukaj pomocy. Telefon Zaufania: 116 123 →">如果你正經歷難以承受的痛苦，請讓他人協助你承接。安心專線：1925 →</a>
@@ -441,7 +441,7 @@ try {
 
 
 <script defer src="collective-calendar.js?v=21.1.0"></script>
-<script src="interactions.js?v=24.9.0"></script>
+<script src="interactions.js?v=24.10.0"></script>
 <script src="room-router.js?v=20.5"></script>
 <script type="module" src="private-weather.mjs?v=24.0.0"></script>
 

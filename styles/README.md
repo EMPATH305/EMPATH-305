@@ -22,6 +22,7 @@ Edit these source files, then run `npm run build:css`. Commit both the sources a
 | 14-t-writing.css | T introduction, writing controls and Echo Pulse explanation |
 | 15-t-reading.css | T public messages, resonance controls and pagination |
 | 16-p-writing.css | P introduction and submission controls |
+| 17-p-reading.css | P vessel, progress, public shards and pagination |
 
 The browser continues to request only `styles.css`; source files are not linked or precached individually. Concatenation adds no separators and performs no minification, URL rewriting or reordering. Relative asset URLs remain relative to root `styles.css`.
 
@@ -37,4 +38,4 @@ E writing controls use `.e-writing-surface.reading-surface` and `12-e-writing.cs
 
 T introduction and `.t-writing-column` use reading surfaces in `14-t-writing.css`. T public reading uses `15-t-reading.css`; legacy panel rules are retired. Presentation code marks only message text, resonance controls, pagination and data states. Safety actions retain their original subtree/styles, outside reading surfaces. Return-echo presentation removes only its generated inline decoration and leading ornamental star, preserving the backend notification text and count.
 
-P introduction and `.p-writing-surface` use `16-p-writing.css`. Shared step rules exclude the writing surface. The vessel, public shards, progress and safety controls retain their existing markup and dedicated styles.
+P introduction and `.p-writing-surface` use `16-p-writing.css`. Shared step rules exclude the writing surface. The vessel, progress, public shards and pagination use `17-p-reading.css`. Only content and reading controls receive `.reading-surface`; the panel and shard containers exclude safety actions from that typography. The canvas renderer, shard model, reaction handlers and safety subtrees are unchanged.

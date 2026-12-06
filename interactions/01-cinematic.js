@@ -24,7 +24,7 @@
       '.input-area', '#e-draw-wrap', '.m-input-wrap', '.step-wrapper',
       '.a-warning-mask', '.h-journey'
     ].join(',');
-    const items = qsa(selector).filter(element => !element.closest('.reading-surface'));
+    const items = qsa(selector).filter(element => !element.closest('.reading-surface, .p-reading-panel'));
     items.forEach((element, index) => {
       element.classList.add('aw-stage');
       element.style.setProperty('--aw-delay', Math.min(index * 110, 660) + 'ms');
@@ -218,6 +218,26 @@
     new MutationObserver(normalize).observe(surface, { childList: true, characterData: true, subtree: true });
   }
 
+  function setupPReadingPresentation() {
+    const panel = document.querySelector('.p-reading-panel');
+    if (!panel) return;
+    const normalize = () => {
+      for (const element of panel.querySelectorAll('.shard-text, .shard-healed-tag, .shard-expand, .kintsugi-pagination, .kintsugi-loading, .data-state')) {
+        element.classList.add('reading-surface');
+      }
+      // Strip only fixed ornamental glyphs, never visitor text or safety labels.
+      for (const element of panel.querySelectorAll('.p-canvas-hint, .shard-healed-tag')) {
+        for (const node of element.childNodes) {
+          if (node.nodeType !== Node.TEXT_NODE) continue;
+          const clean = node.textContent.replace(/[✦∗]/gu, '');
+          if (clean !== node.textContent) node.textContent = clean;
+        }
+      }
+    };
+    normalize();
+    new MutationObserver(normalize).observe(panel, { childList: true, characterData: true, subtree: true });
+  }
+
   function setupTReadingPresentation() {
     const panel = document.querySelector('.t-reading-panel');
     if (!panel) return;
@@ -309,6 +329,7 @@
     setupWritingPresentation();
     setupTWritingPresentation();
     setupPWritingPresentation();
+    setupPReadingPresentation();
     setupTReadingPresentation();
     setupEReadingPresentation();
     setupArchivePresentation();

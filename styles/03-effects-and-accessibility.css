@@ -85,7 +85,7 @@
   nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px 20px; }
 
   .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 120px 20px 60px; } .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) { font-size: 80px; top: 80px; right: 16px; }
-  .kintsugi-board { grid-template-columns: 1fr; }
+
 
   #hero-quotes-toggle { display: inline-flex !important; margin: 0 auto 36px; align-items: center; }
   .onboarding-box { padding: 24px 20px; margin-bottom: 40px; }
@@ -96,10 +96,9 @@
   .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .action-btn:not(:where(.reading-surface, .reading-surface *)) { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4); box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
 
-  .shard { background: rgba(0,0,0,0.45); border: 1px solid rgba(201,168,76,0.45); box-shadow: 0 6px 15px rgba(0,0,0,0.4); }
+
   .send-btn:active:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.action-btn:active:not(:where(.reading-surface, .reading-surface *)),
-.shard:active { transform: scale(0.95) !important; background: rgba(255,255,255,0.15) !important; box-shadow: none !important; transition: all 0.1s !important; }
+.action-btn:active:not(:where(.reading-surface, .reading-surface *)) { transform: scale(0.95) !important; background: rgba(255,255,255,0.15) !important; box-shadow: none !important; transition: all 0.1s !important; }
 
 }
 @media(max-width:480px){
@@ -108,11 +107,7 @@
     .step-wrapper:not(:where(.reading-surface, .reading-surface *)) { margin-bottom: 56px; }
 }
 /* 手機版 Room M 專屬星空與排版優化 */
-@media(max-width: 768px) {
-     /* 強制在底下開拓 420px 的深邃星空 */
-     /* 縮小間距，確保文字在同一行 */
 
-}
 /* 🌍 徹底封殺 Google 翻譯的所有醜陋介面與白邊 */
 
 /* 1. 隱藏所有 Google 注入的翻譯組件與白邊方塊 */
