@@ -1,3 +1,16 @@
+let sandPageSuspended = false;
+const sandFeedClock = createSandFeedClock({
+    getFeed: () => ACTIVE_ROOM === 'a' ? document.getElementById('a-feed') : null,
+    formatTimeLeft,
+    isPaused: () => document.hidden || sandPageSuspended,
+    onEmpty: () => {
+        // Do not replace loading/retry feedback or repeatedly announce an empty feed.
+        const status = document.querySelector('#a-feed-wrapper > .data-state')?.dataset.status;
+        if (!status) setDataState('a', 'empty');
+    }
+});
+window.addEventListener('empath:language-changed', () => sandFeedClock.refresh());
+
 function dataStateText(status) {
     const language = window.currentLang === 'en-uk' ? 'en' : (window.currentLang || 'zh');
     return DATA_STATE_COPY[status]?.[language] || DATA_STATE_COPY[status]?.en || '';
@@ -424,11 +437,15 @@ function subscribeOtherRooms() {
             const timerBar = document.createElement('div'); timerBar.className = 'sand-timer-bar';
             const timerFill = document.createElement('div'); timerFill.className = 'sand-timer-fill'; timerFill.style.width = pct + '%';
             const timeLeft = document.createElement('div'); timeLeft.className = 'sand-time-left'; timeLeft.textContent = formatTimeLeft(Math.floor(leftSecs));
-            const actions = window.EmpathSafety?.createContentActions('sand', docSnap.id, () => div.remove());
+            const actions = window.EmpathSafety?.createContentActions('sand', docSnap.id, () => {
+                div.remove();
+                sandFeedClock.refresh();
+            });
             timerBar.appendChild(timerFill); timer.append(timerLabel, timerBar, timeLeft); div.append(overlay, message, timer, actions || document.createDocumentFragment());
             feed.appendChild(div);
         });
         setDataState('a',feed.children.length ? null : 'empty');
+        sandFeedClock.refresh();
         refreshRoomCount('a');
         updateCountersUI();
         scheduleRoomTargetStabilization();
@@ -499,12 +516,14 @@ function subscribeRealtimeData() {
 
 document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
+        sandFeedClock.stop();
         isAnimating = false;
         if (starsRafId) cancelAnimationFrame(starsRafId);
         if (sandRafId) cancelAnimationFrame(sandRafId);
         unsubscribeAll();
         return;
     }
+    sandFeedClock.refresh();
     subscribeRealtimeData();
     if (!document.body.classList.contains('hsp-mode')) {
         isAnimating = true;
@@ -513,8 +532,14 @@ document.addEventListener('visibilitychange', () => {
     }
 });
 
+window.addEventListener('pagehide', () => {
+    sandPageSuspended = true;
+    sandFeedClock.stop();
+});
 window.addEventListener('pagehide', unsubscribeAll);
 window.addEventListener('pageshow', event => {
+    sandPageSuspended = false;
+    sandFeedClock.refresh();
     if (event.persisted) subscribeRealtimeData();
 });
 

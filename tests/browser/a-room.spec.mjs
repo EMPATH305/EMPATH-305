@@ -7,7 +7,7 @@ const needle = "(snapshot) => {\n        const feed = document.getElementById('a
 if (!original.includes(needle)) throw new Error('A snapshot boundary changed; inspect the renderer before updating this fixture.');
 // Expose the existing snapshot callback, without duplicating or replacing its rendering logic.
 const fixtureSource = original.replace(needle, "window.__fixtureRenderA = (snapshot) => {\n        const feed = document.getElementById('a-feed');");
-async function prepare(page, submit) {
+async function prepare(page, submit, runningClock = false) {
   await page.route(/\/firebase-app\.js\?/, route => route.fulfill({ contentType: 'application/javascript', body: fixtureSource }));
   await page.route(/firebasejs\/10\.8\.1\/firebase-app-check\.js$/, route => route.fulfill({ contentType: 'application/javascript', body: 'export class ReCaptchaEnterpriseProvider {} export function initializeAppCheck() {}' }));
   await page.route(/cloudfunctions\.net/i, route => {
@@ -24,7 +24,8 @@ async function prepare(page, submit) {
     Object.defineProperty(window, 'DeviceOrientationEvent', { configurable: true, value: class { static async requestPermission() { window.__sensorRequests.gravity++; return window.__gravityPermission || 'denied'; } } });
     Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { configurable: true, value: async () => { window.__sensorRequests.mic++; throw new DOMException('Fixture denied', 'NotAllowedError'); } });
   });
-  await page.clock.setFixedTime(new Date('2026-12-06T04:00:00Z'));
+  if (runningClock) await page.clock.install({ time: new Date('2026-12-06T04:00:00Z') });
+  else await page.clock.setFixedTime(new Date('2026-12-06T04:00:00Z'));
   await page.goto('/room-a.html');
   await page.waitForFunction(() => !!window.__fixtureRenderA && typeof window.submitA === 'function' && !!window.EmpathSafety);
   await page.evaluate(() => document.fonts.ready);
@@ -157,7 +158,7 @@ for (const width of [375, 1440]) {
     await first.locator('[data-safety-copy="hide"]').click();
     expect(await page.evaluate(() => window.EmpathSafety.isHidden('sand','fixture-long'))).toBe(true);
     await render(page); await expect(page.locator('.sand-msg')).toHaveCount(1);
-    // Existing renderer filters expiry when a fresh snapshot arrives; no claim about a live countdown.
+    // Snapshot filtering remains in addition to the independently tested local clock.
     await page.clock.setFixedTime(new Date('2026-12-07T05:00:00Z'));
     await page.evaluate(() => window.__fixtureRenderA({ forEach: cb => cb({ id:'expired-later',data:()=>({text:'Gone',expireAt:{toMillis:()=>Date.now()-1}}) }) }));
     await expect(page.locator('.sand-msg')).toHaveCount(0);
@@ -167,3 +168,76 @@ for (const width of [375, 1440]) {
     await expect(page.locator('#empath-safe-mode')).toBeHidden();
   });
 }
+
+test('A expires locally, preserves consent and refreshes after page suspension', async ({ page }) => {
+  await prepare(page, undefined, true);
+  await page.evaluate(() => {
+    const expires = Date.now() + 61000;
+    window.__fixtureRenderA({ forEach: cb => cb({ id:'local-expiry', data:()=>({ text:'Only this local clock removes me', lifespan:61000, expireAt:{toMillis:()=>expires} }) }) });
+  });
+  await expect(page.locator('.sand-msg')).toHaveCount(1);
+  await expect(page.locator('#a-feed')).toBeHidden();
+  await page.evaluate(() => window.switchLang('en', {silent:true}));
+  await expect(page.locator('.sand-time-left')).toHaveText('1m left');
+  await page.clock.runFor(2000);
+  await expect(page.locator('.sand-time-left')).toHaveText('0m left');
+  const width = await page.locator('.sand-timer-fill').evaluate(el => parseFloat(el.style.width));
+  expect(width).toBeLessThan(100); expect(width).toBeGreaterThan(90);
+  await page.clock.fastForward(60000);
+  await expect(page.locator('.sand-msg')).toHaveCount(0);
+  await expect(page.locator('#a-feed-wrapper > .data-state')).toHaveAttribute('data-status','empty');
+  await expect(page.locator('#a-warning-mask')).toBeVisible();
+  await expect(page.locator('#a-feed')).toBeHidden();
+  await page.evaluate(() => {
+    window.__emptyMutations = 0;
+    new MutationObserver(records => window.__emptyMutations += records.length).observe(document.querySelector('#a-feed-wrapper > .data-state'), {childList:true,subtree:true});
+  });
+  await page.clock.runFor(5000);
+  expect(await page.evaluate(() => window.__emptyMutations)).toBe(0);
+  await render(page);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide')));
+  await page.clock.fastForward(86401000);
+  await expect(page.locator('.sand-msg')).toHaveCount(2);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted:true })));
+  await expect(page.locator('.sand-msg')).toHaveCount(0);
+  // A disconnected backend may show loading/error; expiry must not erase its retry affordance.
+  await expect(page.locator('#a-feed-wrapper > .data-state')).toHaveAttribute('data-status', /^(loading|error)$/);
+});
+
+test('late translation loads apply only the latest language, including a return to Chinese', async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.__loads = []; window.__translated = [];
+    window.ensureGoogleTranslate = () => new Promise(resolve => window.__loads.push(resolve));
+    window.switchLang('en', {silent:true}); window.switchLang('ja', {silent:true}); window.switchLang('fr', {silent:true});
+    const select = document.createElement('select'); select.className='goog-te-combo';
+    for (const lang of ['en','ja','fr','de','zh-TW']) select.add(new Option(lang,lang));
+    select.addEventListener('change', () => window.__translated.push(select.value)); document.body.append(select);
+    window.__loads[2](); window.__loads[0](); window.__loads[1]();
+  });
+  await expect.poll(() => page.evaluate(() => window.__translated)).toEqual(['fr']);
+  await expect(page.locator('#a-submit-btn')).toHaveText('Le confier au temps');
+  await page.evaluate(() => {
+    document.querySelector('.goog-te-combo').remove();
+    window.switchLang('de', {silent:true}); window.switchLang('zh', {silent:true});
+    const select = document.createElement('select'); select.className='goog-te-combo';
+    select.add(new Option('de','de')); select.add(new Option('zh-TW','zh-TW'));
+    select.addEventListener('change', () => window.__translated.push(select.value)); document.body.append(select);
+    window.__loads[3]();
+  });
+  // Drain the delayed engine completion before checking that it did not dispatch German.
+  await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 50)));
+  expect(await page.evaluate(() => window.__translated)).toEqual(['fr']);
+  await expect(page.locator('#a-submit-btn')).toHaveText('交給時間帶走');
+  await expect(page.locator('html')).toHaveAttribute('lang','zh-Hant');
+});
+
+test('submission feedback restores the current language after its delay', async ({ page }) => {
+  await prepare(page, route => route.fulfill({ headers:cors, contentType:'application/json', body:JSON.stringify({data:{accepted:true,roomStats:{total:1,sameKind:1}}}) }));
+  await page.locator('#a-input').fill('測試成功提示期間切換語言');
+  await page.locator('#a-submit-btn').click();
+  await expect(page.locator('#a-submit-btn')).toHaveCSS('pointer-events','none');
+  await page.evaluate(() => window.switchLang('fr', {silent:true}));
+  await expect(page.locator('#a-submit-btn')).toHaveCSS('pointer-events','auto');
+  await expect(page.locator('#a-submit-btn')).toHaveText('Le confier au temps');
+});
