@@ -234,21 +234,18 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 }
 .room .send-btn:hover:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {transform:translateX(130%);}
 
-.sand-msg,
-.shard {
+.sand-msg {
   border-color:rgba(255,255,255,.085)!important;
   background:linear-gradient(145deg,rgba(255,255,255,.042),rgba(255,255,255,.014))!important;
   box-shadow:0 16px 45px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.024);
   backdrop-filter:blur(8px);
   transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s ease,box-shadow .45s ease,background .45s ease;
 }
-.sand-msg:hover,
-.shard:hover {
+.sand-msg:hover {
   transform:translateY(-3px);
   border-color:rgba(var(--room-accent),.32)!important;
   box-shadow:0 24px 58px rgba(0,0,0,.25),0 0 28px rgba(var(--room-accent),.045);
 }
-.p-global-progress,
 .global-stats {
   color:rgba(255,255,255,.58);
   letter-spacing:.08em;
@@ -289,8 +286,8 @@ body.visual-ready .room .desc-wrap.is-revealed:not(:where(.reading-room, .readin
 }
 
 /* Wabi-sabi kintsugi vessel */
-.p-vessel{max-width:620px;margin:0 0 48px;position:relative;}
-#p-canvas{display:block;width:100%;max-width:620px;filter:drop-shadow(0 24px 34px rgba(0,0,0,.30));}
+
+
 
 /* ===== 視覺升級：房間內部精緻化 ===== */
 
@@ -324,24 +321,9 @@ body.visual-ready .room .desc-wrap.is-revealed:not(:where(.reading-room, .readin
 /* E 房間留言卡片：相容目前實際使用的 .e-msg */
 
 /* P 房間碎片卡：更克制、更日式 */
-.shard {
-    border-radius: 2px !important;
-    border: 1px solid rgba(201,168,76,0.2) !important;
-    background: rgba(0,0,0,0.2) !important;
-    padding: 28px 32px !important;
-    box-shadow: none !important;
-}
-.shard:hover {
-    border-color: rgba(201,168,76,0.5) !important;
-    background: rgba(201,168,76,0.06) !important;
-    box-shadow: 0 0 30px rgba(201,168,76,0.08) !important;
-    transform: translateY(-2px) !important;
-}
-.shard-text {
-    font-size: 15px !important;
-    line-height: 2.2 !important;
-    letter-spacing: 0.5px;
-}
+
+
+
 
 /* A 房間沙畫留言：更沈靜 */
 .sand-msg {

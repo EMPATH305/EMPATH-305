@@ -31,12 +31,10 @@
 .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     padding: 0 0 0 24px !important;
 }
-.kintsugi-board,
 .a-feed {
     gap: 24px !important;
 }
 
-.shard,
 .sand-msg {
     padding: 24px !important;
 }
@@ -69,14 +67,12 @@ body {
     line-height: 2.1 !important;
     letter-spacing: 0.04em !important;
 }
-.shard-text,
 .sand-msg-text {
     font-size: 15px !important;
     font-weight: 300 !important;
     line-height: 2 !important;
     letter-spacing: 0.035em !important;
 }
-.shard-healed-tag,
 .sand-timer-label,
 .sand-time-left,
 .char-count,
@@ -114,11 +110,9 @@ body {
 .toast {
     border-radius: 2px !important;
 }
-.shard,
 .sand-msg {
     border-radius: 0 !important;
 }
-.shard,
 .sand-msg {
     border: none !important;
     border-left: 1px solid rgba(var(--room-accent), 0.3) !important;
@@ -150,7 +144,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
         opacity 320ms ease,
         transform 320ms cubic-bezier(.22,.61,.36,1) !important;
 }
-.shard,
 .sand-msg {
     transition:
         border-color 400ms ease,
@@ -158,7 +151,6 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
         opacity 400ms ease,
         transform 400ms cubic-bezier(.22,.61,.36,1) !important;
 }
-.shard:hover,
 .sand-msg:hover {
     transform: translateY(-1px) !important;
     border-color: rgba(var(--room-accent),0.48) !important;
@@ -175,19 +167,10 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
 /* E：輸入儀式與公共留言牆分章 */
 
 /* P：茶碗、進度與碎片牆分章 */
-#room-p .p-vessel {
-    margin-bottom: 64px !important;
-}
-#room-p .p-global-progress {
-    margin-bottom: 80px !important;
-}
-#room-p .kintsugi-board {
-    gap: 32px 24px !important;
-    margin-top: 32px !important;
-}
-#room-p .shard {
-    padding: 32px !important;
-}
+
+
+
+
 
 /* H：全網、個人足跡與同步各自成章 */
 
@@ -281,8 +264,7 @@ body.aw-ready .room .aw-stage.aw-in {
 html.aw-custom-cursor body,
 html.aw-custom-cursor a,
 html.aw-custom-cursor button,
-html.aw-custom-cursor [role="button"],
-html.aw-custom-cursor .shard { cursor:none !important; }
+html.aw-custom-cursor [role="button"] { cursor:none !important; }
     html.aw-custom-cursor input,html.aw-custom-cursor textarea,
     html.aw-custom-cursor [contenteditable="true"] { cursor:text !important; }
     #cursor-glow {
