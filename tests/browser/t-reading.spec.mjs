@@ -33,7 +33,7 @@ async function prepare(page, react = route => route.fulfill({ headers: cors, con
 
 for (const width of [375, 1440]) {
   test(`T reading, pagination and real resonance handlers at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop-chromium', 'Exact-width review runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     const requests = [];
@@ -135,7 +135,7 @@ for (const width of [375, 1440]) {
   });
 
   test(`T loading, empty and error reading surfaces at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop-chromium', 'Exact-width review runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height: 900 });
     await prepare(page);
     await expect(page.locator('.warmth-item')).toHaveCount(0);

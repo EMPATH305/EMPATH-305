@@ -8,7 +8,7 @@ async function prepare(page) {
 
 for (const width of [375, 1440]) {
   test(`homepage visual contract at ${width}px`, async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop-chromium', 'Exact viewport audit runs once per width.');
+    test.skip(!testInfo.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height:900 });
     await page.emulateMedia({ reducedMotion:'no-preference' });
     await prepare(page);

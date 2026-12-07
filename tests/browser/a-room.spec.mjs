@@ -44,7 +44,7 @@ async function render(page) {
 }
 for (const width of [375, 1440]) {
   test(`A composition, witness and sensor permissions at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop-chromium', 'Exact-width audit runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     const submissions = [];
@@ -123,7 +123,7 @@ for (const width of [375, 1440]) {
     await expect(page.locator('#empath-safe-mode')).toBeHidden();
   });
   test(`A original sand renderer, consent and safety at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop-chromium', 'Exact-width audit runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await prepare(page); await render(page);

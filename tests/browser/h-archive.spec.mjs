@@ -13,7 +13,7 @@ async function prepare(page) {
 }
 for(const width of [375,1440]){
  test(`H archive calendar, local timeline and future letters at ${width}px`,async({page},info)=>{
-  test.skip(info.project.name!=='desktop-chromium','Exact-width audit runs once.');
+  test.skip(!info.project.metadata.exactWidthAudit,'Exact-width audit runs once per browser engine.');
   await page.setViewportSize({width,height:900});await prepare(page);
   await page.clock.setFixedTime(new Date('2026-06-15T12:00:00Z'));
   await page.goto('/room-h.html');await page.waitForFunction(()=>typeof window.switchLang==='function');
@@ -55,7 +55,7 @@ for(const width of [375,1440]){
   await page.emulateMedia({reducedMotion:'reduce'});expect((await page.evaluate(readingAudit)).issues).toEqual([]);
  });
  for(const room of ['e','m','p','a','t','h'])test(`Room ${room} shared navigation at ${width}px`,async({page},info)=>{
-  test.skip(info.project.name!=='desktop-chromium','Exact-width audit runs once.');
+  test.skip(!info.project.metadata.exactWidthAudit,'Exact-width audit runs once per browser engine.');
   await page.setViewportSize({width,height:900});await prepare(page);await page.goto(`/room-${room}.html`);
   await page.waitForFunction(()=>typeof window.switchLang==='function');
   const nav=page.locator('nav.room-navigation');await expect(nav.locator('.nav-letter')).toHaveCount(6);
