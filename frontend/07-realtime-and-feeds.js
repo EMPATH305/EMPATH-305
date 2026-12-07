@@ -208,7 +208,7 @@ function createPShardCard(record) {
 
     const text = document.createElement('div');
     text.className = 'shard-text';
-    text.textContent = typeof data.text === 'string' ? data.text : '';
+    preserveOriginalText(text, typeof data.text === 'string' ? data.text : '');
     const healedTag = document.createElement('div');
     healedTag.className = 'shard-healed-tag';
     healedTag.textContent = `✦ ${t('已修補', 'Healed', '修復済', 'Reparado', 'Réparé', 'Geheilt', '已修补')}`;
@@ -287,7 +287,7 @@ function createTWarmthItem(record) {
     const div = document.createElement('div');
     div.className = 'warmth-item';
     const pulse = document.createElement('div'); pulse.className = 'warmth-pulse';
-    const message = document.createElement('div'); message.textContent = typeof data.text === 'string' ? data.text : '';
+    const message = document.createElement('div'); preserveOriginalText(message, typeof data.text === 'string' ? data.text : '');
     const echoButton = document.createElement('button'); echoButton.type = 'button'; echoButton.className = 'echo-btn'; echoButton.id = `btn-${id}`;
     echoButton.setAttribute('aria-label', t('為這則溫暖送出共鳴', 'Send an echo for this message', 'このメッセージに共鳴を送る', 'Enviar un eco para este mensaje', 'Envoyer un écho pour ce message', 'Ein Echo für diese Nachricht senden', '为这则温暖送出共鸣'));
     if (safeLocalStorage.getItem('echoed_'+id)) echoButton.classList.add('pulsed');
@@ -431,7 +431,7 @@ function subscribeOtherRooms() {
             const pct = Math.max(0, Math.min(100, (leftSecs / (lifespanMs / 1000)) * 100));
             const overlay = document.createElement('div'); overlay.className = 'sand-dissolve-overlay';
             const message = document.createElement('div'); message.className = 'sand-msg-text';
-            message.textContent = typeof data.text === 'string' ? data.text : '';
+            preserveOriginalText(message, typeof data.text === 'string' ? data.text : '');
             const timer = document.createElement('div'); timer.className = 'sand-timer-wrap notranslate';
             const timerLabel = document.createElement('div'); timerLabel.className = 'sand-timer-label'; timerLabel.textContent = 'DISSOLVING';
             const timerBar = document.createElement('div'); timerBar.className = 'sand-timer-bar';

@@ -87,7 +87,7 @@ window.addEventListener('empath:report-content', async event => {
             if (letter?.dataset.letterId === targetId) {
                 letter.hidden = true;
                 letter.removeAttribute('data-letter-id');
-                document.getElementById('e-drift-letter-text')?.replaceChildren();
+                preserveOriginalText(document.getElementById('e-drift-letter-text'), '');
                 document.getElementById('e-drift-letter-actions')?.replaceChildren();
             }
         }
@@ -168,7 +168,7 @@ function canSubmit(action = ACTIVE_ROOM || 'site') {
     window.showToast(message);
     return false;
 }
-function playRitual(btnId, origText) { const btn = document.getElementById(btnId); if(!btn) return; btn.innerHTML = t('✨ 已接住', '✨ Caught', '✨ 受け止めました', '✨ Atrapado', '✨ Attrapé', '✨ Aufgefangen', '✨ 已接住'); btn.style.pointerEvents = 'none'; btn.style.opacity = '0.6'; setTimeout(() => { const language = window.currentLang === 'en-uk' ? 'en' : window.currentLang; btn.innerHTML = btn.getAttribute('data-' + language) || btn.getAttribute('data-en') || btn.getAttribute('data-zh') || origText; btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }, 3000); }
+function playRitual(btnId, origText) { const btn = document.getElementById(btnId); if(!btn) return; translationBoundary.write(btn, t('✨ 已接住', '✨ Caught', '✨ 受け止めました', '✨ Atrapado', '✨ Attrapé', '✨ Aufgefangen', '✨ 已接住')); btn.style.pointerEvents = 'none'; btn.style.opacity = '0.6'; setTimeout(() => { const language = window.currentLang === 'en-uk' ? 'en' : window.currentLang; translationBoundary.write(btn, btn.getAttribute('data-' + language) || btn.getAttribute('data-en') || btn.getAttribute('data-zh') || origText); btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }, 3000); }
 
 function updateCountersUI() {
     try {

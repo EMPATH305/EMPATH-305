@@ -212,6 +212,7 @@ window.closeGuide = function() {
     }
 }
 
+const translationBoundary = createTranslationBoundary({ document, getLanguage: () => window.currentLang });
 let languageSwitchRevision = 0;
 window.switchLang = function(lang, options = {}) {
   const revision = ++languageSwitchRevision;
@@ -243,6 +244,7 @@ window.switchLang = function(lang, options = {}) {
   updateCrisisLinks();
   renderAnalyticsConsentControls();
   window.dispatchEvent(new CustomEvent('empath:language-changed', { detail:{ lang } }));
+  translationBoundary.refresh();
   const syncGoogleTranslation = () => {
     // A late engine load must never apply a language the visitor has since left.
     if (revision !== languageSwitchRevision) return;
