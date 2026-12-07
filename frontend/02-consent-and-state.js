@@ -168,7 +168,7 @@ function canSubmit(action = ACTIVE_ROOM || 'site') {
     window.showToast(message);
     return false;
 }
-function playRitual(btnId, origText) { const btn = document.getElementById(btnId); if(!btn) return; btn.innerHTML = t('✨ 已接住', '✨ Caught', '✨ 受け止めました', '✨ Atrapado', '✨ Attrapé', '✨ Aufgefangen', '✨ 已接住'); btn.style.pointerEvents = 'none'; btn.style.opacity = '0.6'; setTimeout(() => { btn.innerHTML = origText; btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }, 3000); }
+function playRitual(btnId, origText) { const btn = document.getElementById(btnId); if(!btn) return; btn.innerHTML = t('✨ 已接住', '✨ Caught', '✨ 受け止めました', '✨ Atrapado', '✨ Attrapé', '✨ Aufgefangen', '✨ 已接住'); btn.style.pointerEvents = 'none'; btn.style.opacity = '0.6'; setTimeout(() => { const language = window.currentLang === 'en-uk' ? 'en' : window.currentLang; btn.innerHTML = btn.getAttribute('data-' + language) || btn.getAttribute('data-en') || btn.getAttribute('data-zh') || origText; btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }, 3000); }
 
 function updateCountersUI() {
     try {

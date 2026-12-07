@@ -212,7 +212,9 @@ window.closeGuide = function() {
     }
 }
 
+let languageSwitchRevision = 0;
 window.switchLang = function(lang, options = {}) {
+  const revision = ++languageSwitchRevision;
   if (!SUPPORTED_LANGUAGES.has(lang)) lang = 'zh';
   const { silent = false, persist = true } = options;
   window.currentLang = lang;
@@ -242,6 +244,8 @@ window.switchLang = function(lang, options = {}) {
   renderAnalyticsConsentControls();
   window.dispatchEvent(new CustomEvent('empath:language-changed', { detail:{ lang } }));
   const syncGoogleTranslation = () => {
+    // A late engine load must never apply a language the visitor has since left.
+    if (revision !== languageSwitchRevision) return;
     const googleSelect = document.querySelector('.goog-te-combo');
     if (!googleSelect) return;
       let googleLang = lang;

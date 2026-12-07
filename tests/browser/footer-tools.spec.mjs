@@ -18,6 +18,12 @@ for (const width of [375, 1440]) for (const room of ['index', 'e', 'm', 'p', 'a'
     await expect(dock).toBeHidden();
     await page.locator('footer').scrollIntoViewIfNeeded();
     await expect(dock).toBeVisible();
+    const glyphs = dock.locator('.utility-tool > span[aria-hidden="true"]');
+    const glyphText = await glyphs.allTextContents();
+    for (const glyph of await glyphs.all()) {
+      await expect(glyph).toHaveAttribute('translate', 'no');
+      await expect(glyph).toHaveClass(/notranslate/);
+    }
     const controls = await dock.locator('button').evaluateAll(buttons => buttons.filter(b => b.getClientRects().length).map(b => {
       const r=b.getBoundingClientRect(); return {id:b.id,x:r.x,y:r.y,right:r.right,bottom:r.bottom,w:r.width,h:r.height};
     }));
@@ -63,6 +69,7 @@ for (const width of [375, 1440]) for (const room of ['index', 'e', 'm', 'p', 'a'
     await page.keyboard.press('Escape');
     await expect(page.locator('footer [onclick="window.openPrivacy()"]')).toBeFocused();
     await page.evaluate(() => window.switchLang('de'));
+    await expect(glyphs).toHaveText(glyphText);
     expect((await page.evaluate(readingAudit)).issues).toEqual([]);
     await page.locator('footer').scrollIntoViewIfNeeded();
     if (room === 'h') await info.attach(`footer-tools-${width}-german.png`, {body:await page.screenshot(),contentType:'image/png'});

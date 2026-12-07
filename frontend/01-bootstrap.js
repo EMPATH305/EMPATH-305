@@ -2,6 +2,7 @@ import { createSoulView } from "./soul-view.mjs";
 import { createSoulActions } from "./soul-actions.mjs";
 import { createSoulAutoBackup, createSoulSyncUI } from "./soul-sync-controller.mjs";
 import { createRealtimeLifecycle } from "./realtime-lifecycle.mjs";
+import { createSandFeedClock } from "./room-a-expiry.mjs";
 import { collection, onSnapshot, doc, serverTimestamp, query, orderBy, where, setDoc, getDoc, limit as firestoreLimit, Timestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 import { app, callables, db, runtimeProfile } from "./firebase-client.mjs";
 import { createRoomECanvas } from "./room-e-canvas.mjs";

@@ -2,6 +2,7 @@ import { createSoulView } from "./soul-view.mjs";
 import { createSoulActions } from "./soul-actions.mjs";
 import { createSoulAutoBackup, createSoulSyncUI } from "./soul-sync-controller.mjs";
 import { createRealtimeLifecycle } from "./realtime-lifecycle.mjs";
+import { createSandFeedClock } from "./room-a-expiry.mjs";
 import { collection, onSnapshot, doc, serverTimestamp, query, orderBy, where, setDoc, getDoc, limit as firestoreLimit, Timestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 import { app, callables, db, runtimeProfile } from "./firebase-client.mjs";
 import { createRoomECanvas } from "./room-e-canvas.mjs";
@@ -280,7 +281,7 @@ function canSubmit(action = ACTIVE_ROOM || 'site') {
     window.showToast(message);
     return false;
 }
-function playRitual(btnId, origText) { const btn = document.getElementById(btnId); if(!btn) return; btn.innerHTML = t('✨ 已接住', '✨ Caught', '✨ 受け止めました', '✨ Atrapado', '✨ Attrapé', '✨ Aufgefangen', '✨ 已接住'); btn.style.pointerEvents = 'none'; btn.style.opacity = '0.6'; setTimeout(() => { btn.innerHTML = origText; btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }, 3000); }
+function playRitual(btnId, origText) { const btn = document.getElementById(btnId); if(!btn) return; btn.innerHTML = t('✨ 已接住', '✨ Caught', '✨ 受け止めました', '✨ Atrapado', '✨ Attrapé', '✨ Aufgefangen', '✨ 已接住'); btn.style.pointerEvents = 'none'; btn.style.opacity = '0.6'; setTimeout(() => { const language = window.currentLang === 'en-uk' ? 'en' : window.currentLang; btn.innerHTML = btn.getAttribute('data-' + language) || btn.getAttribute('data-en') || btn.getAttribute('data-zh') || origText; btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }, 3000); }
 
 function updateCountersUI() {
     try {
@@ -720,7 +721,9 @@ window.closeGuide = function() {
     }
 }
 
+let languageSwitchRevision = 0;
 window.switchLang = function(lang, options = {}) {
+  const revision = ++languageSwitchRevision;
   if (!SUPPORTED_LANGUAGES.has(lang)) lang = 'zh';
   const { silent = false, persist = true } = options;
   window.currentLang = lang;
@@ -750,6 +753,8 @@ window.switchLang = function(lang, options = {}) {
   renderAnalyticsConsentControls();
   window.dispatchEvent(new CustomEvent('empath:language-changed', { detail:{ lang } }));
   const syncGoogleTranslation = () => {
+    // A late engine load must never apply a language the visitor has since left.
+    if (revision !== languageSwitchRevision) return;
     const googleSelect = document.querySelector('.goog-te-combo');
     if (!googleSelect) return;
       let googleLang = lang;
@@ -1409,6 +1414,19 @@ const DATA_STATE_COPY = {
     }
 };
 
+let sandPageSuspended = false;
+const sandFeedClock = createSandFeedClock({
+    getFeed: () => ACTIVE_ROOM === 'a' ? document.getElementById('a-feed') : null,
+    formatTimeLeft,
+    isPaused: () => document.hidden || sandPageSuspended,
+    onEmpty: () => {
+        // Do not replace loading/retry feedback or repeatedly announce an empty feed.
+        const status = document.querySelector('#a-feed-wrapper > .data-state')?.dataset.status;
+        if (!status) setDataState('a', 'empty');
+    }
+});
+window.addEventListener('empath:language-changed', () => sandFeedClock.refresh());
+
 function dataStateText(status) {
     const language = window.currentLang === 'en-uk' ? 'en' : (window.currentLang || 'zh');
     return DATA_STATE_COPY[status]?.[language] || DATA_STATE_COPY[status]?.en || '';
@@ -1835,11 +1853,15 @@ function subscribeOtherRooms() {
             const timerBar = document.createElement('div'); timerBar.className = 'sand-timer-bar';
             const timerFill = document.createElement('div'); timerFill.className = 'sand-timer-fill'; timerFill.style.width = pct + '%';
             const timeLeft = document.createElement('div'); timeLeft.className = 'sand-time-left'; timeLeft.textContent = formatTimeLeft(Math.floor(leftSecs));
-            const actions = window.EmpathSafety?.createContentActions('sand', docSnap.id, () => div.remove());
+            const actions = window.EmpathSafety?.createContentActions('sand', docSnap.id, () => {
+                div.remove();
+                sandFeedClock.refresh();
+            });
             timerBar.appendChild(timerFill); timer.append(timerLabel, timerBar, timeLeft); div.append(overlay, message, timer, actions || document.createDocumentFragment());
             feed.appendChild(div);
         });
         setDataState('a',feed.children.length ? null : 'empty');
+        sandFeedClock.refresh();
         refreshRoomCount('a');
         updateCountersUI();
         scheduleRoomTargetStabilization();
@@ -1910,12 +1932,14 @@ function subscribeRealtimeData() {
 
 document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
+        sandFeedClock.stop();
         isAnimating = false;
         if (starsRafId) cancelAnimationFrame(starsRafId);
         if (sandRafId) cancelAnimationFrame(sandRafId);
         unsubscribeAll();
         return;
     }
+    sandFeedClock.refresh();
     subscribeRealtimeData();
     if (!document.body.classList.contains('hsp-mode')) {
         isAnimating = true;
@@ -1924,8 +1948,14 @@ document.addEventListener('visibilitychange', () => {
     }
 });
 
+window.addEventListener('pagehide', () => {
+    sandPageSuspended = true;
+    sandFeedClock.stop();
+});
 window.addEventListener('pagehide', unsubscribeAll);
 window.addEventListener('pageshow', event => {
+    sandPageSuspended = false;
+    sandFeedClock.refresh();
     if (event.persisted) subscribeRealtimeData();
 });
 
