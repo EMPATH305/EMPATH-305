@@ -128,8 +128,14 @@
   }
 
   // Keep backend-owned audio behavior intact; normalize only its decorative icon.
+  function protectDecorativeGlyph(glyph) {
+    glyph.setAttribute('translate', 'no');
+    glyph.classList.add('notranslate');
+  }
+
   function setupHomePresentation() {
     if (!document.querySelector('nav.home-surface')) return;
+    qsa('.utility-tool > span[aria-hidden="true"], #creator-btn > span[aria-hidden="true"], .home-control-glyph[aria-hidden="true"], .daily-mood > span[aria-hidden="true"], .door-btn .dl[aria-hidden="true"]').forEach(protectDecorativeGlyph);
     const warmthDoor = document.querySelector('.home-surface .door-btn[data-d="T"]');
     if (warmthDoor) {
       // Retain the return-echo cue as a colored rule, without backend glow styles.
@@ -167,6 +173,7 @@
           icon.textContent = '音';
           audio.prepend(icon);
         }
+        protectDecorativeGlyph(audio.querySelector('.home-control-glyph'));
       };
       normalizeIcon();
       new MutationObserver(normalizeIcon).observe(audio, { childList: true, characterData: true, subtree: true });
@@ -271,6 +278,7 @@
       for (const glyph of panel.querySelectorAll('.echo-btn .heart')) {
         if (glyph.textContent !== '脈') glyph.textContent = '脈';
         glyph.setAttribute('aria-hidden', 'true');
+        protectDecorativeGlyph(glyph);
       }
     };
     // Never replace a message or button: retain user text, labels and event listeners.

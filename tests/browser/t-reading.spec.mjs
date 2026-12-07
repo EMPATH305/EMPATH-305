@@ -18,6 +18,9 @@ async function prepare(page, react = route => route.fulfill({ headers: cors, con
     return route.fulfill({ headers: cors, contentType: 'application/json', body: JSON.stringify({ data: { accepted: true, totalVisitors: 0 } }) });
   });
   await page.route(/firestore\.googleapis\.com|google-analytics\.com|googletagmanager\.com/i, route => route.abort());
+  // This suite checks authored translations and literal visitor text. External
+  // translation can rewrite both; its loader ordering is tested separately.
+  await page.route(/https:\/\/translate\.(?:google\.com|googleapis\.com|googleusercontent\.com)\//i, route => route.abort());
   await page.addInitScript(() => {
     sessionStorage.setItem('empath_concept_entry_seen', 'true');
     localStorage.setItem('empath_hsp_hint_shown', 'true');
@@ -115,6 +118,8 @@ for (const width of [375, 1440]) {
       await expect(page.locator('.warmth-message').first()).toHaveText(long);
       await expect(first).toHaveClass(/pulsed/);
       await expect(first.locator('.heart')).toHaveText('脈');
+      await expect(first.locator('.heart')).toHaveAttribute('translate', 'no');
+      await expect(first.locator('.heart')).toHaveClass(/notranslate/);
       expect((await page.evaluate(readingAudit)).issues).toEqual([]);
     }
     await page.locator('.warmth-item').first().locator('[data-safety-copy="hide"]').click();

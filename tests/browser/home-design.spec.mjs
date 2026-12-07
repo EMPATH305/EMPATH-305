@@ -22,6 +22,10 @@ for (const width of [375, 1440]) {
     await expect(page.locator('.aw-site-noise, .empath-living-field')).toHaveCount(0);
     await expect(page.locator('.daily-mood > span')).toHaveText(['雨','霧','月','傷','燭','晴']);
     await expect(page.locator('.door-btn .dl')).toHaveText(['墨','星','金','沙','脈','家']);
+    for (const glyph of await page.locator('.daily-mood > span, .door-btn .dl, #creator-btn > span').all()) {
+      await expect(glyph).toHaveAttribute('translate', 'no');
+      await expect(glyph).toHaveClass(/notranslate/);
+    }
     await expect(page.locator('#collective-date-whisper')).toBeVisible();
     await expect(page.locator('.hero-manifesto')).not.toHaveAttribute('aria-hidden', 'true');
     await page.locator('.door-btn[data-d="T"]').evaluate(el => {el.style.boxShadow='0 0 25px orange';el.style.borderColor='orange';});
@@ -90,6 +94,7 @@ for (const width of [375, 1440]) {
     await expect(page.locator('#nav-controls')).toBeVisible();
     expect((await page.evaluate(measureHome)).issues).toEqual([]);
     await expect(page.locator('#audio-btn .home-control-glyph')).toHaveAttribute('aria-hidden','true');
+    await expect(page.locator('#audio-btn .home-control-glyph')).toHaveAttribute('translate','no');
     await page.locator('#audio-btn').click();
     await page.locator('#lang-select-btn').click();
     await page.locator('[data-lang="en"]').click();
