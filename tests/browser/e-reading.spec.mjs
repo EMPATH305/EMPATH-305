@@ -25,7 +25,7 @@ async function prepare(page, receive) {
 
 for (const width of [375, 1440]) {
   test(`E public and private reading at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop-chromium', 'Exact-width review runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     let release;
@@ -121,7 +121,7 @@ for (const width of [375, 1440]) {
   });
 
   test(`E no-letter and failure states at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop-chromium', 'Exact-width review runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height: 900 });
     let calls = 0;
     await prepare(page, route => {

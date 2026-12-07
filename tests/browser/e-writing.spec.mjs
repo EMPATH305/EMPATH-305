@@ -3,7 +3,7 @@ import { readingAudit } from './reading-audit.mjs';
 
 for (const width of [375, 1440]) {
   test(`E writing controls preserve drafts and drawing at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop-chromium', 'Exact-width audit runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.route(/cloudfunctions\.net/i, r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ data: { accepted: true, totalVisitors: 0 } }) }));

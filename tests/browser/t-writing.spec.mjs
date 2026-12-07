@@ -4,7 +4,7 @@ import { readingAudit } from './reading-audit.mjs';
 const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, OPTIONS' };
 for (const width of [375, 1440]) {
   test(`T writing keeps copy, drafts and submission behavior at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop-chromium', 'Exact-width audit runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     // Exercise the real submission handler with isolated backend/attestation boundaries.

@@ -30,7 +30,7 @@ async function prepare(page, react) {
 
 for (const width of [375, 1440]) {
   test(`P public reading and original repair controls at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop-chromium', 'Exact-width review runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     const requests = [];
@@ -134,7 +134,7 @@ for (const width of [375, 1440]) {
   });
 
   test(`P loading, empty and error reading layout at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop-chromium', 'Exact-width review runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height: 900 });
     await prepare(page);
     for (const status of ['loading', 'empty', 'error']) {
