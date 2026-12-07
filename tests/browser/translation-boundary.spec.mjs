@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 async function mount(page) {
-  await page.route('**/translation-fixture.html', route => route.fulfill({ contentType: 'text/html', body: `<!doctype html>
+  await page.route('**/translation-fixture.html', route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: `<!doctype html><meta charset="utf-8">
     <button id="native" data-zh="送出" data-en="Send" data-fr="Envoyer">Send</button>
     <p id="partial" data-zh="原文" data-en="Fallback">Fallback</p>
     <p id="excluded" translate="no" class="notranslate" data-zh="星" data-en="Star">Star</p>
