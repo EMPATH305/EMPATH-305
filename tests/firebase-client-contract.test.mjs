@@ -42,6 +42,7 @@ test('the modular client is available offline and cache-busted on every page', (
   assert(serviceWorkerSource.includes("'./submission-service.mjs'"));
   assert(serviceWorkerSource.includes("'./realtime-lifecycle.mjs'"));
   assert(serviceWorkerSource.includes("'./room-a-expiry.mjs'"));
+  assert(serviceWorkerSource.includes("'./translation-boundary.mjs'"));
   assert(serviceWorkerSource.includes("'./soul-model.mjs'"));
   assert(serviceWorkerSource.includes("'./soul-view.mjs'"));
   assert(serviceWorkerSource.includes("'./soul-actions.mjs'"));
@@ -50,7 +51,7 @@ test('the modular client is available offline and cache-busted on every page', (
   assert(serviceWorkerSource.includes("'./room-t-feed.mjs'"));
   assert(serviceWorkerSource.includes("'./private-weather.mjs'"));
   assert(serviceWorkerSource.includes("'./private-weather-model.mjs'"));
-  assert(serviceWorkerSource.includes('empath-cache-v24.12.0'));
+  assert(serviceWorkerSource.includes('empath-cache-v24.13.0'));
   for (const pageName of [
     'index.html',
     'room-e.html',
@@ -61,6 +62,6 @@ test('the modular client is available offline and cache-busted on every page', (
     'room-h.html'
   ]) {
     const pageSource = readFileSync(new URL(`../${pageName}`, import.meta.url), 'utf8');
-    assert(pageSource.includes('firebase-app.js?v=24.12.0'));
+    assert(pageSource.includes('firebase-app.js?v=24.13.0'));
   }
 });

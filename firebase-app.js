@@ -1,3 +1,4 @@
+import { createTranslationBoundary, preserveOriginalText } from "./translation-boundary.mjs";
 import { createSoulView } from "./soul-view.mjs";
 import { createSoulActions } from "./soul-actions.mjs";
 import { createSoulAutoBackup, createSoulSyncUI } from "./soul-sync-controller.mjs";
@@ -200,7 +201,7 @@ window.addEventListener('empath:report-content', async event => {
             if (letter?.dataset.letterId === targetId) {
                 letter.hidden = true;
                 letter.removeAttribute('data-letter-id');
-                document.getElementById('e-drift-letter-text')?.replaceChildren();
+                preserveOriginalText(document.getElementById('e-drift-letter-text'), '');
                 document.getElementById('e-drift-letter-actions')?.replaceChildren();
             }
         }
@@ -281,7 +282,7 @@ function canSubmit(action = ACTIVE_ROOM || 'site') {
     window.showToast(message);
     return false;
 }
-function playRitual(btnId, origText) { const btn = document.getElementById(btnId); if(!btn) return; btn.innerHTML = t('✨ 已接住', '✨ Caught', '✨ 受け止めました', '✨ Atrapado', '✨ Attrapé', '✨ Aufgefangen', '✨ 已接住'); btn.style.pointerEvents = 'none'; btn.style.opacity = '0.6'; setTimeout(() => { const language = window.currentLang === 'en-uk' ? 'en' : window.currentLang; btn.innerHTML = btn.getAttribute('data-' + language) || btn.getAttribute('data-en') || btn.getAttribute('data-zh') || origText; btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }, 3000); }
+function playRitual(btnId, origText) { const btn = document.getElementById(btnId); if(!btn) return; translationBoundary.write(btn, t('✨ 已接住', '✨ Caught', '✨ 受け止めました', '✨ Atrapado', '✨ Attrapé', '✨ Aufgefangen', '✨ 已接住')); btn.style.pointerEvents = 'none'; btn.style.opacity = '0.6'; setTimeout(() => { const language = window.currentLang === 'en-uk' ? 'en' : window.currentLang; translationBoundary.write(btn, btn.getAttribute('data-' + language) || btn.getAttribute('data-en') || btn.getAttribute('data-zh') || origText); btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }, 3000); }
 
 function updateCountersUI() {
     try {
@@ -721,6 +722,7 @@ window.closeGuide = function() {
     }
 }
 
+const translationBoundary = createTranslationBoundary({ document, getLanguage: () => window.currentLang });
 let languageSwitchRevision = 0;
 window.switchLang = function(lang, options = {}) {
   const revision = ++languageSwitchRevision;
@@ -752,6 +754,7 @@ window.switchLang = function(lang, options = {}) {
   updateCrisisLinks();
   renderAnalyticsConsentControls();
   window.dispatchEvent(new CustomEvent('empath:language-changed', { detail:{ lang } }));
+  translationBoundary.refresh();
   const syncGoogleTranslation = () => {
     // A late engine load must never apply a language the visitor has since left.
     if (revision !== languageSwitchRevision) return;
@@ -1046,7 +1049,7 @@ window.storeSessionEcho = function(text) {
     if (!fragment) return;
     safeSessionStorage.setItem(SESSION_ECHO_KEY,fragment);
     const echo = document.getElementById('h-session-echo');
-    if (echo) echo.textContent = fragment;
+    if (echo) preserveOriginalText(echo, fragment);
 };
 
 window.matchMedia('(max-width: 768px)').addEventListener('change', () => window.renderSessionJourney());
@@ -1054,7 +1057,7 @@ window.matchMedia('(max-width: 768px)').addEventListener('change', () => window.
 function initSessionNarrative() {
     window.renderSessionJourney();
     const echo = document.getElementById('h-session-echo');
-    if (echo) echo.textContent = safeSessionStorage.getItem(SESSION_ECHO_KEY) || '';
+    if (echo) preserveOriginalText(echo, safeSessionStorage.getItem(SESSION_ECHO_KEY) || '');
     // 以「房間確實進入視窗」判定，不再用房間總高度比例。
     // Room P 內容很長；舊 threshold:.32 會要求超過一個視窗的可見高度，
     // 因此在任何螢幕上都可能永遠無法觸發。固定像素內縮也避免
@@ -1624,7 +1627,7 @@ function createPShardCard(record) {
 
     const text = document.createElement('div');
     text.className = 'shard-text';
-    text.textContent = typeof data.text === 'string' ? data.text : '';
+    preserveOriginalText(text, typeof data.text === 'string' ? data.text : '');
     const healedTag = document.createElement('div');
     healedTag.className = 'shard-healed-tag';
     healedTag.textContent = `✦ ${t('已修補', 'Healed', '修復済', 'Reparado', 'Réparé', 'Geheilt', '已修补')}`;
@@ -1703,7 +1706,7 @@ function createTWarmthItem(record) {
     const div = document.createElement('div');
     div.className = 'warmth-item';
     const pulse = document.createElement('div'); pulse.className = 'warmth-pulse';
-    const message = document.createElement('div'); message.textContent = typeof data.text === 'string' ? data.text : '';
+    const message = document.createElement('div'); preserveOriginalText(message, typeof data.text === 'string' ? data.text : '');
     const echoButton = document.createElement('button'); echoButton.type = 'button'; echoButton.className = 'echo-btn'; echoButton.id = `btn-${id}`;
     echoButton.setAttribute('aria-label', t('為這則溫暖送出共鳴', 'Send an echo for this message', 'このメッセージに共鳴を送る', 'Enviar un eco para este mensaje', 'Envoyer un écho pour ce message', 'Ein Echo für diese Nachricht senden', '为这则温暖送出共鸣'));
     if (safeLocalStorage.getItem('echoed_'+id)) echoButton.classList.add('pulsed');
@@ -1847,7 +1850,7 @@ function subscribeOtherRooms() {
             const pct = Math.max(0, Math.min(100, (leftSecs / (lifespanMs / 1000)) * 100));
             const overlay = document.createElement('div'); overlay.className = 'sand-dissolve-overlay';
             const message = document.createElement('div'); message.className = 'sand-msg-text';
-            message.textContent = typeof data.text === 'string' ? data.text : '';
+            preserveOriginalText(message, typeof data.text === 'string' ? data.text : '');
             const timer = document.createElement('div'); timer.className = 'sand-timer-wrap notranslate';
             const timerLabel = document.createElement('div'); timerLabel.className = 'sand-timer-label'; timerLabel.textContent = 'DISSOLVING';
             const timerBar = document.createElement('div'); timerBar.className = 'sand-timer-bar';
@@ -2452,7 +2455,7 @@ function clearDisplayedDriftLetter(message = '') {
         letter.hidden = true;
         letter.removeAttribute('data-letter-id');
     }
-    text?.replaceChildren();
+    preserveOriginalText(text, '');
     actions?.replaceChildren();
     const status = document.getElementById('e-drift-status');
     if (status) status.textContent = message;
@@ -2485,7 +2488,7 @@ window.receiveDriftLetter = async function() {
             return;
         }
         letter.dataset.letterId = result.id;
-        text.textContent = result.text;
+        preserveOriginalText(text, result.text);
         const safetyActions = window.EmpathSafety?.createContentActions('drift_letters', result.id, () => {
             clearDisplayedDriftLetter(t('這封信已從你的眼前淡去。', 'The letter has faded from view.'));
         });
@@ -2756,10 +2759,12 @@ roomM?.addEventListener('click', async e => {
                 starsRafId = null;
                 window.drawStars();
             });
+            const originalMessage = document.createElement('span');
+            preserveOriginalText(originalMessage, star.text);
             tooltip.replaceChildren(
                 document.createTextNode(t('思念', 'Memory', '想い', 'Recuerdo', 'Souvenir', 'Erinnerung', '思念')),
                 document.createElement('br'),
-                document.createTextNode(typeof star.text === 'string' ? star.text : ''),
+                originalMessage,
                 document.createElement('br'),
                 prompt,
                 actions || document.createDocumentFragment()

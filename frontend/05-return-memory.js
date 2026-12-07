@@ -184,7 +184,7 @@ window.storeSessionEcho = function(text) {
     if (!fragment) return;
     safeSessionStorage.setItem(SESSION_ECHO_KEY,fragment);
     const echo = document.getElementById('h-session-echo');
-    if (echo) echo.textContent = fragment;
+    if (echo) preserveOriginalText(echo, fragment);
 };
 
 window.matchMedia('(max-width: 768px)').addEventListener('change', () => window.renderSessionJourney());
@@ -192,7 +192,7 @@ window.matchMedia('(max-width: 768px)').addEventListener('change', () => window.
 function initSessionNarrative() {
     window.renderSessionJourney();
     const echo = document.getElementById('h-session-echo');
-    if (echo) echo.textContent = safeSessionStorage.getItem(SESSION_ECHO_KEY) || '';
+    if (echo) preserveOriginalText(echo, safeSessionStorage.getItem(SESSION_ECHO_KEY) || '');
     // 以「房間確實進入視窗」判定，不再用房間總高度比例。
     // Room P 內容很長；舊 threshold:.32 會要求超過一個視窗的可見高度，
     // 因此在任何螢幕上都可能永遠無法觸發。固定像素內縮也避免

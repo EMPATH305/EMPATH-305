@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const pages = ['index.html', 'room-e.html', 'room-m.html', 'room-p.html', 'room-a.html', 'room-t.html', 'room-h.html'];
-const requiredAssets = ['private-weather.mjs?v=24.0.0', 'styles.css?v=24.0.0', 'safety-guard.js?v=22.0.0', 'firebase-app.js?v=24.12.0', 'collective-calendar.js?v=21.1.0', 'interactions.js?v=20.5', 'room-router.js?v=20.5'];
+const requiredAssets = ['private-weather.mjs?v=24.0.0', 'styles.css?v=24.0.0', 'safety-guard.js?v=22.0.0', 'firebase-app.js?v=24.13.0', 'collective-calendar.js?v=21.1.0', 'interactions.js?v=20.5', 'room-router.js?v=20.5'];
 
 for (const page of pages) {
   const html = readFileSync(page, 'utf8');
 
   for (const asset of requiredAssets) {
-    const visualVersion = '24.12.0';
+    const visualVersion = '24.13.0';
     const expected = visualVersion ? asset.replace('styles.css?v=24.0.0', `styles.css?v=${visualVersion}`).replace('interactions.js?v=20.5', `interactions.js?v=${visualVersion}`) : asset;
     assert(html.includes(expected), `${page}: missing versioned asset ${asset}`);
   }
@@ -210,7 +210,7 @@ for (const icon of manifest.icons) {
 }
 
 const serviceWorker = readFileSync('sw.js', 'utf8');
-assert(serviceWorker.includes('empath-cache-v24.12.0'), 'Service worker cache must match the v24.12.0 assets');
+assert(serviceWorker.includes('empath-cache-v24.13.0'), 'Service worker cache must match the v24.13.0 assets');
 assert(serviceWorker.includes("'./firebase-client.mjs'"), 'Service worker must precache the Firebase client boundary');
 assert(serviceWorker.includes("'./browser-runtime.mjs'"), 'Service worker must precache embedded-browser detection');
 assert(serviceWorker.includes("'./room-e-controller.mjs'"), 'Service worker must precache the Room E controller');

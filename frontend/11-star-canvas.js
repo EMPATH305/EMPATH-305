@@ -218,10 +218,12 @@ roomM?.addEventListener('click', async e => {
                 starsRafId = null;
                 window.drawStars();
             });
+            const originalMessage = document.createElement('span');
+            preserveOriginalText(originalMessage, star.text);
             tooltip.replaceChildren(
                 document.createTextNode(t('思念', 'Memory', '想い', 'Recuerdo', 'Souvenir', 'Erinnerung', '思念')),
                 document.createElement('br'),
-                document.createTextNode(typeof star.text === 'string' ? star.text : ''),
+                originalMessage,
                 document.createElement('br'),
                 prompt,
                 actions || document.createDocumentFragment()

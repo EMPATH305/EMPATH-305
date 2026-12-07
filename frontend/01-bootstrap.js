@@ -1,3 +1,4 @@
+import { createTranslationBoundary, preserveOriginalText } from "./translation-boundary.mjs";
 import { createSoulView } from "./soul-view.mjs";
 import { createSoulActions } from "./soul-actions.mjs";
 import { createSoulAutoBackup, createSoulSyncUI } from "./soul-sync-controller.mjs";

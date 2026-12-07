@@ -247,7 +247,31 @@ test('submission feedback restores the current language after its delay', async 
   await page.locator('#a-input').fill('測試成功提示期間切換語言');
   await page.locator('#a-submit-btn').click();
   await expect(page.locator('#a-submit-btn')).toHaveCSS('pointer-events','none');
+  await page.evaluate(() => { document.querySelector('#a-submit-btn').innerHTML = '<font style="vertical-align: inherit;">Old feedback</font>'; });
+  await expect(page.locator('#a-submit-btn')).toContainText('已接住');
   await page.evaluate(() => window.switchLang('fr', {silent:true}));
   await expect(page.locator('#a-submit-btn')).toHaveCSS('pointer-events','auto');
   await expect(page.locator('#a-submit-btn')).toHaveText('Le confier au temps');
+});
+
+
+test('late translation writes preserve native controls, sand originals and draft focus', async ({ page }) => {
+  await prepare(page); await render(page);
+  const input = page.locator('#a-input');
+  await input.fill('尚未送出的原文 🌧'); await input.focus();
+  const originals = await page.locator('.sand-msg-text').allTextContents();
+  await page.evaluate(() => {
+    window.switchLang('pl', {silent:true});
+    window.switchLang('fr', {silent:true});
+    const stale = '<font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Old translation</font></font>';
+    document.querySelector('#a-submit-btn').innerHTML = stale;
+    document.querySelectorAll('.sand-msg-text').forEach(el => { el.innerHTML = stale; });
+    document.querySelector('#a-input').placeholder = 'Old placeholder';
+  });
+  await expect(page.locator('#a-submit-btn')).toHaveText('Le confier au temps');
+  await expect(page.locator('#a-submit-btn')).toHaveAttribute('translate', 'no');
+  await expect.poll(() => page.locator('.sand-msg-text').allTextContents()).toEqual(originals);
+  await expect(page.locator('.sand-msg-text font')).toHaveCount(0);
+  await expect(input).toHaveAttribute('placeholder', await input.getAttribute('data-fr-ph'));
+  await expect(input).toHaveValue('尚未送出的原文 🌧'); await expect(input).toBeFocused();
 });

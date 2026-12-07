@@ -157,7 +157,7 @@ function clearDisplayedDriftLetter(message = '') {
         letter.hidden = true;
         letter.removeAttribute('data-letter-id');
     }
-    text?.replaceChildren();
+    preserveOriginalText(text, '');
     actions?.replaceChildren();
     const status = document.getElementById('e-drift-status');
     if (status) status.textContent = message;
@@ -190,7 +190,7 @@ window.receiveDriftLetter = async function() {
             return;
         }
         letter.dataset.letterId = result.id;
-        text.textContent = result.text;
+        preserveOriginalText(text, result.text);
         const safetyActions = window.EmpathSafety?.createContentActions('drift_letters', result.id, () => {
             clearDisplayedDriftLetter(t('這封信已從你的眼前淡去。', 'The letter has faded from view.'));
         });

@@ -1,3 +1,5 @@
+import { preserveOriginalText } from "./translation-boundary.mjs";
+
 // Rendering only: no storage, encryption or network access.
 export function createSoulView({ document, t, getLanguage, getJourney }) {
     function renderTimelineHTML(type, text, time){
@@ -11,7 +13,7 @@ export function createSoulView({ document, t, getLanguage, getJourney }) {
         const label = document.createElement('div'); label.className = 'h-event-label'; label.textContent = labels[currentKey]?.[safeType] || '';
         const eventText = document.createElement('div'); eventText.className = 'h-event-text';
         const safeText = typeof text === 'string' ? text : '';
-        eventText.textContent = safeText.length > 40 ? safeText.slice(0,40) + '…' : safeText;
+        preserveOriginalText(eventText, safeText.length > 40 ? safeText.slice(0,40) + '…' : safeText);
         const eventTime = document.createElement('div'); eventTime.className = 'h-event-time'; eventTime.textContent = typeof time === 'string' ? time : '';
         body.append(label, eventText, eventTime); div.appendChild(body); container.appendChild(div);
     }
@@ -44,7 +46,7 @@ export function createSoulView({ document, t, getLanguage, getJourney }) {
 
                 const contentDiv = document.createElement('div');
                 contentDiv.className = 'future-letter-content';
-                contentDiv.textContent = l.content;
+                preserveOriginalText(contentDiv, l.content);
 
                 letterDiv.appendChild(dateSpan);
                 letterDiv.appendChild(contentDiv);

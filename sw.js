@@ -1,4 +1,4 @@
-const CACHE_NAME = 'empath-cache-v24.12.0'; // Shared realtime subscription lifecycle
+const CACHE_NAME = 'empath-cache-v24.13.0'; // Shared realtime subscription lifecycle
 
 self.addEventListener('install', (event) => {
     self.skipWaiting(); // 強制立即更新守護者
@@ -31,6 +31,7 @@ self.addEventListener('install', (event) => {
                 './submission-service.mjs',
                 './realtime-lifecycle.mjs',
                 './room-a-expiry.mjs',
+                './translation-boundary.mjs',
                 './collective-calendar.js',
                 './safety-guard.js',
                 './interactions.js',

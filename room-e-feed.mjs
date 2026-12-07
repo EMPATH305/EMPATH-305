@@ -1,3 +1,5 @@
+import { preserveOriginalText } from "./translation-boundary.mjs";
+
 const DEFAULT_VISIBLE_LIMIT = 3;
 const DEFAULT_PAGE_SIZE = 30;
 
@@ -60,7 +62,7 @@ export function createRoomEFeedView({
 
     if (typeof data.text === 'string' && data.text) {
       const message = document.createElement('div');
-      message.textContent = data.text;
+      preserveOriginalText(message, data.text);
       card.appendChild(message);
     } else if (isRoomEImage(data.image)) {
       const image = document.createElement('img');
