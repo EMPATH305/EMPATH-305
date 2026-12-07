@@ -73,9 +73,10 @@ test('late Google markup preserves temporary feedback, normalized copy, listener
   expect(await page.evaluate(() => window.clicks)).toBe(1);
   await page.evaluate(() => {
     const label = document.createElement('span'); label.id = 'dynamic';
-    label.setAttribute('data-zh', '重試'); label.setAttribute('data-en', 'Retry'); label.textContent = 'Retry'; document.body.append(label);
+    label.setAttribute('data-zh', '重試'); label.setAttribute('data-en', 'Retry'); label.textContent = '重試'; document.body.append(label);
   });
   await expect(page.locator('#dynamic')).toHaveAttribute('translate', 'no');
+  await expect(page.locator('#dynamic')).toHaveText('Retry');
   await page.evaluate(() => window.lateTranslation(document.querySelector('#dynamic')));
   await expect(page.locator('#dynamic')).toHaveText('Retry');
   // Mutation delivery must settle, not enter a feedback loop with normalization.
@@ -84,6 +85,9 @@ test('late Google markup preserves temporary feedback, normalized copy, listener
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
     await new Promise(resolve => setTimeout(resolve, 100)); observer.disconnect(); return changes;
   })).toBe(0);
+  await page.evaluate(() => document.querySelector('#dynamic').removeAttribute('data-zh'));
+  await expect(page.locator('#dynamic')).not.toHaveAttribute('translate');
+  await expect(page.locator('#dynamic')).not.toHaveClass(/notranslate/);
 });
 
 test('original public messages and private letters remain literal through late translation and clearing', async ({ page }) => {

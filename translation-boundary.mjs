@@ -29,15 +29,18 @@ export function createTranslationBoundary({ document, getLanguage, MutationObser
   }
 
   function update(element, reset = false) {
-    if (!element.matches?.(nativeSelector) || element.matches(originalSelector)) return;
+    if (!element.matches || element.matches(originalSelector)) return;
     let state = owned.get(element);
     // Follow the existing truthy fallback semantics. Missing translations remain
     // available to Google, including Ukrainian and Polish where coverage is partial.
-    if (!exact(element)) {
+    if (!element.matches(nativeSelector) || !exact(element)) {
       if (state) release(element, state);
       return;
     }
     if (!state) {
+      // Dynamically inserted copy often starts in Chinese even while another
+      // language is active. Apply its exact translation before excluding Google.
+      if (!reset) element.innerHTML = exact(element);
       state = { translate: element.getAttribute('translate'), notranslate: element.classList.contains('notranslate'), html: element.innerHTML };
       owned.set(element, state);
       element.setAttribute('translate', 'no');
