@@ -13,7 +13,7 @@ async function prepare(page) {
 }
 for(const room of ['m','h'])for(const width of [320,375,768,1440]){
   test(`Room ${room.toUpperCase()} reading surface at ${width}px`,async({page},info)=>{
-    test.skip(info.project.name!=='desktop-chromium','Each exact-width design audit runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit,'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({width,height:900});
     await page.emulateMedia({reducedMotion:'no-preference'});
     await prepare(page);

@@ -3,7 +3,7 @@ import { readingAudit } from './reading-audit.mjs';
 
 for (const width of [375, 1440]) for (const room of ['index', 'e', 'm', 'p', 'a', 't', 'h']) {
   test(`${room} footer and utility controls at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop-chromium', 'Exact-width coverage runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height: 900 });
     await page.route(/cloudfunctions\.net/i, r => r.fulfill({contentType:'application/json', body:JSON.stringify({data:{accepted:true,totalVisitors:0,count:1}})}));
     await page.route(/firestore\.googleapis\.com|google-analytics\.com|googletagmanager\.com/i, r => r.abort());

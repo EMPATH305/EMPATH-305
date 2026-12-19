@@ -23,7 +23,15 @@ async function prepare(page, submit, runningClock = false) {
     localStorage.setItem('empath_hsp_hint_shown', 'true');
     window.__sensorRequests = { gravity: 0, mic: 0 };
     Object.defineProperty(window, 'DeviceOrientationEvent', { configurable: true, value: class { static async requestPermission() { window.__sensorRequests.gravity++; return window.__gravityPermission || 'denied'; } } });
-    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { configurable: true, value: async () => { window.__sensorRequests.mic++; throw new DOMException('Fixture denied', 'NotAllowedError'); } });
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: {
+        async getUserMedia() {
+          window.__sensorRequests.mic++;
+          throw new DOMException('Fixture denied', 'NotAllowedError');
+        }
+      }
+    });
   });
   if (runningClock) await page.clock.install({ time: new Date('2026-12-06T04:00:00Z') });
   else await page.clock.setFixedTime(new Date('2026-12-06T04:00:00Z'));
@@ -44,7 +52,7 @@ async function render(page) {
 }
 for (const width of [375, 1440]) {
   test(`A composition, witness and sensor permissions at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop-chromium', 'Exact-width audit runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     const submissions = [];
@@ -123,7 +131,7 @@ for (const width of [375, 1440]) {
     await expect(page.locator('#empath-safe-mode')).toBeHidden();
   });
   test(`A original sand renderer, consent and safety at ${width}px`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop-chromium', 'Exact-width audit runs once.');
+    test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await prepare(page); await render(page);

@@ -1,4 +1,4 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 
 const baseURL = process.env.PLAYWRIGHT_TEST_BASE_URL || 'http://127.0.0.1:4173';
 
@@ -29,6 +29,7 @@ export default defineConfig({
   projects:[
     {
       name:'desktop-chromium',
+      metadata:{ exactWidthAudit:true },
       use:{
         browserName:'chromium',
         viewport:{ width:1440, height:900 }
@@ -53,6 +54,23 @@ export default defineConfig({
         hasTouch:true,
         isMobile:true,
         userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Instagram 355.0.0.20.109'
+      }
+    },
+    {
+      name:'desktop-webkit',
+      metadata:{ exactWidthAudit:true },
+      use:{
+        ...devices['Desktop Safari'],
+        browserName:'webkit',
+        viewport:{ width:1440, height:900 }
+      }
+    },
+    {
+      name:'mobile-webkit',
+      use:{
+        ...devices['iPhone 13'],
+        browserName:'webkit',
+        viewport:{ width:390, height:844 }
       }
     }
   ]
