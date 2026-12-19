@@ -71,7 +71,7 @@ for(const width of [375,1440]){
   // Reduced-motion still permits a 0.01ms CSS transition. Audit its settled state.
   await expect(nav.locator('#hsp-btn')).toHaveCSS('background-color','rgb(217, 217, 214)');
   await expect(nav.locator('#hsp-btn')).toHaveCSS('color','rgb(13, 27, 42)');
-  const audit=await page.evaluate(readingAudit);expect(audit.issues).toEqual([]);
+  await expect.poll(async () => (await page.evaluate(readingAudit)).issues).toEqual([]);
   await expect(page.locator('#toast')).toHaveCSS('opacity','0');
   if(room==='h')await info.attach(`room-navigation-${width}.png`,{body:await page.screenshot(),contentType:'image/png'});
   if(width<900){await nav.locator('#hamburger-btn').focus();await page.keyboard.press('Enter');await expect(nav.locator('#hamburger-btn')).toHaveAttribute('aria-expanded','false');await expect(nav.locator('#hamburger-btn')).toBeFocused();}

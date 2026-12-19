@@ -61,10 +61,21 @@ test('phone M separates crowded stars from copy and keeps every shown star selec
       expect(star.y).toBeGreaterThan(geometry.top+30);
       expect(star.y).toBeLessThan(geometry.bottom-30);
       for (const other of geometry.stars) if (other.id!==star.id) expect(Math.hypot(star.x-other.x,star.y-other.y)).toBeGreaterThan(60);
-      await page.evaluate(s=>{
-        const rect=document.querySelector('#star-canvas').getBoundingClientRect();
-        document.querySelector('#room-m').dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:rect.left+s.x,clientY:rect.top+s.y}));
-      },star);
+      // The canvas can move when fonts finish loading or the tooltip opens.
+      // Scroll the current target into the viewport before dispatching its click.
+      await page.evaluate(id => {
+        const canvas = document.querySelector('#star-canvas');
+        const current = window.starMessages.find(s => s.id === id);
+        const top = canvas.getBoundingClientRect().top + current.y;
+        window.scrollBy({ top: top - innerHeight / 2, behavior: 'instant' });
+      }, star.id);
+      await page.evaluate(id => {
+        const rect = document.querySelector('#star-canvas').getBoundingClientRect();
+        const current = window.starMessages.find(s => s.id === id);
+        document.querySelector('#room-m').dispatchEvent(new MouseEvent('click', {
+          bubbles: true, clientX: rect.left + current.x, clientY: rect.top + current.y
+        }));
+      }, star.id);
       await expect(page.locator('#star-tooltip')).toContainText(`Test memory ${star.id.split('-')[1]}`);
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);

@@ -23,6 +23,7 @@ async function prepare(page, submit, runningClock = false) {
     localStorage.setItem('empath_hsp_hint_shown', 'true');
     window.__sensorRequests = { gravity: 0, mic: 0 };
     Object.defineProperty(window, 'DeviceOrientationEvent', { configurable: true, value: class { static async requestPermission() { window.__sensorRequests.gravity++; return window.__gravityPermission || 'denied'; } } });
+    if (!navigator.mediaDevices) Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: {} });
     Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { configurable: true, value: async () => { window.__sensorRequests.mic++; throw new DOMException('Fixture denied', 'NotAllowedError'); } });
   });
   if (runningClock) await page.clock.install({ time: new Date('2026-12-06T04:00:00Z') });
