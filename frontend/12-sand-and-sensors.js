@@ -31,13 +31,13 @@ window.enableGravity = async function() {
             if (permission === 'granted') {
                 window.addEventListener('deviceorientation', handleOrientation);
                 document.getElementById('gravity-btn').style.display = 'none';
-                window.showToast(t('📳 重力已開啟，請輕輕傾斜手機', 'Gravity on. Tilt your phone.', '重力センサーをオンにしました', 'Gravedad activada', 'Gravité activée', 'Schwerkraft an', '📳 重力已开启'));
+                window.showToast(t('重力已開啟，請輕輕傾斜手機', 'Gravity on. Tilt your phone.', '重力センサーをオンにしました', 'Gravedad activada', 'Gravité activée', 'Schwerkraft an', '重力已开启'));
             }
         } catch (error) { console.error(error); }
     } else {
         window.addEventListener('deviceorientation', handleOrientation);
         document.getElementById('gravity-btn').style.display = 'none';
-        window.showToast(t('📳 重力已開啟，請輕輕傾斜手機', 'Gravity on. Tilt your phone.', '重力センサーをオンにしました', 'Gravedad activada', 'Gravité activée', 'Schwerkraft an', '📳 重力已开启'));
+        window.showToast(t('重力已開啟，請輕輕傾斜手機', 'Gravity on. Tilt your phone.', '重力センサーをオンにしました', 'Gravedad activada', 'Gravité activée', 'Schwerkraft an', '重力已开启'));
     }
 }
 
@@ -65,7 +65,7 @@ window.enableBlow = async function() {
         micDataArray = new Uint8Array(micAnalyser.frequencyBinCount);
         
         document.getElementById('blow-btn').style.display = 'none';
-        window.showToast(t('🌬️ 吹息感測已開啟，請對著麥克風輕輕吹氣', 'Breath sensor on. Blow gently.', '息を吹きかけてください', 'Sensor de soplo activado', 'Capteur de souffle activé', 'Blassensor an', '🌬️ 吹息感测已开启，请对著麦克风轻轻吹气'));
+        window.showToast(t('吹息感測已開啟，請對著麥克風輕輕吹氣', 'Breath sensor on. Blow gently.', '息を吹きかけてください', 'Sensor de soplo activado', 'Capteur de souffle activé', 'Blassensor an', '吹息感测已开启，请对著麦克风轻轻吹气'));
     } catch (err) {
         console.error(err);
         window.showToast(t('無法取得麥克風權限', 'Microphone access denied', 'マイクの権限がありません', 'Permiso denegado', 'Accès refusé', 'Zugriff verweigert', '无法取得麦克风权限'));
@@ -267,7 +267,7 @@ window.submitA = async function(){
         if (unnamedOption) unnamedOption.checked = true;
         logJourney('a', text); playRitual('a-submit-btn', origText);
         window.empathContrastMoment?.();
-        window.showToast('放入沙畫 ✦');
+        window.showToast('放入沙畫');
         queueTonightEcho('a');
     } catch(error) { showRoomSubmissionError(error); }
 }

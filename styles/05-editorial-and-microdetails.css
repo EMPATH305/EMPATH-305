@@ -91,7 +91,6 @@ body {
 /* 03 — 克制的線條與器物邊角 */
 .onboarding-box,
 .ob-btn,
-.star-tooltip,
 .a-warning-mask,
 .action-btn:not(:where(.reading-surface, .reading-surface *)),
 .wrapped-card,

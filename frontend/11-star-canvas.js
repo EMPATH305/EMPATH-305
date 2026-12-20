@@ -208,7 +208,7 @@ roomM?.addEventListener('click', async e => {
             } 
             const prompt = document.createElement('span');
             prompt.style.cssText = 'font-size:10px;color:var(--gold);margin-top:10px;display:block;';
-            prompt.textContent = `✦ ${t('再次點擊以共鳴點亮', 'Click again to resonate', 'もう一度クリックして共鳴', 'Haz clic de nuevo para resonar', 'Cliquez à nouveau pour résonner', 'Klicken Sie erneut, um mitzuschwingen', '再次点击以共鸣点亮')}`;
+            prompt.textContent = `${t('再次點擊以共鳴點亮', 'Click again to resonate', 'もう一度クリックして共鳴', 'Haz clic de nuevo para resonar', 'Cliquez à nouveau pour résonner', 'Klicken Sie erneut, um mitzuschwingen', '再次点击以共鸣点亮')}`;
             const actions = window.EmpathSafety?.createContentActions('stars', star.id, () => {
                 roomMStars.remove(star.id);
                 window.starMessages = roomMStars.getStars();
@@ -248,7 +248,7 @@ roomM?.addEventListener('click', async e => {
             }
 
             roomMStars.applyReaction(star.id, reaction);
-            window.showToast(t('這顆思念更亮了 ✦', 'Resonated ✦', '星が輝きました ✦', 'Resonó ✦', 'A résonné ✦', 'Hat mitgeschwungen ✦', '这颗思念更亮了 ✦'));
+            window.showToast(t('這顆思念更亮了', 'Resonated', '星が輝きました', 'Resonó', 'A résonné', 'Hat mitgeschwungen', '这颗思念更亮了'));
             window.triggerHeartbeat();
 
             // 🎧 觸發 3D 空間水晶音
@@ -263,7 +263,7 @@ roomM?.addEventListener('click', async e => {
     } 
 });
   
-window.submitM = async function(){ const input = document.getElementById('m-input'); let text = input.value.trim(); if(!text || !canSubmit()) return; text = prepareSubmittedText(text); try { const origText = document.getElementById('m-submit-btn').innerHTML; await createRoomContent('m', { text }); input.value=''; logJourney('m', text); playRitual('m-submit-btn', origText); window.empathContrastMoment?.(); window.showToast(t('你的思念成為了一顆星 ✦', 'Added to the sky ✦', '星になりました ✦', 'Añadido al cielo ✦', 'Ajouté au ciel ✦', 'Zum Himmel hinzugefügt ✦', '你的思念成为了一颗星 ✦')); queueTonightEcho('m'); } catch(error) { showRoomSubmissionError(error); } }
+window.submitM = async function(){ const input = document.getElementById('m-input'); let text = input.value.trim(); if(!text || !canSubmit()) return; text = prepareSubmittedText(text); try { const origText = document.getElementById('m-submit-btn').innerHTML; await createRoomContent('m', { text }); input.value=''; logJourney('m', text); playRitual('m-submit-btn', origText); window.empathContrastMoment?.(); window.showToast(t('你的思念成為了一顆星', 'Added to the sky', '星になりました', 'Añadido al cielo', 'Ajouté au ciel', 'Zum Himmel hinzugefügt', '你的思念成为了一颗星')); queueTonightEcho('m'); } catch(error) { showRoomSubmissionError(error); } }
 
 const roomPCanvas = createRoomPCanvas({
     document,

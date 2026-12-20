@@ -46,9 +46,9 @@ window.shareSite = function() {
             textArea.select();
             document.execCommand("copy");
             textArea.remove();
-            window.showToast(t('網址已複製！快去傳給需要的人吧 ✦', 'Link copied! Pass it to someone in need ✦', 'リンクをコピーしました！', '¡Enlace copiado!', 'Lien copié !', 'Link kopiert!', '网址已复制！快去传给需要的人吧 ✦')); 
+            window.showToast(t('網址已複製！快去傳給需要的人吧', 'Link copied! Pass it to someone in need', 'リンクをコピーしました！', '¡Enlace copiado!', 'Lien copié !', 'Link kopiert!', '网址已复制！快去传给需要的人吧'));
         } catch (err) {
-            window.showToast('複製失敗，請手動分享網址 ✦');
+            window.showToast('複製失敗，請手動分享網址');
         }
     } 
 };
@@ -94,7 +94,7 @@ window.shareFortuneAsCard = function() {
 
     // ✨ 動態載入 html2canvas
     if (typeof window.html2canvas === 'undefined') { 
-        window.showToast(t('圖片生成引擎載入中... ✦','Loading engine...','エンジンを読み込み中...','Cargando motor...','Chargement du moteur...','Lade Engine...','图片生成引擎载入中... ✦'));
+        window.showToast(t('圖片生成引擎載入中...','Loading engine...','エンジンを読み込み中...','Cargando motor...','Chargement du moteur...','Lade Engine...','图片生成引擎载入中...'));
         try {
             await new Promise((resolve, reject) => {
                 const script = document.createElement('script');
@@ -106,7 +106,7 @@ window.shareFortuneAsCard = function() {
         } catch (err) {
             console.error("html2canvas 載入失敗:", err);
             btn.textContent = originalText;
-            window.showToast(t('載入失敗 ✦', 'Load failed', '失敗しました', 'Fallo al cargar', 'Échec', 'Fehlgeschlagen', '载入失败 ✦'));
+            window.showToast(t('載入失敗', 'Load failed', '失敗しました', 'Fallo al cargar', 'Échec', 'Fehlgeschlagen', '载入失败'));
             return;
         }
     } 
@@ -134,9 +134,9 @@ window.shareFortuneAsCard = function() {
             hint.style.cssText = 'color:var(--gold); font-size:12px; margin-bottom:16px; font-weight:bold;'; 
             document.querySelector('.share-modal-actions').prepend(hint); 
         } 
-        hint.textContent = t('✨ 圖片已洗出！請「長按上方圖片」儲存或分享', '✨ Image generated! Long press to save.', '✨ 画像が生成されました！長押しで保存', '✨ ¡Imagen generada! Mantén presionado para guardar.', '✨ Image générée ! Appui long pour enregistrer.', '✨ Bild generiert! Langes Drücken zum Speichern.', '✨ 图片已洗出！请「长按上方图片」储存或分享'); 
+        hint.textContent = t('圖片已洗出！請「長按上方圖片」儲存或分享', 'Image generated! Long press to save.', '画像が生成されました！長押しで保存', '¡Imagen generada! Mantén presionado para guardar.', 'Image générée ! Appui long pour enregistrer.', 'Bild generiert! Langes Drücken zum Speichern.', '图片已洗出！请「长按上方图片」储存或分享');
         hint.style.display = 'block'; 
-        window.showToast(t('圖片已生成！請長按儲存 ✦', 'Success! Long press to save', '成功しました！', '¡Éxito!', 'Succès !', 'Erfolg!', '图片已成功生成！请长按储存 ✦')); 
+        window.showToast(t('圖片已生成！請長按儲存', 'Success! Long press to save', '成功しました！', '¡Éxito!', 'Succès !', 'Erfolg!', '图片已成功生成！请长按储存'));
         
     } catch(err) { 
         console.error("生成錯誤:", err);

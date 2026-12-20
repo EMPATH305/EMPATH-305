@@ -13,7 +13,7 @@
 }
 #room-e > .e-compose-column { grid-area: compose; min-width: 0; }
 #room-e .e-compose-panel { position: relative; width: 100%; min-width: 0; }
-.e-writing-surface { max-width: 640px; }
+.e-writing-surface { position: relative; isolation: isolate; max-width: 640px; }
 .e-writing-surface .desc-wrap { margin-bottom: var(--reading-s3); }
 .e-writing-surface .e-warning { margin: 0 0 var(--reading-s6); color: var(--reading-muted); font-size: var(--reading-sm); line-height: 1.8; }
 .e-writing-surface .e-anon-label { margin: 0 0 var(--reading-s2); color: var(--reading-muted); font-size: var(--reading-xs); }

@@ -10,7 +10,7 @@ function setupRoomPresence(roomKey, inputId) {
     // 動態插入微光標籤
     let sparkEl = document.createElement('div'); 
     sparkEl.className = 'presence-spark'; 
-    sparkEl.innerHTML = `<span class="spark-icon">✦</span><span data-zh="此刻，世界某處也有人正與你一起傾吐..." data-en="Someone else is typing right now..." data-ja="誰かが今、入力をしています..." data-es="Alguien más está escribiendo ahora..." data-fr="Quelqu'un d'autre écrit en ce moment..." data-de="Jemand anderes tippt gerade..." data-zh-cn="此刻，世界某处也有人正与你一起倾吐...">此刻，世界某處也有人正與你一起傾吐...</span>`;
+    sparkEl.innerHTML = `<span class="spark-icon"></span><span data-zh="此刻，世界某處也有人正與你一起傾吐..." data-en="Someone else is typing right now..." data-ja="誰かが今、入力をしています..." data-es="Alguien más está escribiendo ahora..." data-fr="Quelqu'un d'autre écrit en ce moment..." data-de="Jemand anderes tippt gerade..." data-zh-cn="此刻，世界某处也有人正与你一起倾吐...">此刻，世界某處也有人正與你一起傾吐...</span>`;
     inputBox.parentNode.insertBefore(sparkEl, inputBox.nextSibling);
 
     const presenceRef = doc(db, 'presence', roomKey); 

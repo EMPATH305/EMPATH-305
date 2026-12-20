@@ -282,12 +282,12 @@ window.switchLang = function(lang, options = {}) {
       .catch(error => console.warn('Google Translate unavailable:', error));
   }
 
-  if (!silent) window.showToast(t('已切換語言 ✦', 'Language Switched ✨', '言語を切り替えました ✦', 'Idioma Cambiado ✨', 'Langue changée ✨', 'Sprache geändert ✨', '已切换语言 ✦', 'Мову змінено ✦', 'Język zmieniony ✦'));
+  if (!silent) window.showToast(t('已切換語言', 'Language Switched', '言語を切り替えました', 'Idioma Cambiado', 'Langue changée', 'Sprache geändert', '已切换语言', 'Мову змінено', 'Język zmieniony'));
 }
 
 function updateDynamicTexts() {
   if(document.getElementById('p-healed-count')) { const healed = window.pHealedTotal || globalCounts.p || 0; document.getElementById('p-healed-count').textContent = t( `已有 ${healed} 道裂紋，以金修補。`, `${healed} cracks mended with gold.`, `${healed} 個のひび割れが金で修復されました。`, `${healed} grietas reparadas con oro.`, `${healed} fissures réparées avec de l'or.`, `${healed} Risse mit Gold geflickt.`, `已有 ${healed} 道裂纹，以金修补。` ); }
-  document.querySelectorAll('.shard-healed-tag').forEach(el => el.innerHTML = t('✦ 已修補', '✦ Healed', '✦ 修復済', '✦ Reparado', '✦ Réparé', '✦ Geheilt', '✦ 已修补'));
+  document.querySelectorAll('.shard-healed-tag').forEach(el => el.innerHTML = t('已修補', 'Healed', '修復済', 'Reparado', 'Réparé', 'Geheilt', '已修补'));
   document.querySelectorAll('.e-msg-anon').forEach(el => el.textContent = t('匿名 · ANONYMOUS', 'ANONYMOUS', '匿名 · ANONYMOUS', 'ANÓNIMO', 'ANONYME', 'ANONYM', '匿名 · ANONYMOUS'));
   document.querySelectorAll('.sand-timer-label').forEach(el => el.textContent = t('消散中', 'DISSOLVING', '消散中', 'DISOLVIENDO', 'DISSOLUTION', 'AUFLÖSEND', '消散中'));
   const toggleBtn = document.getElementById('timeline-toggle-btn');

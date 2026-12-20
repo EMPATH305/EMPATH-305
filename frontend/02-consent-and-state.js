@@ -33,7 +33,7 @@ window.setAnalyticsConsent = async function(granted) {
     else if (window.empathAnalytics) window.empathSetAnalyticsCollectionEnabled(window.empathAnalytics, false);
     renderAnalyticsConsentControls();
     window.showToast?.(granted
-        ? t('已啟用匿名使用分析 ✦', 'Anonymous usage analytics enabled ✦')
+        ? t('已啟用匿名使用分析', 'Anonymous usage analytics enabled')
         : t('已關閉使用分析', 'Usage analytics disabled'));
 };
 
@@ -168,7 +168,7 @@ function canSubmit(action = ACTIVE_ROOM || 'site') {
     window.showToast(message);
     return false;
 }
-function playRitual(btnId, origText) { const btn = document.getElementById(btnId); if(!btn) return; translationBoundary.write(btn, t('✨ 已接住', '✨ Caught', '✨ 受け止めました', '✨ Atrapado', '✨ Attrapé', '✨ Aufgefangen', '✨ 已接住')); btn.style.pointerEvents = 'none'; btn.style.opacity = '0.6'; setTimeout(() => { const language = window.currentLang === 'en-uk' ? 'en' : window.currentLang; translationBoundary.write(btn, btn.getAttribute('data-' + language) || btn.getAttribute('data-en') || btn.getAttribute('data-zh') || origText); btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }, 3000); }
+function playRitual(btnId, origText) { const btn = document.getElementById(btnId); if(!btn) return; translationBoundary.write(btn, t('已接住', 'Caught', '受け止めました', 'Atrapado', 'Attrapé', 'Aufgefangen', '已接住')); btn.style.pointerEvents = 'none'; btn.style.opacity = '0.6'; setTimeout(() => { const language = window.currentLang === 'en-uk' ? 'en' : window.currentLang; translationBoundary.write(btn, btn.getAttribute('data-' + language) || btn.getAttribute('data-en') || btn.getAttribute('data-zh') || origText); btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }, 3000); }
 
 function updateCountersUI() {
     try {
@@ -220,13 +220,13 @@ function updateSoulWeather() {
         body.classList.add('weather-warmth');
         if (badgeDot) badgeDot.style.background = 'var(--gold)';
         setWeatherMsg(
-            '✦ 現正氣象：琥珀暖光 — 許多靈魂正在此處溫柔交會',
-            '✦ Soul Weather: Amber Warmth — Souls intersecting warmly',
-            '✦ 魂の気象：琥珀色の温もり — 多くの魂が優しく交わっています',
-            '✦ Clima del Alma: Calidez Ámbar — Almas cruzándose cálidamente',
-            '✦ Météo de l\'Âme : Chaleur d\'Ambre — Les âmes se croisent chaleureusement',
-            '✦ Seelenwetter: Bernsteinwärme — Seelen überschneiden sich warm',
-            '✦ 現正气象：琥珀暖光 — 许多灵魂正在此处温柔交会'
+            '現正氣象：琥珀暖光 — 許多靈魂正在此處溫柔交會',
+            'Soul Weather: Amber Warmth — Souls intersecting warmly',
+            '魂の気象：琥珀色の温もり — 多くの魂が優しく交わっています',
+            'Clima del Alma: Calidez Ámbar — Almas cruzándose cálidamente',
+            'Météo de l\'Âme : Chaleur d\'Ambre — Les âmes se croisent chaleureusement',
+            'Seelenwetter: Bernsteinwärme — Seelen überschneiden sich warm',
+            '現正气象：琥珀暖光 — 许多灵魂正在此处温柔交会'
         );
     } else if (releasePower > warmthPower && releasePower >= cosmicPower) {
         body.classList.add('weather-release');

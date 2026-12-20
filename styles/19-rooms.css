@@ -1,0 +1,21 @@
+/* P vessel: a single, static line motif alongside the reading area. */
+.p-vessel::before { content: ""; position: absolute; top: 0; right: 0; width: 100px; height: 42px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 42'%3E%3Cpath d='M100 1H53L44 10H31L21 20M44 10L48 18L39 27M31 10L25 4' fill='none' stroke='%23C9A24A' stroke-opacity='.6' stroke-width='1'/%3E%3C/svg%3E") no-repeat top right; }
+
+/* E ink is a static layer until a successful submission starts the existing ritual. */
+.e-writing-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 28% 48%, rgba(143, 163, 184, .06), transparent 65%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.hsp-mode) .e-writing-surface:has(#e-submit-btn[style*="pointer-events: none"])::before {
+    animation: e-ink-release 1s ease-out 1;
+  }
+}
+@keyframes e-ink-release {
+  from { transform: scale(.94); }
+  to { transform: scale(1); }
+}

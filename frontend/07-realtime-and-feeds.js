@@ -211,7 +211,7 @@ function createPShardCard(record) {
     preserveOriginalText(text, typeof data.text === 'string' ? data.text : '');
     const healedTag = document.createElement('div');
     healedTag.className = 'shard-healed-tag';
-    healedTag.textContent = `✦ ${t('已修補', 'Healed', '修復済', 'Reparado', 'Réparé', 'Geheilt', '已修补')}`;
+    healedTag.textContent = `${t('已修補', 'Healed', '修復済', 'Reparado', 'Réparé', 'Geheilt', '已修补')}`;
     const glow = document.createElement('div');
     glow.className = 'shard-glow';
     const actions = window.EmpathSafety?.createContentActions('shards', id, () => {
@@ -246,7 +246,7 @@ function createPShardCard(record) {
             }
             if (typeof window.playChime === 'function') window.playChime();
             logJourney('p', data.text);
-            window.showToast(t('以金修補，裂縫成為了光 ✦', 'Mended with gold ✦', '金で修復しました ✦', 'Reparado con oro ✦', 'Réparé avec de l\'or ✦', 'Mit Gold geflickt ✦', '以金修补，裂缝成为了光 ✦'));
+            window.showToast(t('以金修補，裂縫成為了光', 'Mended with gold', '金で修復しました', 'Reparado con oro', 'Réparé avec de l\'or', 'Mit Gold geflickt', '以金修补，裂缝成为了光'));
         } catch (error) {
             if (isDuplicateRoomReaction(error)) {
                 roomPShards.markHealed(id, false);
@@ -304,7 +304,7 @@ function createTWarmthItem(record) {
         this.classList.add('pulsed'); safeLocalStorage.setItem('echoed_'+id, 'true');
         try {
             await reactToRoomContent('warmth', id);
-            window.showToast('✦ Echo Pulse Sent'); window.triggerHeartbeat();
+            window.showToast('Echo Pulse Sent'); window.triggerHeartbeat();
             if (typeof window.createEchoRipple === 'function') window.createEchoRipple(e);
             if (typeof window.playChime === 'function') window.playChime();
         } catch (error) {
