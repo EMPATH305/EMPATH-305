@@ -252,14 +252,13 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 #room-a .a-warning-mask {max-width:none!important;width:100%!important}
 #room-a .a-warning-mask{padding:64px!important;background:rgba(4,11,13,.62)!important;border:1px solid rgba(122,158,159,.16)!important;border-radius:0!important;box-shadow:none!important}
 #room-a .crisis-support{grid-column:1/13!important;grid-row:10!important;margin-top:72px!important}
-
 /* T — a two-way threshold: send on the left, receive on the right */
-
 /* H — the final chapter, not another dashboard */
 
-#room-h>.room-tag:not(:where(.reading-room, .reading-surface, .reading-surface *)) {margin-left:auto!important;margin-right:auto!important}
-#room-h>.room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {justify-content:center!important;border:0!important;margin:0 auto 24px!important}
-#room-h>.desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {margin:0 auto 96px!important;max-width:430px!important;text-align:left!important}
+
+
+
+
 
 
 
@@ -289,9 +288,8 @@ body.empath-motion-idle #room-p .room-letter {animation-play-state:running!impor
   letter-spacing:.08em!important;white-space:nowrap!important;text-align:center!important;
   filter:blur(.35px)!important;z-index:0!important;
 }
-#room-h>.room-tag:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-#room-h>.room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-#room-h>.desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {position:relative!important;z-index:1!important}
+
+
 
 .data-state:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
   width:100%!important;min-height:112px!important;display:flex!important;flex-direction:column!important;

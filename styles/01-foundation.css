@@ -105,16 +105,20 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 .scroll-hint{font-size:12px;color:var(--muted);letter-spacing:3px;animation:pulse 2.5s infinite;position:relative;}
 @keyframes pulse{0%,100%{opacity:.3;}50%{opacity:1;}}
 
-.room:not(:where(.reading-room, .reading-surface, .reading-surface *)) {min-height:100vh; min-height:100dvh; padding:100px 40px 80px;position:relative;overflow:hidden;}
+
 .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) { font-family:'Cormorant Garamond',serif;font-size:clamp(80px,15vw,160px);font-weight:600;line-height:1;opacity:.07;position:absolute;top:80px;right:40px;pointer-events:none; }
-.room-tag:not(:where(.reading-room, .reading-surface, .reading-surface *)) {font-size:12px;letter-spacing:4px;color:var(--muted);margin-bottom:16px;text-transform:uppercase; font-weight:bold;}
 
-.room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
-.room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)) { font-family:'Noto Serif TC',serif;font-weight:700;font-size:clamp(24px,3.5vw,36px);color:var(--white); margin-bottom:0; }
-.room-title-icon:not(:where(.reading-room, .reading-surface, .reading-surface *)) { width: 24px; height: 24px; opacity: 0.8; }
 
-.desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 48px; max-width: 600px; }
-.room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) { font-size:16px;color:var(--muted);line-height:2; flex: 1; padding: 16px 20px; background: rgba(255,255,255,0.03); border-left: 2px solid rgba(255,255,255,0.15); border-radius: 0 4px 4px 0;}
+
+
+
+
+
+
+
+
+
+
 .tts-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: var(--muted); border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; flex-shrink: 0; margin-top: 4px; }
 .tts-btn:hover:not(:where(.reading-room, .reading-surface, .reading-surface *)) { background: rgba(255,255,255,0.1); color: var(--dawn); border-color: var(--dawn); transform: scale(1.05); }
 

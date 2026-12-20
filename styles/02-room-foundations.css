@@ -106,7 +106,9 @@ body.weather-cosmic {
 
 /* ===== H ROOM ===== */
 
-#room-h .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) {color:var(--h);} #room-h .room-tag:not(:where(.reading-room, .reading-surface, .reading-surface *)) {color:rgba(242,232,217,.6);}
+#room-h .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) {color:var(--h);}
+
+
 
 @keyframes flicker{0%,100%{opacity:.5;transform:scale(1);}50%{opacity:1;transform:scale(1.06);}}
 

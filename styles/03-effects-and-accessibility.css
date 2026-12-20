@@ -84,7 +84,7 @@
 @media(max-width:768px){
   nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px 20px; }
 
-  .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 120px 20px 60px; } .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) { font-size: 80px; top: 80px; right: 16px; }
+ .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) { font-size: 80px; top: 80px; right: 16px; }
 
 
   #hero-quotes-toggle { display: inline-flex !important; margin: 0 auto 36px; align-items: center; }
@@ -102,7 +102,8 @@
 
 }
 @media(max-width:480px){
-  .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 110px 16px 40px; }  .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px; font-size: 15px; }
+
+  .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px; font-size: 15px; }
 
     .step-wrapper:not(:where(.reading-surface, .reading-surface *)) { margin-bottom: 56px; }
 }
@@ -210,10 +211,8 @@ body.dawn-mode {
         background: rgba(255,255,255,0.02) !important;
     }
 }
-
 /* 統一按鈕與區塊的 Padding 為 8 的倍數 (8, 16, 24, 32, 48) */
 
-.room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) { padding: 16px 24px; }
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .action-btn:not(:where(.reading-surface, .reading-surface *)) { padding: 16px 32px; }
 .ob-btn { padding: 16px 24px; }

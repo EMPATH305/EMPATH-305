@@ -335,11 +335,7 @@ body.content-report-open { overflow: hidden; }
 /* v23.28: phone layouts give text and constellations separate space. */
 @media (max-width: 768px) {
 
-  #room-h .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    font-size: 15px !important;
-    line-height: 2 !important;
-    letter-spacing: .04em !important;
-  }
+
 
   #room-h .h-session-echo { display: none !important; }
 
