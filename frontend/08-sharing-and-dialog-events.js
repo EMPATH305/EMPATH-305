@@ -145,7 +145,7 @@ window.shareFortuneAsCard = function() {
     } 
 }
   
-window.closeShareModal = function() { const modal = document.getElementById('share-modal'); modal.classList.remove('show'); deactivateEmpathDialog(modal); setTimeout(() => { document.getElementById('wrapped-card-content').style.display = 'block'; const img = document.getElementById('generated-card-img'); if(img) img.remove(); document.getElementById('download-card-btn').style.display = 'inline-block'; document.getElementById('download-card-btn').textContent = t('⬇️ 下載為專屬圖片檔案', '⬇️ Download Exclusive Card', '⬇️ 専用画像としてダウンロード', '⬇️ Descargar Tarjeta Exclusiva', '⬇️ Télécharger la carte', '⬇️ Exklusive Karte herunterladen', '⬇️ 下载为专属图片档案'); const hint = document.getElementById('save-hint'); if(hint) hint.style.display = 'none'; }, 400); }
+window.closeShareModal = function() { const modal = document.getElementById('share-modal'); modal.classList.remove('show'); deactivateEmpathDialog(modal); setTimeout(() => { document.getElementById('wrapped-card-content').style.display = 'block'; const img = document.getElementById('generated-card-img'); if(img) img.remove(); document.getElementById('download-card-btn').style.display = 'inline-block'; document.getElementById('download-card-btn').textContent = t('下載為專屬圖片檔案', 'Download Exclusive Card', '専用画像としてダウンロード', 'Descargar Tarjeta Exclusiva', 'Télécharger la carte', 'Exklusive Karte herunterladen', '下载为专属图片档案'); const hint = document.getElementById('save-hint'); if(hint) hint.style.display = 'none'; }, 400); }
 window.openPrivacy = function() { 
     const modal = document.getElementById('privacy-modal');
     modal.classList.add('show');
