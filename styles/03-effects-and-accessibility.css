@@ -8,14 +8,14 @@
 }
 .fortune-modal.show { opacity: 1; pointer-events: auto; cursor: pointer; }
 
-.fortune-text {
+.fortune-text:not(:where(html.empath-room-page *)) {
     font-family: 'Noto Serif TC', serif; font-size: 20px; color: var(--dawn);
     max-width: 80%; text-align: center; line-height: 2.2; letter-spacing: 4px;
     text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
 }
-.fortune-text .f-quote { color: var(--gold); font-size: 24px; margin: 0 8px; }
+.fortune-text .f-quote:not(:where(html.empath-room-page *)) { color: var(--gold); font-size: 24px; margin: 0 8px; }
 
-.fortune-hint {
+.fortune-hint:not(:where(html.empath-room-page *)) {
     margin-top: 40px; font-size: 12px; color: var(--muted); letter-spacing: 3px;
     opacity: 0; animation: fadeSlideIn 1s ease forwards 1.5s; /* 延遲出現提示 */
 }

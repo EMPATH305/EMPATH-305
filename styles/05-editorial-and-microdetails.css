@@ -94,7 +94,7 @@ body {
 .a-warning-mask,
 .action-btn:not(:where(.reading-surface, .reading-surface *)),
 .wrapped-card:not(:where(html.empath-room-page *)),
-.close-modal-btn,
+.close-modal-btn:not(:where(html.empath-room-page .share-modal *, html.empath-room-page .fortune-modal *, html.empath-room-page .tonight-echo-actions *)),
 .toast {
     border-radius: 2px !important;
 }
