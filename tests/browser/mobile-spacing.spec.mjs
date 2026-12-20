@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 async function isolate(page) {
@@ -35,23 +36,33 @@ test('phone H journey and week read vertically without clipping', async ({page},
 
 test('phone M separates crowded stars from copy and keeps every shown star selectable', async ({page}, testInfo) => {
   await isolate(page);
+  // Feed one stable snapshot through the real subscription callback. A late
+  // empty cache snapshot used to replace the test stars during selection.
+  const source = readFileSync(new URL('../../firebase-app.js', import.meta.url), 'utf8');
+  const boundary = 'onSnapshot(query(collection(db, "stars")';
+  expect(source.split(boundary)).toHaveLength(2);
+  const fixtureSource = source.replace(boundary, 'window.__starSnapshot(query(collection(db, "stars")');
+  await page.route(/\/firebase-app\.js\?/, route => route.fulfill({
+    contentType: 'application/javascript', body: fixtureSource
+  }));
+  await page.addInitScript(() => {
+    window.__starSnapshot = (_query, receive) => {
+      const docs = Array.from({ length: 80 }, (_, i) => ({
+        id: `fixture-${i}`,
+        data: () => ({ text: `Test memory ${i}`, brightness: 100, colorIdx: i % 6, relX: .5, relY: .5 })
+      }));
+      receive({ empty: false, forEach: visit => docs.forEach(visit) });
+      return () => {};
+    };
+  });
   for (const width of [320,390,768]) {
     await page.setViewportSize({width,height:844});
     await page.goto('/room-m.html');
-    await page.waitForFunction(()=>typeof window.drawStars==='function' && Array.isArray(window.starMessages));
-    await page.evaluate(()=>{
-      window.starMessages.splice(0,window.starMessages.length,...Array.from({length:80},(_,i)=>({id:`fixture-${i}`,text:`Test memory ${i}`,brightness:100,colorIdx:i%6,relX:.5,relY:.5})));
-      document.querySelectorAll('#room-m .data-state, #star-loading').forEach(el=>el.style.setProperty('display','none','important'));
-      window.resizeCanvas('m'); window.drawStars();
-    });
-    // Reduced motion renders on demand. A late viewport/font layout reset can
-    // clear coordinates after the first draw; redraw as layout becomes ready.
-    await expect.poll(()=>page.evaluate(()=>{
-      if (!window.starMessages.some(s => s.id === 'fixture-0')) {
-        window.starMessages.splice(0,window.starMessages.length,...Array.from({length:80},(_,i)=>({id:`fixture-${i}`,text:`Test memory ${i}`,brightness:100,colorIdx:i%6,relX:.5,relY:.5})));
-      }
+    await page.waitForFunction(() => window.starMessages?.length === 80);
+    await page.evaluate(() => document.fonts.ready);
+    await expect.poll(() => page.evaluate(() => {
       window.drawStars();
-      return window.starMessages.filter(s=>Number.isFinite(s.x)).length;
+      return window.starMessages.filter(star => Number.isFinite(star.x)).length;
     })).toBe(12);
     const geometry=await page.evaluate(()=>{
       const rect=document.querySelector('#star-canvas').getBoundingClientRect();
