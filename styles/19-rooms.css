@@ -19,3 +19,23 @@
   from { transform: scale(.94); }
   to { transform: scale(1); }
 }
+
+/* Room dialog layout and fixed presentation, moved from the HTML. */
+html.empath-room-page .wrapped-card { position: relative; width: 90%; max-width: 360px; padding: var(--home-s6) var(--home-s4); background: #0D1B2A; color: var(--home-paper); border: 0; border-radius: var(--home-radius); text-align: left; }
+html.empath-room-page .wrapped-title { font-family: var(--home-font); color: var(--home-paper); font-size: 24px; font-weight: 400; letter-spacing: .02em; line-height: 1.5; }
+html.empath-room-page .creator-card-layout { max-width: 500px; padding: 40px 32px; }
+.creator-heading-layout { margin-bottom: var(--home-s3); }
+.creator-copy-layout { font: var(--home-body)/1.9 var(--home-font); color: var(--home-paper); letter-spacing: .02em; max-height: 400px; overflow-y: auto; padding-right: var(--home-s1); }
+.creator-entry-layout { margin-bottom: var(--home-s3); padding-bottom: var(--home-s3); border-bottom: 1px solid var(--home-line); }
+.creator-date-layout { font-size: var(--home-xs); color: var(--home-muted); margin-bottom: var(--home-s1); font-weight: 400; letter-spacing: .02em; }
+.creator-last-entry-layout { margin-bottom: var(--home-s3); }
+.creator-contact-layout { margin-top: var(--home-s4); padding-top: var(--home-s3); border-top: 1px solid var(--home-line); }
+.creator-contact-text-layout { font-size: var(--home-sm); color: var(--home-muted); letter-spacing: .02em; }
+.creator-link-layout { color: var(--home-paper); text-decoration: underline; text-underline-offset: .2em; display: inline-block; margin-top: var(--home-s1); }
+html.empath-room-page .privacy-card-layout { max-width: 480px; padding: 40px 32px; }
+.privacy-heading-layout { margin-bottom: var(--home-s3); }
+.privacy-copy-layout { font: var(--home-sm)/1.9 var(--home-font); color: var(--home-paper); letter-spacing: .02em; }
+.privacy-intro-layout { color: var(--home-paper); font-weight: 400; margin-bottom: var(--home-s2); }
+.privacy-list-layout { margin-left: 20px; margin-bottom: var(--home-s3); color: var(--home-paper); }
+.privacy-item-layout { margin-bottom: 12px; }
+.modal-close-layout { margin-top: var(--home-s4); }

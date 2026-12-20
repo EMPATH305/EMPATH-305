@@ -277,9 +277,9 @@ body.weather-cosmic {
 
 .share-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.9); z-index: 99999; display: none; flex-direction: column; justify-content: center; align-items: center; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .share-modal.show { display: flex !important; animation: fadeSlideIn 0.4s ease; }
-.wrapped-card { background: linear-gradient(135deg, #16243b, #0a111a); border: 1px solid rgba(201,168,76,0.5); padding: 48px 36px; border-radius: 8px; text-align: center; max-width: 360px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.9); position: relative; }
+.wrapped-card:not(:where(html.empath-room-page *)) { background: linear-gradient(135deg, #16243b, #0a111a); border: 1px solid rgba(201,168,76,0.5); padding: 48px 36px; border-radius: 8px; text-align: center; max-width: 360px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.9); position: relative; }
 .share-modal-actions { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; align-items: center; width: 100%; z-index: 2; }
-.wrapped-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--gold); letter-spacing: 8px; margin-bottom: 12px; font-weight: 600;}
+.wrapped-title:not(:where(html.empath-room-page *)) { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--gold); letter-spacing: 8px; margin-bottom: 12px; font-weight: 600;}
 .wrapped-sub { font-size: 13px; color: var(--fog); letter-spacing: 5px; margin-bottom: 36px; font-weight:bold;}
 .wrapped-item { display: flex; justify-content: space-between; font-size: 16px; border-bottom: 1px dashed rgba(255,255,255,0.2); padding: 16px 0; color: var(--white); letter-spacing: 2px;}
 .wrapped-item span { font-family: 'Noto Serif TC', serif; font-weight: 700; color: var(--gold); }
@@ -980,7 +980,7 @@ body {
     font-weight: 300 !important;
 }
 .room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.wrapped-title {
+.wrapped-title:not(:where(html.empath-room-page *)) {
     font-family: 'Cormorant Garamond', 'Noto Serif TC', serif !important;
 }
 .room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
@@ -1032,7 +1032,7 @@ body {
 .ob-btn,
 .a-warning-mask,
 .action-btn:not(:where(.reading-surface, .reading-surface *)),
-.wrapped-card,
+.wrapped-card:not(:where(html.empath-room-page *)),
 .close-modal-btn,
 .toast {
     border-radius: 2px !important;
@@ -1040,7 +1040,7 @@ body {
 
 
 .onboarding-box,
-.wrapped-card {
+.wrapped-card:not(:where(html.empath-room-page *)) {
     border: 1px solid rgba(232,230,225,0.08) !important;
     background: rgba(255,255,255,0.015) !important;
     box-shadow: none !important;
@@ -2602,7 +2602,7 @@ body.content-report-open { overflow: hidden; }
 /* This is in-page navigation, not the fixed site header. */
 /* Homepage, phase one. Legacy room rules deliberately exclude .home-surface.
    One component definition, then responsive/state changes; no cascade overrides. */
-html.empath-home-page, nav.room-navigation, footer.home-surface, .utility-dock {
+html.empath-home-page, html.empath-room-page, nav.room-navigation, footer.home-surface, .utility-dock {
   --home-paper: #F2E8D9;
   --home-muted: #B6C2CE;
   --home-line: #526273;
@@ -3443,3 +3443,23 @@ body.weather-cosmic .weather-dot { background: var(--reading-m); }
   from { transform: scale(.94); }
   to { transform: scale(1); }
 }
+
+/* Room dialog layout and fixed presentation, moved from the HTML. */
+html.empath-room-page .wrapped-card { position: relative; width: 90%; max-width: 360px; padding: var(--home-s6) var(--home-s4); background: #0D1B2A; color: var(--home-paper); border: 0; border-radius: var(--home-radius); text-align: left; }
+html.empath-room-page .wrapped-title { font-family: var(--home-font); color: var(--home-paper); font-size: 24px; font-weight: 400; letter-spacing: .02em; line-height: 1.5; }
+html.empath-room-page .creator-card-layout { max-width: 500px; padding: 40px 32px; }
+.creator-heading-layout { margin-bottom: var(--home-s3); }
+.creator-copy-layout { font: var(--home-body)/1.9 var(--home-font); color: var(--home-paper); letter-spacing: .02em; max-height: 400px; overflow-y: auto; padding-right: var(--home-s1); }
+.creator-entry-layout { margin-bottom: var(--home-s3); padding-bottom: var(--home-s3); border-bottom: 1px solid var(--home-line); }
+.creator-date-layout { font-size: var(--home-xs); color: var(--home-muted); margin-bottom: var(--home-s1); font-weight: 400; letter-spacing: .02em; }
+.creator-last-entry-layout { margin-bottom: var(--home-s3); }
+.creator-contact-layout { margin-top: var(--home-s4); padding-top: var(--home-s3); border-top: 1px solid var(--home-line); }
+.creator-contact-text-layout { font-size: var(--home-sm); color: var(--home-muted); letter-spacing: .02em; }
+.creator-link-layout { color: var(--home-paper); text-decoration: underline; text-underline-offset: .2em; display: inline-block; margin-top: var(--home-s1); }
+html.empath-room-page .privacy-card-layout { max-width: 480px; padding: 40px 32px; }
+.privacy-heading-layout { margin-bottom: var(--home-s3); }
+.privacy-copy-layout { font: var(--home-sm)/1.9 var(--home-font); color: var(--home-paper); letter-spacing: .02em; }
+.privacy-intro-layout { color: var(--home-paper); font-weight: 400; margin-bottom: var(--home-s2); }
+.privacy-list-layout { margin-left: 20px; margin-bottom: var(--home-s3); color: var(--home-paper); }
+.privacy-item-layout { margin-bottom: 12px; }
+.modal-close-layout { margin-top: var(--home-s4); }

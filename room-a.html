@@ -89,45 +89,45 @@ try {
 
 
 <div id="creator-modal" class="share-modal" role="dialog" aria-modal="true" aria-labelledby="creator-modal-title" aria-hidden="true" tabindex="-1" onclick="if(event.target===this) window.closeCreator()">
-  <div class="wrapped-card" style="max-width: 500px; text-align: left; padding: 40px 32px;">
-    <div class="wrapped-title" id="creator-modal-title" style="font-size:20px; margin-bottom:24px; text-align:center; letter-spacing: 4px;">創作者公告</div>
+  <div class="wrapped-card creator-card-layout">
+    <div class="wrapped-title creator-heading-layout" id="creator-modal-title">創作者公告</div>
     
-    <div style="font-family:'Noto Serif TC',serif; font-size:15px; line-height:2.2; color:var(--fog); letter-spacing:1.5px; max-height: 400px; overflow-y: auto; padding-right: 8px;">
+    <div class="creator-copy-layout">
       
             <!-- 📝 秋夜溫柔企劃公告 (最新) -->
-      <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px dashed rgba(255,255,255,0.15);">
-          <p style="font-size:12px; color:var(--gold); margin-bottom:8px; font-weight:bold; letter-spacing: 2px;">2026.10.25</p>
+      <div class="creator-entry-layout">
+          <p class="creator-date-layout">2026.10.25</p>
           <p>入秋之後，夜變得更長了一些。<br><br>我們在每個房間的回聲與左下角的微光裡，為你準備了可以收藏的「今晚回聲卡」；Room H 的時空信箱也已隨時敞開，歡迎寫一封信給跨年後的自己</p>
       </div>
 
       <!-- 📝 父親節溫柔企劃公告 -->
-      <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px dashed rgba(255,255,255,0.15);">
-          <p style="font-size:12px; color:var(--gold); margin-bottom:8px; font-weight:bold; letter-spacing: 2px;">2026.08.05</p>
+      <div class="creator-entry-layout">
+          <p class="creator-date-layout">2026.08.05</p>
           <p>這幾天，我在這裡看見了許多無處安放的思念。<br><br>如果你在今夜，也有無法寄達的話語，請放心地交給 Room E 的黑暗。<br>宇宙會認得那些名字，並替你將它們化作星光</p>
       </div>
 
       <!-- 📝 妳可以在這裡隨時新增或修改公告 -->
-      <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px dashed rgba(255,255,255,0.15);">
-          <p style="font-size:12px; color:var(--gold); margin-bottom:8px; font-weight:bold; letter-spacing: 2px;">2026.08.04</p>
+      <div class="creator-entry-layout">
+          <p class="creator-date-layout">2026.08.04</p>
           <p>致 來到這裡的大家：<br>謝謝你們，讓這裡充滿了光。所有的悲傷與思念，依然會被這裡安全地接住。</p>
       </div>
 
       <!-- 📝 第二則公告範例 (未來妳只要複製上面那一塊，貼在下面就能一直新增) -->
-      <div style="margin-bottom: 24px;">
-          <p style="font-size:12px; color:var(--gold); margin-bottom:8px; font-weight:bold; letter-spacing: 2px;">2026.06.03</p>
+      <div class="creator-last-entry-layout">
+          <p class="creator-date-layout">2026.06.03</p>
           <p>EMPATH 數位避難所正式開啟。願每一顆受傷的心，都能在這裡找到平靜。週年會有驚喜呦！</p>
       </div>
 
     </div>
 
-    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(201,168,76,0.3); text-align: center;">
-      <p style="font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 2px;">
+    <div class="creator-contact-layout">
+      <p class="creator-contact-text-layout">
          如果你想和我說說話 <br>
-         <a href="https://www.instagram.com/some_might_say____/" target="_blank" rel="noopener noreferrer" style="color: var(--gold); text-decoration: none; border-bottom: 1px dashed var(--gold); padding-bottom: 2px; display: inline-block; margin-top: 12px; transition: all 0.3s;" onmouseover="this.style.textShadow='0 0 10px rgba(201,168,76,0.5)'" onmouseout="this.style.textShadow='none'">@some_might_say____</a>
+         <a href="https://www.instagram.com/some_might_say____/" target="_blank" rel="noopener noreferrer" onmouseover="this.style.textShadow='0 0 10px rgba(201,168,76,0.5)'" onmouseout="this.style.textShadow='none'" class="creator-link-layout">@some_might_say____</a>
       </p>
     </div>
     
-    <div style="text-align:center; margin-top:32px;">
+    <div class="modal-close-layout">
       <button type="button" class="close-modal-btn" onclick="window.closeCreator()">合上信件</button>
     </div>
   </div>
@@ -161,22 +161,22 @@ try {
 </div>
 <!-- 隱私哲學 Modal -->
 <div id="privacy-modal" class="share-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" aria-hidden="true" tabindex="-1" onclick="if(event.target===this) window.closePrivacy()">
-  <div class="wrapped-card" style="max-width: 480px; text-align: left; padding: 40px 32px;">
-    <div class="wrapped-title" id="privacy-modal-title" style="font-size:24px; margin-bottom:24px; text-align:center;">PRIVACY PHILOSOPHY</div>
-    <div style="font-family:'Noto Serif TC',serif; font-size:14px; line-height:2; color:var(--fog); letter-spacing:1.5px;">
-      <p style="color:var(--gold); font-weight:bold; margin-bottom:16px;" data-zh="你的脆弱，只屬於你自己。" data-en="Your vulnerability belongs only to you.">你的脆弱，只屬於你自己。</p>
-      <ul style="margin-left: 20px; margin-bottom: 24px; color:rgba(255,255,255,0.7);">
-        <li style="margin-bottom:12px;" data-zh="【限時顯示】Room A 留言會依選擇的時間到期，系統會嘗試移除過期內容；請勿把這裡當作緊急或高度機密的通訊工具。" data-en="[Time-limited retention] Room A messages stop appearing as soon as they expire and are marked for automatic backend deletion; backend cleanup may not be immediate. Do not use this as an emergency or highly confidential channel.">【限時顯示】Room A 留言會依選擇的時間到期，系統會嘗試移除過期內容；請勿把這裡當作緊急或高度機密的通訊工具。</li>
-        <li style="margin-bottom:12px;" data-zh="【180 天公開內容保留】Room E／M／P／T 的公開投稿最多保留 180 天；到期後停止顯示並由後端自動刪除。房間累積數字只保留總量，不含原文或作者。" data-en="[180-day public content retention] Public posts in Rooms E, M, P and T are retained for at most 180 days, then hidden and automatically deleted. Lifetime room totals retain counts only, never the original text or author.">【180 天公開內容保留】Room E／M／P／T 的公開投稿最多保留 180 天；到期後停止顯示並由後端自動刪除。房間累積數字只保留總量，不含原文或作者。</li>
-        <li style="margin-bottom:12px;" data-zh="【可主動收回】新版 Room E／M／P／T 投稿會在目前瀏覽器保存一次性刪除憑證，讓你能提前永久收回內容。憑證不代表公開身分；清除網站資料或更換裝置後將無法復原。" data-en="[Withdraw your post] New Room E, M, P and T submissions store a one-time deletion receipt in this browser so you can permanently withdraw them early. It is not a public identity, and cannot be recovered after clearing site data or changing devices.">【可主動收回】新版 Room E／M／P／T 投稿會在目前瀏覽器保存一次性刪除憑證，讓你能提前永久收回內容。憑證不代表公開身分；清除網站資料或更換裝置後將無法復原。</li>
-        <li style="margin-bottom:12px;" data-zh="【檢舉與審核】匿名檢舉只保存目標編號、固定原因與必要技術狀態，最多保留 180 天；管理員處置稽核最多保留 365 天。檢舉紀錄不複製被檢舉原文。" data-en="[Reports and moderation] Anonymous reports retain only the target ID, a fixed reason and necessary technical status for at most 180 days. Moderator action audits are retained for at most 365 days. Reports do not copy the reported text.">【檢舉與審核】匿名檢舉只保存目標編號、固定原因與必要技術狀態，最多保留 180 天；管理員處置稽核最多保留 365 天。檢舉紀錄不複製被檢舉原文。</li>
-        <li style="margin-bottom:12px;" data-zh="【匿名使用】這裡不要求建立公開帳號；網站基礎設施與分析服務仍可能產生一般技術紀錄。請不要輸入可識別個資。" data-en="[No public identity] No public account is required and other visitors cannot see who you are. Site infrastructure may still generate necessary technical records; usage analytics is off by default. Do not enter identifying information.">【匿名使用】這裡不要求建立公開帳號；網站基礎設施與分析服務仍可能產生一般技術紀錄。請不要輸入可識別個資。</li>
-        <li style="margin-bottom:12px;" data-zh="【使用承諾】我們不販售留言內容，也不使用留言進行廣告定向。" data-en="[Our commitment] We do not sell message content or use it for advertising targeting.">【使用承諾】我們不販售留言內容，也不使用留言進行廣告定向。</li>
-        <li style="margin-bottom:12px;" data-zh="【私人氣象台】房間造訪記錄預設關閉，開啟後只在這個瀏覽器保存日期與房間代號；可在 H 房暫停或清除，不會加入靈魂鑰匙雲端備份。" data-en="[Private weather] Room-visit recording is off by default. Opting in saves only days and room codes in this browser. Pause or clear it in Room H; it is excluded from Soul Key cloud backups.">【私人氣象台】房間造訪記錄預設關閉，開啟後只在這個瀏覽器保存日期與房間代號；可在 H 房暫停或清除，不會加入靈魂鑰匙雲端備份。</li>
+  <div class="wrapped-card privacy-card-layout">
+    <div class="wrapped-title privacy-heading-layout" id="privacy-modal-title">PRIVACY PHILOSOPHY</div>
+    <div class="privacy-copy-layout">
+      <p data-zh="你的脆弱，只屬於你自己。" data-en="Your vulnerability belongs only to you." class="privacy-intro-layout">你的脆弱，只屬於你自己。</p>
+      <ul class="privacy-list-layout">
+        <li data-zh="【限時顯示】Room A 留言會依選擇的時間到期，系統會嘗試移除過期內容；請勿把這裡當作緊急或高度機密的通訊工具。" data-en="[Time-limited retention] Room A messages stop appearing as soon as they expire and are marked for automatic backend deletion; backend cleanup may not be immediate. Do not use this as an emergency or highly confidential channel." class="privacy-item-layout">【限時顯示】Room A 留言會依選擇的時間到期，系統會嘗試移除過期內容；請勿把這裡當作緊急或高度機密的通訊工具。</li>
+        <li data-zh="【180 天公開內容保留】Room E／M／P／T 的公開投稿最多保留 180 天；到期後停止顯示並由後端自動刪除。房間累積數字只保留總量，不含原文或作者。" data-en="[180-day public content retention] Public posts in Rooms E, M, P and T are retained for at most 180 days, then hidden and automatically deleted. Lifetime room totals retain counts only, never the original text or author." class="privacy-item-layout">【180 天公開內容保留】Room E／M／P／T 的公開投稿最多保留 180 天；到期後停止顯示並由後端自動刪除。房間累積數字只保留總量，不含原文或作者。</li>
+        <li data-zh="【可主動收回】新版 Room E／M／P／T 投稿會在目前瀏覽器保存一次性刪除憑證，讓你能提前永久收回內容。憑證不代表公開身分；清除網站資料或更換裝置後將無法復原。" data-en="[Withdraw your post] New Room E, M, P and T submissions store a one-time deletion receipt in this browser so you can permanently withdraw them early. It is not a public identity, and cannot be recovered after clearing site data or changing devices." class="privacy-item-layout">【可主動收回】新版 Room E／M／P／T 投稿會在目前瀏覽器保存一次性刪除憑證，讓你能提前永久收回內容。憑證不代表公開身分；清除網站資料或更換裝置後將無法復原。</li>
+        <li data-zh="【檢舉與審核】匿名檢舉只保存目標編號、固定原因與必要技術狀態，最多保留 180 天；管理員處置稽核最多保留 365 天。檢舉紀錄不複製被檢舉原文。" data-en="[Reports and moderation] Anonymous reports retain only the target ID, a fixed reason and necessary technical status for at most 180 days. Moderator action audits are retained for at most 365 days. Reports do not copy the reported text." class="privacy-item-layout">【檢舉與審核】匿名檢舉只保存目標編號、固定原因與必要技術狀態，最多保留 180 天；管理員處置稽核最多保留 365 天。檢舉紀錄不複製被檢舉原文。</li>
+        <li data-zh="【匿名使用】這裡不要求建立公開帳號；網站基礎設施與分析服務仍可能產生一般技術紀錄。請不要輸入可識別個資。" data-en="[No public identity] No public account is required and other visitors cannot see who you are. Site infrastructure may still generate necessary technical records; usage analytics is off by default. Do not enter identifying information." class="privacy-item-layout">【匿名使用】這裡不要求建立公開帳號；網站基礎設施與分析服務仍可能產生一般技術紀錄。請不要輸入可識別個資。</li>
+        <li data-zh="【使用承諾】我們不販售留言內容，也不使用留言進行廣告定向。" data-en="[Our commitment] We do not sell message content or use it for advertising targeting." class="privacy-item-layout">【使用承諾】我們不販售留言內容，也不使用留言進行廣告定向。</li>
+        <li data-zh="【私人氣象台】房間造訪記錄預設關閉，開啟後只在這個瀏覽器保存日期與房間代號；可在 H 房暫停或清除，不會加入靈魂鑰匙雲端備份。" data-en="[Private weather] Room-visit recording is off by default. Opting in saves only days and room codes in this browser. Pause or clear it in Room H; it is excluded from Soul Key cloud backups." class="privacy-item-layout">【私人氣象台】房間造訪記錄預設關閉，開啟後只在這個瀏覽器保存日期與房間代號；可在 H 房暫停或清除，不會加入靈魂鑰匙雲端備份。</li>
       </ul>
       <p data-zh="這是一個安全的樹洞，請安心放下。" data-en="This is a safe treehole. Feel free to let go.">這是一個安全的樹洞，請安心放下。</p>
     </div>
-    <div style="text-align:center; margin-top:32px;">
+    <div class="modal-close-layout">
       <button type="button" id="privacy-close-btn" class="close-modal-btn" onclick="window.closePrivacy()" data-zh="我明白了" data-en="I understand">我明白了</button>
     </div>
   </div>

@@ -41,7 +41,7 @@ body {
     font-weight: 300 !important;
 }
 .room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.wrapped-title {
+.wrapped-title:not(:where(html.empath-room-page *)) {
     font-family: 'Cormorant Garamond', 'Noto Serif TC', serif !important;
 }
 .room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
@@ -93,7 +93,7 @@ body {
 .ob-btn,
 .a-warning-mask,
 .action-btn:not(:where(.reading-surface, .reading-surface *)),
-.wrapped-card,
+.wrapped-card:not(:where(html.empath-room-page *)),
 .close-modal-btn,
 .toast {
     border-radius: 2px !important;
@@ -101,7 +101,7 @@ body {
 
 
 .onboarding-box,
-.wrapped-card {
+.wrapped-card:not(:where(html.empath-room-page *)) {
     border: 1px solid rgba(232,230,225,0.08) !important;
     background: rgba(255,255,255,0.015) !important;
     box-shadow: none !important;
