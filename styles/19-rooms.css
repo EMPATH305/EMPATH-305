@@ -112,11 +112,11 @@ html.empath-room-page #empath-safe-mode h2 { font-size: 24px; line-height: 1.5; 
 html.empath-room-page #empath-safe-mode p { font-size: var(--home-sm); color: var(--home-muted); line-height: 1.9; letter-spacing: .02em; margin-bottom: var(--home-s4); }
 html.empath-room-page #empath-safe-mode button { min-height: 44px; padding: 12px var(--home-s3); background: transparent; border: 1px solid var(--home-line); color: var(--home-paper); border-radius: var(--home-radius); cursor: pointer; font: var(--home-sm)/1.6 var(--home-font); letter-spacing: .02em; }
 html.empath-room-page .csslight-ribbon {
-  position: fixed;
-  top: 100px;
-  left: 0;
-  z-index: 499;
-  max-width: 120px;
+  position: absolute;
+  top: 88px;
+  right: var(--home-gutter);
+  z-index: 1;
+  max-width: 100px;
   min-height: 44px;
   padding: var(--home-s1);
   background: #0D1B2A;

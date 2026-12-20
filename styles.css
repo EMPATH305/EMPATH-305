@@ -650,26 +650,7 @@ input:focus-visible:not(:where(.reading-surface, .reading-surface *)) { outline:
 }
 
 /* ===== Premium polish & guide modal repair ===== */
-a[title="CSS Light"]{
-  display:block!important;
-  position:fixed!important;
-  top:auto!important;right:auto!important;bottom:18px!important;left:18px!important;
-  width:72px!important;height:25px!important;
-  z-index:820!important;
-  background-size:72px auto!important;
-  opacity:.38;
-  filter:grayscale(100%);
-  transform:translateZ(0);
-  border-radius:2px;
-  overflow:hidden;
-  transition:opacity .35s ease,filter .35s ease,transform .35s ease;
-}
-a[title="CSS Light"]:hover,
-a[title="CSS Light"]:focus-visible{
-  opacity:.9;
-  filter:grayscale(15%);
-  transform:translateY(-2px);
-}
+
 
 nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {
   padding:14px 42px;
@@ -1720,11 +1701,7 @@ select {font-size:16px!important}
     backdrop-filter:blur(18px) saturate(110%)!important;-webkit-backdrop-filter:blur(18px) saturate(110%)!important;
   }
 
-  a[title="CSS Light"]{
-    top:calc(72px + var(--empath-safe-top))!important;right:6px!important;bottom:auto!important;left:auto!important;
-    width:72px!important;height:25px!important;opacity:.22!important;
-    transform:scale(.74)!important;transform-origin:top right!important;z-index:480!important;
-  }
+
 }
 
 /* ===== INTERACTION RELIABILITY · journey, skip, native pointer ===== */
@@ -3429,11 +3406,11 @@ html.empath-room-page #empath-safe-mode h2 { font-size: 24px; line-height: 1.5; 
 html.empath-room-page #empath-safe-mode p { font-size: var(--home-sm); color: var(--home-muted); line-height: 1.9; letter-spacing: .02em; margin-bottom: var(--home-s4); }
 html.empath-room-page #empath-safe-mode button { min-height: 44px; padding: 12px var(--home-s3); background: transparent; border: 1px solid var(--home-line); color: var(--home-paper); border-radius: var(--home-radius); cursor: pointer; font: var(--home-sm)/1.6 var(--home-font); letter-spacing: .02em; }
 html.empath-room-page .csslight-ribbon {
-  position: fixed;
-  top: 100px;
-  left: 0;
-  z-index: 499;
-  max-width: 120px;
+  position: absolute;
+  top: 88px;
+  right: var(--home-gutter);
+  z-index: 1;
+  max-width: 100px;
   min-height: 44px;
   padding: var(--home-s1);
   background: #0D1B2A;
