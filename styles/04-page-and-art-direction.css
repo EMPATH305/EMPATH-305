@@ -6,7 +6,7 @@ html.empath-home-page #room-m,
 html.empath-home-page #room-p,
 html.empath-home-page #room-a,
 html.empath-home-page #room-t,
-html.empath-home-page #room-h { display: none !important; }
+html.empath-home-page #room-h { display: none!important; }
 
 html.empath-room-page #hero,
 html.empath-room-page:not(.empath-room-e) #room-e,
@@ -14,16 +14,14 @@ html.empath-room-page #room-m,
 html.empath-room-page #room-p,
 html.empath-room-page #room-a,
 html.empath-room-page #room-t,
-html.empath-room-page #room-h { display: none !important; }
+html.empath-room-page #room-h { display: none!important; }
 html.empath-room-m #room-m,
 html.empath-room-p #room-p,
 html.empath-room-a #room-a,
 html.empath-room-t #room-t,
-html.empath-room-h #room-h { display: block !important; }
+html.empath-room-h #room-h { display: block!important; }
 
 html.empath-room-page main { min-height: 100vh; min-height: 100dvh; }
-
-
 
 body { transition: opacity .28s ease, background-color .5s ease; }
 body.empath-page-leaving { opacity: 0; }
@@ -35,214 +33,174 @@ body.empath-page-leaving { opacity: 0; }
 
 @media (max-width: 760px) {
 
-
-
 }
 
 @media (prefers-reduced-motion: reduce) {
   html.empath-room-page .room { animation: none; }
   body { transition: none; }
 }
-:focus-visible:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) { outline: 2px solid var(--gold) !important; outline-offset: 4px; border-radius: 4px; }
+:focus-visible:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
 textarea:focus-visible:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-input:focus-visible:not(:where(.reading-surface, .reading-surface *)) { outline: none !important; }
+input:focus-visible:not(:where(.reading-surface, .reading-surface *)) { outline: none; }
 
 /* 放大 Room M 星空版面 */
 
 /* ===== Cinematic Home — deep night editorial direction ===== */
 
-@keyframes cinemaDrift{to{transform:translate3d(-93px,87px,0);}}
+@keyframes cinemaDrift{to{transform: translate3d(-93px,87px,0);}}
 
-#hero .onboarding-box{display:none;position:fixed;z-index:1500;left:50%;top:50%;transform:translate(-50%,-50%);max-height:min(82vh,760px);overflow:auto;margin:0;background:rgba(4,9,15,.97);border:1px solid rgba(201,168,76,.34);box-shadow:0 30px 100px rgba(0,0,0,.8);backdrop-filter:blur(24px);}
-#hero .onboarding-box.is-open{display:flex;}
+#hero .onboarding-box{display: none;position: fixed;z-index: 1500;left: 50%;top: 50%;transform: translate(-50%,-50%);max-height: min(82vh,760px);overflow: auto;margin: 0;background: rgba(4,9,15,.97);border: 1px solid rgba(201,168,76,.34);}
+#hero .onboarding-box.is-open{display: flex;}
 
 @media(max-width:680px){
 
-  #hero .onboarding-box{width:calc(100% - 28px);padding:28px 18px;}
+  #hero .onboarding-box{width: calc(100% - 28px);padding: 28px 18px;}
 }
 
 /* ===== Premium polish & guide modal repair ===== */
 
-
 nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-  padding:14px 42px;
-  background:linear-gradient(180deg,rgba(2,6,10,.82),rgba(2,6,10,.42));
-  border-bottom-color:rgba(255,255,255,.055);
-  box-shadow:none;
-  backdrop-filter:blur(18px) saturate(115%);
-  transition:background .55s ease,border-color .55s ease,transform .55s ease;
-}
-body:not(.page-scrolled) nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {background:linear-gradient(180deg,rgba(2,6,10,.72),transparent);border-bottom-color:transparent;}
+  padding: 14px 42px;
+  background: linear-gradient(180deg,rgba(2,6,10,.82),rgba(2,6,10,.42));
+  border-bottom-color: rgba(255,255,255,.055);
 
-#hero.guide-active{z-index:1400;overflow:visible;}
+  transition: background .55s ease,border-color .55s ease,transform .55s ease;
+}
+body:not(.page-scrolled) nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {background: linear-gradient(180deg,rgba(2,6,10,.72),transparent);border-bottom-color: transparent;}
+
+#hero.guide-active{z-index: 1400;overflow: visible;}
 .guide-backdrop{
-  display:none;position:fixed;inset:0;z-index:1490;
-  background:rgba(0,3,7,.72);backdrop-filter:blur(10px);
-  opacity:0;transition:opacity .35s ease;
+  display: none;position: fixed;inset: 0;z-index: 1490;
+  background: rgba(0,3,7,.72);
+  opacity: 0;transition: opacity .35s ease;
 }
-.guide-backdrop.is-open{display:block;opacity:1;}
+.guide-backdrop.is-open{display: block;opacity: 1;}
 #hero .onboarding-box{
-  display:none;position:fixed;z-index:1500;
-  inset:76px 24px 24px;top:auto;left:auto;transform:none!important;
-  width:min(680px,calc(100vw - 32px));height:max-content;
-  max-height:calc(100dvh - 100px);margin:auto;
-  overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
-  padding:42px 34px 38px;
-  animation:none!important;
-  background:linear-gradient(145deg,rgba(8,15,25,.985),rgba(3,8,14,.985));
-  border:1px solid rgba(201,168,76,.28);
-  box-shadow:0 40px 120px rgba(0,0,0,.82),inset 0 1px rgba(255,255,255,.04);
+  display: none;position: fixed;z-index: 1500;
+  inset: 76px 24px 24px;top: auto;left: auto;transform: none;
+  width: min(680px,calc(100vw - 32px));height: max-content;
+  max-height: calc(100dvh - 100px);margin: auto;
+  overflow-y: auto;overscroll-behavior: contain;scrollbar-gutter: stable;
+  padding: 42px 34px 38px;
+  animation: none;
+  background: #0D1B2A;
+  border: 1px solid rgba(201,168,76,.28);
+
 }
-#hero .onboarding-box.is-open{display:flex;}
+#hero .onboarding-box.is-open{display: flex;}
 .guide-close{
-  position:sticky;top:-28px;align-self:flex-end;z-index:4;
-  width:38px;height:38px;margin:0 -18px -22px 0;
-  border:1px solid rgba(255,255,255,.14);border-radius:50%;
-  background:rgba(3,8,14,.88);color:rgba(255,255,255,.64);
-  font:300 25px/1 'Cormorant Garamond',serif;cursor:pointer;
-  transition:.3s ease;
+  position: sticky;top: -28px;align-self: flex-end;z-index: 4;
+  width: 38px;height: 38px;margin: 0 -18px -22px 0;
+  border: 1px solid rgba(255,255,255,.14);border-radius: 50%;
+  background: rgba(3,8,14,.88);color: rgba(255,255,255,.64);
+  font: 300 25px/1 'Noto Serif TC', serif;cursor: pointer;
+  transition: .3s ease;
 }
-.guide-close:hover{color:var(--gold);border-color:rgba(201,168,76,.5);transform:rotate(90deg);}
-#hero .onboarding-box .ob-options{padding-bottom:12px;}
-#hero .onboarding-box .ob-btn{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.12);font-weight:300;text-align:left;}
-#hero .onboarding-box .ob-btn:hover{background:rgba(201,168,76,.07);border-color:rgba(201,168,76,.42);transform:translateX(3px);}
+.guide-close:hover{color: var(--gold);border-color: rgba(201,168,76,.5);transform: rotate(90deg);}
+#hero .onboarding-box .ob-options{padding-bottom: 12px;}
+#hero .onboarding-box .ob-btn{background: rgba(255,255,255,.025);border-color: rgba(255,255,255,.12);font-weight: 300;text-align: left;}
+#hero .onboarding-box .ob-btn:hover{background: rgba(201,168,76,.07);border-color: rgba(201,168,76,.42);transform: translateX(3px);}
 
 @media(max-width:768px){
-  nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {padding:12px 18px;}
+  nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {padding: 12px 18px;}
 
-  #hero .onboarding-box{inset:68px 14px 14px;width:calc(100vw - 28px);max-height:calc(100dvh - 82px);padding:36px 18px 28px;}
-  .guide-close{top:-24px;margin-right:-8px;}
+  #hero .onboarding-box{inset: 68px 14px 14px;width: calc(100vw - 28px);max-height: calc(100dvh - 82px);padding: 36px 18px 28px;}
+  .guide-close{top: -24px;margin-right: -8px;}
 }
 
 /* ===== Navigation scale & cinematic visual depth ===== */
-nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {min-height:74px;padding:15px 38px;}
+nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {min-height: 74px;padding: 15px 38px;}
 
-@keyframes meteorPass{0%,78%,100%{opacity:0;translate:90px -45px;}82%{opacity:.8;}90%{opacity:0;translate:-220px 115px;}}
-@keyframes meteorPassTwo{0%,84%,100%{opacity:0;translate:60px -25px;}87%{opacity:.48;}94%{opacity:0;translate:-170px 70px;}}
+@keyframes meteorPass{0%,78%,100%{opacity: 0;translate: 90px -45px;}82%{opacity: .8;}90%{opacity: 0;translate: -220px 115px;}}
+@keyframes meteorPassTwo{0%,84%,100%{opacity: 0;translate: 60px -25px;}87%{opacity: .48;}94%{opacity: 0;translate: -170px 70px;}}
 
 @media(max-width:900px){
-  nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {min-height:68px;padding:12px 20px;}
+  nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {min-height: 68px;padding: 12px 20px;}
 
 }
 @media(max-width:768px){
-  nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {min-height:64px;padding:10px 18px;}
+  nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)) {min-height: 64px;padding: 10px 18px;}
 
 }
 /* ===== Six Rooms — unified cinematic art direction ===== */
 
-
-
-
-
 .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-  top:106px;right:max(36px,6vw);
-  font-size:clamp(110px,18vw,220px);font-weight:300;opacity:.045;
-  letter-spacing:-.04em;
+  top: 106px;right: max(36px,6vw);
+  font-size: clamp(110px,18vw,220px);font-weight: 300;opacity: .045;
+  letter-spacing: -.04em;
 }
-
-
-
-
-
-
-
-
-
-
-
 
 .tts-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-  width:46px;height:46px;margin-top:0;
-  background:rgba(255,255,255,.025);border-color:rgba(var(--room-accent),.24);
-  color:rgba(255,255,255,.48);
+  width: 46px;height: 46px;margin-top: 0;
+  background: rgba(255,255,255,.025);border-color: rgba(var(--room-accent),.24);
+  color: rgba(255,255,255,.48);
 }
-.tts-btn:hover:not(:where(.reading-room, .reading-surface, .reading-surface *)) {color:rgb(var(--room-accent));border-color:rgba(var(--room-accent),.58);box-shadow:0 0 22px rgba(var(--room-accent),.12);}
+.tts-btn:hover:not(:where(.reading-room, .reading-surface, .reading-surface *)) {color: rgb(var(--room-accent));border-color: rgba(var(--room-accent),.58);}
 
 .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-  max-width:680px;padding:18px 10px;font-size:16px;font-weight:300;
-  border-bottom-color:rgba(255,255,255,.22);
-  background:linear-gradient(90deg,rgba(var(--room-accent),.025),transparent 68%);
+  max-width: 680px;padding: 18px 10px;font-size: 16px;font-weight: 300;
+  border-bottom-color: rgba(255,255,255,.22);
+  background: transparent;
 }
 .input-area:focus:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-  border-color:rgba(var(--room-accent),.82);
-  box-shadow:0 14px 30px -20px rgba(var(--room-accent),.55);
+  border-color: rgba(var(--room-accent),.82);
+
 }
-.input-area:not(:where(.reading-room, .reading-surface, .reading-surface *))::placeholder {color:rgba(255,255,255,.25);font-weight:300;}
+.input-area:not(:where(.reading-room, .reading-surface, .reading-surface *))::placeholder {color: rgba(255,255,255,.25);font-weight: 300;}
 
 .room .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-  min-height:50px;border-width:1px;border-radius:0;
-  background:rgba(var(--room-accent),.025);
-  letter-spacing:.18em;font-size:12px;font-weight:400;
-  position:relative;overflow:hidden;
+  min-height: 50px;border-width: 1px;border-radius: 0;
+  background: rgba(var(--room-accent),.025);
+  letter-spacing: .02em;font-size: 12px;font-weight: 400;
+  position: relative;overflow: hidden;
 }
 .room .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.13) 50%,transparent 70%);
-  transform:translateX(-130%);transition:transform .75s ease;
+  content: "";position: absolute;inset: 0;
+  background: transparent;
+  transform: translateX(-130%);transition: transform .75s ease;
 }
-.room .send-btn:hover:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {transform:translateX(130%);}
-
-
+.room .send-btn:hover:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {transform: translateX(130%);}
 
 .global-stats {
-  color:rgba(255,255,255,.58);
-  letter-spacing:.08em;
+  color: rgba(255,255,255,.58);
+  letter-spacing: .02em;
 }
 .crisis-support{
-  border:1px solid rgba(255,255,255,.06);
-  border-left:1px solid rgba(var(--room-accent),.32);
-  background:rgba(255,255,255,.018);
-  padding:18px 22px;
+  border: 1px solid rgba(255,255,255,.06);
+  border-left: 1px solid rgba(var(--room-accent),.32);
+  background: rgba(255,255,255,.018);
+  padding: 18px 22px;
 }
-.crisis-support a{font-weight:400;color:rgba(255,255,255,.55);border-bottom-color:rgba(var(--room-accent),.34);}
-
-
-
-
-
-
-
-
+.crisis-support a{font-weight: 400;color: rgba(255,255,255,.55);border-bottom-color: rgba(var(--room-accent),.34);}
 
 @media(max-width:768px){
 
-
-
-
-  .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) {top:94px;right:20px;font-size:110px;}
-
-
-
-
-
-
-
+  .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) {top: 94px;right: 20px;font-size: 110px;}
 
 }
 @media(prefers-reduced-motion:reduce){
   body.visual-ready .room .room-tag,
   body.visual-ready .room .room-title-wrap,
-  body.visual-ready .room .desc-wrap{opacity:1;transform:none;filter:none;}
+  body.visual-ready .room .desc-wrap{opacity: 1;transform: none;filter: none;}
 }
 /* Wabi-sabi kintsugi vessel */
 /* ===== 視覺升級：房間內部精緻化 ===== */
 /* 房間描述文字：加上更精緻的左側線條和微妙背景 */
 
-
 /* 送出按鈕：更精緻的質感 */
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    letter-spacing: 3px !important;
-    font-size: 13px !important;
-    padding: 14px 40px !important;
-    border-radius: 2px !important;
+    letter-spacing: .02em;
+    font-size: 13px;
+    padding: 14px 40px;
+    border-radius: 2px;
     position: relative;
     overflow: hidden;
 }
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *))::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 60%);
+    background: transparent;
     pointer-events: none;
 }
 /* E 房間留言卡片：相容目前實際使用的 .e-msg */
@@ -251,30 +209,29 @@ nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .readi
 /* T 房間溫暖卡：更輕盈 */
 /* 房間標題：加上極細的底部分隔線 */
 
-
 /* 字數計數器：更精緻 */
 .char-count,
 [id$="-char"]:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    font-size: 11px !important;
-    letter-spacing: 2px !important;
-    color: rgba(255,255,255,0.2) !important;
-    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 11px;
+    letter-spacing: .02em;
+    color: rgba(255,255,255,0.2);
+    font-family: 'Noto Serif TC', serif;
 }
 
 /* textarea：更乾淨 */
 textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    border-radius: 0 !important;
-    border: none !important;
-    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
-    background: transparent !important;
-    padding: 16px 0 !important;
-    font-size: 15px !important;
-    line-height: 2 !important;
-    letter-spacing: 0.5px;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: transparent;
+    padding: 16px 0;
+    font-size: 15px;
+    line-height: 2;
+    letter-spacing: .02em;
     resize: none;
 }
 textarea:focus:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    border-bottom-color: rgba(255,255,255,0.3) !important;
-    outline: none !important;
-    background: transparent !important;
+    border-bottom-color: rgba(255,255,255,0.3);
+    outline: none;
+    background: transparent;
 }

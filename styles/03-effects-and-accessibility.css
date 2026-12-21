@@ -2,7 +2,7 @@
 
 .fortune-modal {
     position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-    background: rgba(5, 10, 15, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    background: rgba(5, 10, 15, 0.85);
     z-index: 9999999; display: flex; flex-direction: column; align-items: center; justify-content: center;
     opacity: 0; pointer-events: none; transition: opacity 0.8s ease;
 }
@@ -10,20 +10,20 @@
 
 .fortune-text:not(:where(html.empath-room-page *)) {
     font-family: 'Noto Serif TC', serif; font-size: 20px; color: var(--dawn);
-    max-width: 80%; text-align: center; line-height: 2.2; letter-spacing: 4px;
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    max-width: 80%; text-align: left; line-height: 2.2; letter-spacing: .02em;
+
 }
 .fortune-text .f-quote:not(:where(html.empath-room-page *)) { color: var(--gold); font-size: 24px; margin: 0 8px; }
 
 .fortune-hint:not(:where(html.empath-room-page *)) {
-    margin-top: 40px; font-size: 12px; color: var(--muted); letter-spacing: 3px;
+    margin-top: 40px; font-size: 12px; color: var(--muted); letter-spacing: .02em;
     opacity: 0; animation: fadeSlideIn 1s ease forwards 1.5s; /* 延遲出現提示 */
 }
 
 /* ===== 提案一：靈魂跟隨 (光暈) ===== */
 #cursor-glow {
     position: fixed; top: 0; left: 0; width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, rgba(201,168,76,0) 60%);
+    background: transparent;
     border-radius: 50%; pointer-events: none; z-index: 9999;
     transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.8s ease;
     will-change: transform; /* 🚀 召喚 GPU 讓光暈移動極度滑順 */
@@ -33,7 +33,7 @@
 
 #breathe-overlay {
     position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-    background: rgba(5, 10, 15, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    background: rgba(5, 10, 15, 0.95);
     z-index: 9999999; display: flex; flex-direction: column; align-items: center; justify-content: center;
     opacity: 0; pointer-events: none; transition: opacity 1.2s ease;
 }
@@ -42,15 +42,15 @@
 .breathe-circle {
     width: 120px; height: 120px; border-radius: 50%;
     background: radial-gradient(circle, rgba(122,158,159,0.3) 0%, rgba(122,158,159,0.05) 70%);
-    box-shadow: 0 0 50px rgba(122,158,159,0.2);
+
     animation: breathe-anim 10s ease-in-out infinite paused;
 }
 #breathe-overlay.show .breathe-circle { animation-play-state: running; }
 
 .breathe-text {
     position: absolute; color: var(--dawn); font-family: 'Noto Serif TC', serif;
-    font-size: 22px; letter-spacing: 8px; font-weight: 300;
-    animation: breathe-text-anim 10s ease-in-out infinite paused;
+    font-size: 22px; letter-spacing: .02em; font-weight: 300;
+    animation: none;
 }
 #breathe-overlay.show .breathe-text { animation-play-state: running; }
 
@@ -62,22 +62,22 @@
 }
 @keyframes breathe-text-anim {
     0% { opacity: 0.3; }
-    40% { opacity: 1; text-shadow: 0 0 20px rgba(255,255,255,0.6); }
+    40% { opacity: 1;  }
     100% { opacity: 0.3; }
 }
 
 /* ===== 匿名的微同步共現 ===== */
 .presence-spark:not(:where(.reading-surface, .reading-surface *)) {
-    font-size: 11px; color: var(--gold); letter-spacing: 1px;
+    font-size: 11px; color: var(--gold); letter-spacing: .02em;
     margin-top: 12px; opacity: 0; transition: opacity 1.5s ease;
     display: flex; align-items: center; gap: 8px; font-weight: normal; pointer-events: none;
 }
-.presence-spark.show:not(:where(.reading-surface, .reading-surface *)) { opacity: 0.8; animation: pulse-spark 3s infinite; }
+.presence-spark.show:not(:where(.reading-surface, .reading-surface *)) { opacity: 0.8; animation: none; }
 .presence-spark .spark-icon:not(:where(.reading-surface, .reading-surface *)) { font-size: 14px; font-weight: bold; }
 
 /* 手機版隱藏游標跟隨與微調按鈕位置 */
 @media(max-width:768px){
-    #cursor-glow { display: none !important; }
+    #cursor-glow { display: none!important; }
 
 }
 
@@ -86,19 +86,17 @@
 
  .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) { font-size: 80px; top: 80px; right: 16px; }
 
-
-  #hero-quotes-toggle { display: inline-flex !important; margin: 0 auto 36px; align-items: center; }
+  #hero-quotes-toggle { display: inline-flex!important; margin: 0 auto 36px; align-items: center; }
   .onboarding-box { padding: 24px 20px; margin-bottom: 40px; }
-  .star-tooltip { top: auto !important; bottom: 0 !important; left: 0 !important; width: 100% !important; max-width: none !important; border-radius: 20px 20px 0 0 !important; padding: 40px 24px 48px !important; transform: translateY(100%) !important; transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1), opacity 0.4s ease !important; border-bottom: none !important; }
-  .star-tooltip.active { transform: translateY(0) !important; }
-  .star-tooltip::before { content: ''; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 40px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; }
+  .star-tooltip { top: auto!important; bottom: 0!important; left: 0!important; width: 100%!important; max-width: none!important; border-radius: 2px!important; padding: 40px 24px 48px!important; transform: translateY(100%)!important; transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1), opacity 0.4s ease!important; border-bottom: none!important; }
+  .star-tooltip.active { transform: translateY(0)!important; }
+  .star-tooltip::before { content: ""; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 40px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; }
   .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) { background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.35); }
   .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.action-btn:not(:where(.reading-surface, .reading-surface *)) { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4); box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
-
+.action-btn:not(:where(.reading-surface, .reading-surface *)) { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4);  }
 
   .send-btn:active:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.action-btn:active:not(:where(.reading-surface, .reading-surface *)) { transform: scale(0.95) !important; background: rgba(255,255,255,0.15) !important; box-shadow: none !important; transition: all 0.1s !important; }
+.action-btn:active:not(:where(.reading-surface, .reading-surface *)) { transform: scale(0.95); background: rgba(255,255,255,0.15);  transition: all 0.1s; }
 
 }
 @media(max-width:480px){
@@ -117,82 +115,80 @@
 .goog-te-balloon-frame,
 #goog-gt-tt,
 .goog-tooltip {
-    display: none !important;
-    visibility: hidden !important;
+    display: none!important;
+    visibility: hidden!important;
 }
 
 /* 2. 唯獨保留我們自己的隱形大腦，避免引擎罷工 */
 #google_translate_element,
 #google_translate_element.skiptranslate {
-    display: block !important;
-    position: absolute !important;
-    opacity: 0 !important;
-    z-index: -9999 !important;
-    pointer-events: none !important;
+    display: block!important;
+    position: absolute!important;
+    opacity: 0!important;
+    z-index: -9999!important;
+    pointer-events: none!important;
 }
 
 /* 3. 封殺破壞美感的黃色底色與原文提示氣泡 */
-.goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
+.goog-text-highlight { background-color: transparent!important;  }
 
 /* 4. 終極防護：阻止 Google 強制把網頁往下推的潛規則 */
-body { top: 0px !important; position: static !important; }
-html { top: 0px !important; position: static !important; }
+body { top: 0px!important; position: static!important; }
+html { top: 0px!important; position: static!important; }
 
 #empath-lang-btn:hover {
     color: rgba(201, 168, 76, 1);
-    text-shadow: 0 0 10px rgba(201, 168, 76, 0.5);
+
 }
 @media(max-width: 768px) {
     #empath-lang-btn { top: 20px; left: 20px; font-size: 12px; }
 }
 /* 🌙 1. 時刻感知：深夜模式 (00:00 - 04:00) */
 body.night-mode {
-    --bg: #020305 !important;
-    --bg2: #05070a !important;
+    --bg: #020305;
+    --bg2: #05070a;
 }
  /* 深夜的字更暗 */
 
 /* 🌅 1. 時刻感知：破曉晨光 (05:00 - 08:00) */
 body.dawn-mode {
-    --bg: #14161a !important;
-    --bg2: #1e1b18 !important;
+    --bg: #14161a;
+    --bg2: #1e1b18;
 }
 
 /* 🎂 3. 週年紀念日專屬特效 */
-
-
 
 /* 🌍 魔法六：全站情緒脈衝與集體靜默 */
 
 /* 1. 情緒脈衝的耀眼金光 */
 #global-pulse-overlay {
     position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-    background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 80%);
+    background: transparent;
     z-index: 9999999; pointer-events: none; opacity: 0; transition: opacity 2s ease-in-out;
     mix-blend-mode: screen; display: flex; align-items: center; justify-content: center;
 }
 .pulse-text {
-    font-family: 'Noto Serif TC', serif; color: var(--gold); font-size: 24px; letter-spacing: 4px;
-    text-shadow: 0 0 25px rgba(201,168,76,1); opacity: 0; transform: translateY(20px);
-    transition: all 2s ease; text-align: center; line-height: 2; font-weight: bold;
+    font-family: 'Noto Serif TC', serif; color: var(--gold); font-size: 24px; letter-spacing: .02em;
+     opacity: 0; transform: translateY(20px);
+    transition: all 2s ease; text-align: left; line-height: 2; font-weight: bold;
 }
 
 /* 2. 集體靜默的深海結界 */
 #silence-overlay {
     position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-    background: rgba(2, 4, 8, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    background: rgba(2, 4, 8, 0.95);
     z-index: 9999999; display: flex; align-items: center; justify-content: center; flex-direction: column;
     opacity: 0; pointer-events: none; transition: opacity 3s ease;
 }
 #silence-overlay.active { opacity: 1; pointer-events: auto; }
 .silence-text {
-    font-family: 'Noto Serif TC', serif; color: var(--dawn); font-size: 16px; letter-spacing: 5px;
-    text-shadow: 0 0 15px rgba(255,255,255,0.3); text-align: center; line-height: 2.5;
-    animation: breathe-text-anim 6s ease-in-out infinite;
+    font-family: 'Noto Serif TC', serif; color: var(--dawn); font-size: 16px; letter-spacing: .02em;
+     text-align: left; line-height: 2.5;
+    animation: none;
 }
 .silence-timer {
-    margin-top: 32px; font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--muted);
-    letter-spacing: 4px;
+    margin-top: 32px; font-family: 'Noto Serif TC', serif; font-size: 32px; color: var(--muted);
+    letter-spacing: .02em;
 }
 
 /* 📏 魔法八：全站 8px 網格系統對齊與極簡化覆寫 */
@@ -200,15 +196,15 @@ body.dawn-mode {
 /* 強制覆寫手機版舊有的方塊輸入框，保持底線極簡美學 */
 @media(max-width: 768px) {
     .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-        background: transparent !important;
-        border: none !important;
-        border-bottom: 1px solid rgba(255,255,255,0.35) !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid rgba(255,255,255,0.35);
+
+        border-radius: 0;
     }
     .input-area:focus:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-        border-bottom-color: var(--gold) !important;
-        background: rgba(255,255,255,0.02) !important;
+        border-bottom-color: var(--gold);
+        background: rgba(255,255,255,0.02);
     }
 }
 /* 統一按鈕與區塊的 Padding 為 8 的倍數 (8, 16, 24, 32, 48) */
@@ -216,7 +212,6 @@ body.dawn-mode {
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .action-btn:not(:where(.reading-surface, .reading-surface *)) { padding: 16px 32px; }
 .ob-btn { padding: 16px 24px; }
-
 
 /* 讓靈魂鑰匙的輸入框也跟著一起極簡化 */
 
@@ -230,24 +225,24 @@ body.dawn-mode {
 /* ♿ 系統層級減少動態效果與鍵盤對焦 */
 @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+        animation-duration: 0.01ms!important;
+        animation-iteration-count: 1!important;
+        transition-duration: 0.01ms!important;
+        scroll-behavior: auto!important;
     }
 }
 
 /* v20.1 · trust, accessibility and explicit consent */
 .sr-only {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
+  position: absolute!important;
+  width: 1px!important;
+  height: 1px!important;
+  padding: 0!important;
+  margin: -1px!important;
+  overflow: hidden!important;
+  clip: rect(0, 0, 0, 0)!important;
+  white-space: nowrap!important;
+  border: 0!important;
 }
 
 .crisis-region-field {
@@ -255,8 +250,8 @@ body.dawn-mode {
   gap: 8px;
   margin: 20px 0 4px;
   color: rgba(232,230,225,.78);
-  font: 12px/1.6 'Noto Sans TC', sans-serif;
-  letter-spacing: 1px;
+  font: 12px/1.6 'Noto Serif TC', serif;
+  letter-spacing: .02em;
   text-align: left;
 }
 
@@ -264,7 +259,7 @@ body.dawn-mode {
   width: 100%;
   min-height: 44px;
   border: 1px solid rgba(201,168,76,.45);
-  border-radius: 6px;
+  border-radius: 2px;
   padding: 10px 12px;
   color: var(--white);
   background: #0b1623;
@@ -275,17 +270,17 @@ body.dawn-mode {
   margin: 22px 0 6px;
   padding: 16px;
   border: 1px solid rgba(201,168,76,.22);
-  border-radius: 6px;
+  border-radius: 2px;
   background: rgba(201,168,76,.035);
-  text-align: center;
+  text-align: left;
 }
 
 .analytics-consent-controls p {
   margin: 0 0 12px;
   color: rgba(232,230,225,.76);
-  font: 12px/1.7 'Noto Sans TC', sans-serif;
+  font: 12px/1.7 'Noto Serif TC', serif;
 }
 
 body.hsp-mode :where(.room-desc, .e-mode-hint, .daily-local-note, .cosmic-presence, .h-event, footer):not(:where(.home-surface, .home-surface *)) {
-  color: rgba(232,230,225,.78) !important;
+  color: rgba(232,230,225,.78)!important;
 }

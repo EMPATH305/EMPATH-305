@@ -1,211 +1,184 @@
 /* ===== EMPATH CONCEPTUAL EXPERIENCE · LEVEL 3 ===== */
 
 /* 1 — 「放下」的首次進場 */
-html.empath-entry-pending body { overflow:hidden !important; }
+html.empath-entry-pending body { overflow: hidden; }
 html.empath-entry-pending body > *:not(.empath-entry-overlay) {
-    visibility:hidden !important;
+    visibility: hidden;
 }
 .empath-entry-overlay {
-    position:fixed !important;
-    inset:0 !important;
-    z-index:10000020 !important;
-    display:grid !important;
-    place-items:center !important;
-    overflow:hidden !important;
-    visibility:visible !important;
-    background:#000 !important;
-    color:#E8E6E1 !important;
-    opacity:1;
-    transition:opacity 800ms cubic-bezier(.23,1,.32,1) !important;
+    position: fixed;
+    inset: 0;
+    z-index: 10000020;
+    display: grid!important;
+    place-items: center;
+    overflow: hidden;
+    visibility: visible;
+    background: #000;
+    color: #E8E6E1;
+    opacity: 1;
+    transition: opacity 800ms cubic-bezier(.23,1,.32,1);
 }
 .empath-entry-overlay.is-finished {
-    opacity:0;
-    pointer-events:none !important;
+    opacity: 0;
+    pointer-events: none;
 }
 .empath-entry-question {
-    max-width:min(1200px,88vw) !important;
-    padding:0 24px !important;
-    text-align:center !important;
-    font-family:'Cormorant Garamond','Noto Serif TC',serif !important;
-    font-size:clamp(38px,6.2vw,92px) !important;
-    font-weight:400 !important;
-    line-height:1.35 !important;
-    letter-spacing:clamp(4px,.58vw,8px) !important;
-    color:#E8E6E1 !important;
-    text-wrap:balance !important;
+    max-width: min(1200px,88vw);
+    padding: 0 24px;
+    text-align: left;
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(38px,6.2vw,92px);
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: .02em;
+    color: #E8E6E1;
+    text-wrap: balance;
 }
 .empath-entry-char {
-    display:inline-block !important;
-    opacity:0;
-    filter:blur(8px);
-    transform:translate3d(0,30px,0);
-    transition:
-      opacity 900ms cubic-bezier(.23,1,.32,1),
+    display: inline-block!important;
+    opacity: 0;
+    filter: none;
+    transform: translate3d(0,30px,0);
+    transition: opacity 900ms cubic-bezier(.23,1,.32,1),
       transform 1100ms cubic-bezier(.23,1,.32,1),
-      filter 1000ms ease !important;
-    transition-delay:calc(var(--entry-char-index) * 32ms) !important;
-    will-change:opacity,transform,filter !important;
+      filter 1000ms ease;
+    transition-delay: calc(var(--entry-char-index) * 32ms);
+    will-change: opacity,transform,filter;
 }
 .empath-entry-overlay.is-visible .empath-entry-char {
-    opacity:1;
-    filter:blur(0);
-    transform:translate3d(0,0,0);
+    opacity: 1;
+    filter: none;
+    transform: translate3d(0,0,0);
 }
 .empath-entry-overlay.is-dispersing .empath-entry-char {
-    opacity:0;
-    filter:blur(7px);
-    transform:translate3d(var(--entry-drift-x),calc(-34px - var(--entry-drift-y)),0) rotate(var(--entry-rotate));
-    transition-duration:850ms !important;
-    transition-delay:calc(var(--entry-char-index) * 24ms) !important;
+    opacity: 0;
+    filter: none;
+    transform: translate3d(var(--entry-drift-x),calc(-34px - var(--entry-drift-y)),0) rotate(var(--entry-rotate));
+    transition-duration: 850ms;
+    transition-delay: calc(var(--entry-char-index) * 24ms);
 }
 .empath-entry-skip {
-    position:absolute !important;
-    right:clamp(20px,4vw,64px) !important;
-    bottom:clamp(24px,5vh,56px) !important;
-    border:0 !important;
-    border-bottom:1px solid rgba(232,230,225,.28) !important;
-    border-radius:0 !important;
-    padding:8px 2px !important;
-    background:transparent !important;
-    color:rgba(232,230,225,.55) !important;
-    font-family:'Noto Sans TC',sans-serif !important;
-    font-size:11px !important;
-    letter-spacing:4px !important;
-    cursor:pointer !important;
-    transition:color 400ms ease,border-color 400ms ease !important;
+    position: absolute;
+    right: clamp(20px,4vw,64px);
+    bottom: clamp(24px,5vh,56px);
+    border: 0;
+    border-bottom: 1px solid rgba(232,230,225,.28);
+    border-radius: 0;
+    padding: 8px 2px;
+    background: transparent;
+    color: rgba(232,230,225,.55);
+    font-family: 'Noto Serif TC', serif;
+    font-size: 11px;
+    letter-spacing: .02em;
+    cursor: pointer;
+    transition: color 400ms ease,border-color 400ms ease;
 }
 .empath-entry-skip:hover {
-    color:#E8E6E1 !important;
-    border-color:rgba(232,230,225,.8) !important;
+    color: #E8E6E1;
+    border-color: rgba(232,230,225,.8);
 }
 
 @keyframes empathWorldUnfold {
-    from { opacity:0; filter:blur(12px); transform:translate3d(0,34px,0) scale(.985); }
-    to { opacity:1; filter:blur(0); transform:translate3d(0,0,0) scale(1); }
+    from { opacity: 0; filter: none; transform: translate3d(0,34px,0) scale(.985); }
+    to { opacity: 1; filter: none; transform: translate3d(0,0,0) scale(1); }
 }
 
 /* 2 — Hero 活粒子場 */
 
 /* 3 — 六個房間的專屬進入儀式 */
 .empath-room-ritual {
-    --ritual-color:#C9A84C;
-    position:fixed !important;
-    inset:0 !important;
-    z-index:10000010 !important;
-    display:grid !important;
-    place-items:center !important;
-    pointer-events:none !important;
-    opacity:0;
-    visibility:hidden !important;
-    overflow:hidden !important;
-    background:
-      radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--ritual-color) 10%,transparent),transparent 48%),
-      #050a10 !important;
-    transition:opacity 420ms cubic-bezier(.23,1,.32,1),
-               visibility 0s linear 420ms !important;
+    --ritual-color: #C9A84C;
+    position: fixed;
+    inset: 0;
+    z-index: 10000010;
+    display: grid!important;
+    place-items: center;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    background: #0D1B2A;
+    transition: opacity 420ms cubic-bezier(.23,1,.32,1),
+               visibility 0s linear 420ms;
 }
 .empath-room-ritual.is-active {
-    opacity:1;
-    visibility:visible !important;
-    transition:opacity 260ms cubic-bezier(.23,1,.32,1),
-               visibility 0s linear 0s !important;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 260ms cubic-bezier(.23,1,.32,1),
+               visibility 0s linear 0s;
 }
 .empath-room-ritual.is-releasing {
-    opacity:0;
-    transition-duration:650ms !important;
+    opacity: 0;
+    transition-duration: 650ms;
 }
 .empath-room-ritual-line {
-    max-width:min(900px,84vw) !important;
-    padding:0 24px !important;
-    text-align:center !important;
-    font-family:'Cormorant Garamond','Noto Serif TC',serif !important;
-    font-size:clamp(30px,4.5vw,68px) !important;
-    font-weight:400 !important;
-    line-height:1.55 !important;
-    letter-spacing:clamp(3px,.48vw,7px) !important;
-    color:#E8E6E1 !important;
+    max-width: min(900px,84vw);
+    padding: 0 24px;
+    text-align: left;
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(30px,4.5vw,68px);
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: .02em;
+    color: #E8E6E1;
 }
 .empath-ritual-char {
-    display:inline-block !important;
-    opacity:0;
-    filter:blur(5px);
-    transform:translate3d(0,22px,0);
-    transition:
-      opacity 650ms cubic-bezier(.23,1,.32,1),
+    display: inline-block!important;
+    opacity: 0;
+    filter: none;
+    transform: translate3d(0,22px,0);
+    transition: opacity 650ms cubic-bezier(.23,1,.32,1),
       transform 800ms cubic-bezier(.23,1,.32,1),
-      filter 700ms ease !important;
-    transition-delay:calc(var(--ritual-index) * 28ms) !important;
+      filter 700ms ease;
+    transition-delay: calc(var(--ritual-index) * 28ms);
 }
 .empath-room-ritual.is-speaking .empath-ritual-char {
-    opacity:1;
-    filter:blur(0);
-    transform:translate3d(0,0,0);
+    opacity: 1;
+    filter: none;
+    transform: translate3d(0,0,0);
 }
 .empath-room-ritual.is-dispersing .empath-ritual-char {
-    opacity:0;
-    filter:blur(6px);
-    transform:translate3d(var(--ritual-drift),-32px,0);
-    transition-duration:620ms !important;
-    transition-delay:calc(var(--ritual-index) * 18ms) !important;
+    opacity: 0;
+    filter: none;
+    transform: translate3d(var(--ritual-drift),-32px,0);
+    transition-duration: 620ms;
+    transition-delay: calc(var(--ritual-index) * 18ms);
 }
 
 body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
-    animation:empathRoomArrive 1100ms cubic-bezier(.23,1,.32,1) both !important;
+    animation: empathRoomArrive 1100ms cubic-bezier(.23,1,.32,1) both;
 }
 @keyframes empathRoomArrive {
-    from { opacity:0; filter:blur(8px); transform:translate3d(0,24px,0); }
-    to { opacity:1; filter:blur(0); transform:translate3d(0,0,0); }
+    from { opacity: 0; filter: none; transform: translate3d(0,24px,0); }
+    to { opacity: 1; filter: none; transform: translate3d(0,0,0); }
 }
 
 @media (max-width:768px) {
-    .empath-entry-question { font-size:clamp(34px,10vw,58px) !important; letter-spacing:4px !important; }
+    .empath-entry-question { font-size: clamp(34px,10vw,58px); letter-spacing: .02em; }
 
-    .empath-room-ritual-line { font-size:clamp(28px,8vw,46px) !important; }
+    .empath-room-ritual-line { font-size: clamp(28px,8vw,46px); }
 }
 @media (prefers-reduced-motion:reduce) {
     .empath-entry-char,.empath-ritual-char {
-        filter:none !important;
-        transform:none !important;
-        transition:opacity 250ms ease !important;
-        transition-delay:0ms !important;
+        filter: none!important;
+        transform: none!important;
+        transition: opacity 250ms ease!important;
+        transition-delay: 0ms!important;
     }
 
-    body.empath-room-arrived .room:target > * { animation:none !important; }
+    body.empath-room-arrived .room:target > * { animation: none!important; }
 }
 
 /* ===== CURSOR TEMPO + GLOBAL SOUL COUNTER ALIGNMENT ===== */
 
 /* ===== KINTSUGI SHARD BALANCED GRID · 2026-08-15 ===== */
 
-
-
-
-
-
-
-
-
-
-
-
 /* ===== EDITORIAL CONTENT RHYTHM · 2026-08-15 ===== */
 /* 首頁：保留電影式第一幕，將六房間整理成緊湊章節 */
 
 /* P：分批顯示，避免一次把整面牆展開 */
 
-
-
-
-
-
-
-
-
-
-
 /* H：先呈現「回家」，完整數據改成第二層 */
-
-
 
 /* ===== CURSOR DRIFT + SOUL LABEL REPAIR · 2026-08-15 ===== */
 
@@ -215,112 +188,78 @@ body.empath-room-arrived .room:target > *:not(.lux-room-boundary) {
 
 /* E — an anonymous correspondence archive */
 
-#room-e .e-compose-panel>.crisis-support{margin-top:42px!important}
+#room-e .e-compose-panel>.crisis-support{margin-top: 42px;}
 
 /* M — the sky is the interface */
 
 /* P — a balanced wall of fragments */
 
-
-
-
-
-
-
-
-
-
-
-
 /* A — writing directly into a field of passing sand */
 
-#room-a #sand-canvas{opacity:.72!important;mix-blend-mode:screen!important}
+#room-a #sand-canvas{opacity: .72;mix-blend-mode: screen;}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-#room-a .a-warning-mask {max-width:none!important;width:100%!important}
-#room-a .a-warning-mask{padding:64px!important;background:rgba(4,11,13,.62)!important;border:1px solid rgba(122,158,159,.16)!important;border-radius:0!important;box-shadow:none!important}
-#room-a .crisis-support{grid-column:1/13!important;grid-row:10!important;margin-top:72px!important}
+#room-a .a-warning-mask {max-width: none;width: 100%;}
+#room-a .a-warning-mask{padding: 64px;background: rgba(4,11,13,.62);border: 1px solid rgba(122,158,159,.16);border-radius: 0;}
+#room-a .crisis-support{grid-column: 1/13;grid-row: 10;margin-top: 72px;}
 /* T — a two-way threshold: send on the left, receive on the right */
 /* H — the final chapter, not another dashboard */
 
-
-
-
-
-
-
-
-
 /* ===== EMPATH MOTION DIRECTION · 靜止是預設，動態是例外 ===== */
-.aw-site-noise {animation:none!important}
+.aw-site-noise {animation: none;}
 .room .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .scroll-hint,
 .behance-float,
 .presence-spark.show,
-.lux-input-spark::after {animation-play-state:paused!important}
+.lux-input-spark::after {animation-play-state: paused;}
 body.empath-motion-idle #room-e .room-letter,
-body.empath-motion-idle #room-p .room-letter {animation-play-state:running!important}
+body.empath-motion-idle #room-p .room-letter {animation-play-state: running;}
 
-.lux-input-host.has-input-energy .lux-input-spark::after{left:calc(100% - 5px)!important;opacity:.72!important;transform:none!important}
-.empath-contrast-flash{position:fixed!important;inset:0!important;z-index:9999999!important;pointer-events:none!important;opacity:0!important;background:rgba(232,230,225,.115)!important;mix-blend-mode:screen!important}
-.empath-contrast-flash.is-active{animation:empathContrastFlash 300ms cubic-bezier(.22,.61,.36,1) both!important}
-@keyframes empathContrastFlash{0%{opacity:0}28%{opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.empath-contrast-flash{display:none!important}}
+.lux-input-host.has-input-energy .lux-input-spark::after{left: calc(100% - 5px);opacity: .72;transform: none;}
+.empath-contrast-flash{position: fixed;inset: 0;z-index: 9999999;pointer-events: none;opacity: 0;background: rgba(232,230,225,.115);mix-blend-mode: screen;}
+.empath-contrast-flash.is-active{animation: empathContrastFlash 300ms cubic-bezier(.22,.61,.36,1) both;}
+@keyframes empathContrastFlash{0%{opacity: 0;}28%{opacity: 1;}100%{opacity: 0;}}
+@media(prefers-reduced-motion:reduce){.empath-contrast-flash{display: none!important;}}
 
 /* ===== EMPATH SESSION NARRATIVE · 一段真正可見的旅程 ===== */
 
 #room-h .h-session-echo{
-  position:absolute!important;left:50%!important;top:23%!important;width:min(92vw,1120px)!important;
-  transform:translateX(-50%)!important;pointer-events:none!important;overflow:hidden!important;
-  color:rgba(242,232,217,.025)!important;font:italic clamp(72px,13vw,190px)/.88 'Noto Serif TC',serif!important;
-  letter-spacing:.08em!important;white-space:nowrap!important;text-align:center!important;
-  filter:blur(.35px)!important;z-index:0!important;
+  position: absolute;left: 50%;top: 23%;width: min(92vw,1120px);
+  transform: translateX(-50%);pointer-events: none;overflow: hidden;
+  color: rgba(242,232,217,.025);font: italic clamp(72px,13vw,190px)/.88 'Noto Serif TC', serif;
+  letter-spacing: .02em;white-space: nowrap;text-align: left;
+  filter: none;z-index: 0;
 }
-
-
 
 .data-state:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-  width:100%!important;min-height:112px!important;display:flex!important;flex-direction:column!important;
-  align-items:center!important;justify-content:center!important;gap:16px!important;padding:24px!important;
-  color:rgba(232,230,225,.38)!important;font:400 12px/2 'Noto Serif TC',serif!important;
-  letter-spacing:.12em!important;text-align:center!important;border-top:1px solid rgba(232,230,225,.06)!important;
+  width: 100%;min-height: 112px;display: flex!important;flex-direction: column;
+  align-items: center;justify-content: center;gap: 16px;padding: 24px;
+  color: rgba(232,230,225,.38);font: 400 12px/2 'Noto Serif TC', serif;
+  letter-spacing: .02em;text-align: left;border-top: 1px solid rgba(232,230,225,.06);
 }
-.data-state[hidden]:not(:where(.reading-room, .reading-surface, .reading-surface *)) {display:none!important}
-.data-state:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {content:'✦';font:14px/1 'Cormorant Garamond',serif;color:rgba(201,168,76,.42)}
-.data-state[data-status="loading"]:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {animation:dataStateBreath 2.8s ease-in-out infinite}
-.data-state[data-status="error"]:not(:where(.reading-room, .reading-surface, .reading-surface *)) {color:rgba(232,230,225,.58)!important}
-.data-state[data-status="error"]:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {content:'—';color:rgba(201,168,76,.58)}
-.embedded-browser-help:not(:where(.reading-surface, .reading-surface *)){display:block!important;max-width:560px!important;color:rgba(232,230,225,.72)!important;font:400 12px/1.9 'Noto Sans TC',sans-serif!important;letter-spacing:.04em!important}
+.data-state[hidden]:not(:where(.reading-room, .reading-surface, .reading-surface *)) {display: none!important;}
+.data-state:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {content: "";font: 14px/1 'Noto Serif TC', serif;color: rgba(201,168,76,.42);}
+.data-state[data-status="loading"]:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {animation: none;}
+.data-state[data-status="error"]:not(:where(.reading-room, .reading-surface, .reading-surface *)) {color: rgba(232,230,225,.58);}
+.data-state[data-status="error"]:not(:where(.reading-room, .reading-surface, .reading-surface *))::before {content: "—";color: rgba(201,168,76,.58);}
+.embedded-browser-help:not(:where(.reading-surface, .reading-surface *)){display: block!important;max-width: 560px;color: rgba(232,230,225,.72);font: 400 12px/1.9 'Noto Serif TC', serif;letter-spacing: .02em;}
 .data-state-retry:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-  min-height:44px!important;padding:0 18px!important;border:1px solid rgba(201,168,76,.28)!important;
-  border-radius:2px!important;background:transparent!important;color:rgba(232,230,225,.68)!important;
-  font:500 10px/1 'Noto Sans TC',sans-serif!important;letter-spacing:.22em!important;cursor:pointer!important;
-  transition:border-color .45s ease,color .45s ease,background .45s ease!important;
+  min-height: 44px;padding: 0 18px;border: 1px solid rgba(201,168,76,.28);
+  border-radius: 2px;background: transparent;color: rgba(232,230,225,.68);
+  font: 500 10px/1 'Noto Serif TC', serif;letter-spacing: .02em;cursor: pointer;
+  transition: border-color .45s ease,color .45s ease,background .45s ease;
 }
 .data-state-retry:hover:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.data-state-retry:focus-visible:not(:where(.reading-room, .reading-surface, .reading-surface *)) {border-color:rgba(201,168,76,.58)!important;color:#fff!important;background:rgba(201,168,76,.06)!important}
+.data-state-retry:focus-visible:not(:where(.reading-room, .reading-surface, .reading-surface *)) {border-color: rgba(201,168,76,.58);color: #fff;background: rgba(201,168,76,.06);}
 
-@keyframes dataStateBreath{0%,100%{opacity:.28;transform:scale(.82)}50%{opacity:.85;transform:scale(1.08)}}
+@keyframes dataStateBreath{0%,100%{opacity: .28;transform: scale(.82);}50%{opacity: .85;transform: scale(1.08);}}
 @media(max-width:680px){
-  .data-state:not(:where(.reading-room, .reading-surface, .reading-surface *)) {min-height:96px!important;padding:24px 16px!important;letter-spacing:.08em!important}
+  .data-state:not(:where(.reading-room, .reading-surface, .reading-surface *)) {min-height: 96px;padding: 24px 16px;letter-spacing: .02em;}
 
 }
-@media(prefers-reduced-motion:reduce){.data-state[data-status="loading"]::before{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.data-state[data-status="loading"]::before{animation: none!important;}}
 
 @media(max-width:680px){
 
-  #room-h .h-session-echo{top:19%!important;font-size:26vw!important}
+  #room-h .h-session-echo{top: 19%;font-size: 26vw;}
 
 }

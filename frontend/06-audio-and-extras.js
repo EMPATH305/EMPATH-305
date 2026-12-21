@@ -17,9 +17,9 @@ window.toggleAudio = function() {
         masterGain.gain.setValueAtTime(0, now);
         masterGain.gain.linearRampToValueAtTime(1, now + 2);
         
-        btn.innerHTML = `🔊<span class="audio-text">${t(' 聲音', ' Audio', ' 音声', ' Audio', ' Audio', ' Audio', ' 声音')}</span>`;
+        btn.innerHTML = `<span class="audio-text">${t(' 聲音', ' Audio', ' 音声', ' Audio', ' Audio', ' Audio', ' 声音')}</span>`;
         btn.classList.add('active');
-        window.showToast(t('🔊 療癒聲景已開啟', '🔊 Soundscape On', '🔊 環境音オン', '🔊 Sonido Activado', '🔊 Son Activé', '🔊 Ton An', '🔊 环境声景已开启'));
+        window.showToast(t('療癒聲景已開啟', 'Soundscape On', '環境音オン', 'Sonido Activado', 'Son Activé', 'Ton An', '环境声景已开启'));
     } else {
         // 聲音漸出 (Fade-out)：花 2 秒鐘像沉入海底般消失
         masterGain.gain.cancelScheduledValues(now);
@@ -28,9 +28,9 @@ window.toggleAudio = function() {
         
         setTimeout(() => { if(!isAudioEnabled) audioCtx.suspend(); }, 2100);
         
-        btn.innerHTML = `🔇<span class="audio-text">${t(' 聲音', ' Audio', ' 音声', ' Audio', ' Audio', ' Audio', ' 声音')}</span>`;
+        btn.innerHTML = `<span class="audio-text">${t(' 聲音', ' Audio', ' 音声', ' Audio', ' Audio', ' Audio', ' 声音')}</span>`;
         btn.classList.remove('active');
-        window.showToast(t('🔇 聲音已緩緩關閉', '🔇 Audio Faded Out', '🔇 音声オフ', '🔇 Sonido Desactivado', '🔇 Son Désactivé', '🔇 Ton Aus', '🔇 声音已关闭'));
+        window.showToast(t('聲音已緩緩關閉', 'Audio Faded Out', '音声オフ', 'Sonido Desactivado', 'Son Désactivé', 'Ton Aus', '声音已关闭'));
     }
 }
 

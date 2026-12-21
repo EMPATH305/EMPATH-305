@@ -293,7 +293,7 @@ function updateDynamicTexts() {
   const toggleBtn = document.getElementById('timeline-toggle-btn');
   if(toggleBtn) { const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true'; toggleBtn.innerHTML = isExpanded ? t('收起旅程 ↑', 'Collapse ↑', '折りたたむ ↑', 'Ocultar ↑', 'Réduire ↑', 'Einklappen ↑', '收起旅程 ↑') : t('展開完整旅程 ↓', 'Show Full Journey ↓', 'すべての旅を見る ↓', 'Ver Viaje Completo ↓', 'Voir le parcours complet ↓', 'Gesamte Reise anzeigen ↓', '展开完整旅程 ↓'); }
   const quotesBtn = document.getElementById('hero-quotes-toggle');
-  if(quotesBtn) { const isExpandedQuotes = document.getElementById('hero-quotes').classList.contains('show-quotes'); quotesBtn.innerHTML = isExpandedQuotes ? t('📖 收起理念 ↑', '📖 Collapse ↑', '📖 閉じる ↑', '📖 Ocultar ↑', '📖 Réduire ↑', '📖 Einklappen ↑', '📖 收起理念 ↑') : t('📖 閱讀設計理念 ↓', '📖 Read Philosophy ↓', '📖 コンセプトを読む ↓', '📖 Leer Filosofía ↓', '📖 Lire la philosophie ↓', '📖 Philosophie lesen ↓', '📖 阅读设计理念 ↓'); }
+  if(quotesBtn) { const isExpandedQuotes = document.getElementById('hero-quotes').classList.contains('show-quotes'); quotesBtn.innerHTML = isExpandedQuotes ? t('收起理念 ↑', 'Collapse ↑', '閉じる ↑', 'Ocultar ↑', 'Réduire ↑', 'Einklappen ↑', '收起理念 ↑') : t('閱讀設計理念 ↓', 'Read Philosophy ↓', 'コンセプトを読む ↓', 'Leer Filosofía ↓', 'Lire la philosophie ↓', 'Philosophie lesen ↓', '阅读设计理念 ↓'); }
 }
 
 function formatTimeLeft(secs){
@@ -346,7 +346,7 @@ window.toggleTimeline = function() {
     ? t('收起旅程 ↑', 'Collapse ↑', '折りたたむ ↑', 'Ocultar ↑', 'Réduire ↑', 'Einklappen ↑', '收起旅程 ↑')
     : t('展開完整旅程 ↓', 'Show Full Journey ↓', 'すべての旅を見る ↓', 'Ver Viaje Completo ↓', 'Voir le parcours complet ↓', 'Gesamte Reise anzeigen ↓', '展开完整旅程 ↓');
 }
-window.toggleHeroQuotes = function() { const el = document.getElementById('hero-quotes'); const btn = document.getElementById('hero-quotes-toggle'); el.classList.toggle('show-quotes'); if(el.classList.contains('show-quotes')){ btn.innerHTML = t('📖 收起理念 ↑', '📖 Collapse ↑', '📖 閉じる ↑', '📖 Ocultar ↑', '📖 Réduire ↑', '📖 Einklappen ↑', '📖 收起理念 ↑'); } else { btn.innerHTML = t('📖 閱讀設計理念 ↓', '📖 Read Philosophy ↓', '📖 コンセプトを読む ↓', '📖 Leer Filosofía ↓', '📖 Lire la philosophie ↓', '📖 Philosophie lesen ↓', '📖 阅读设计理念 ↓'); } }
+window.toggleHeroQuotes = function() { const el = document.getElementById('hero-quotes'); const btn = document.getElementById('hero-quotes-toggle'); el.classList.toggle('show-quotes'); if(el.classList.contains('show-quotes')){ btn.innerHTML = t('收起理念 ↑', 'Collapse ↑', '閉じる ↑', 'Ocultar ↑', 'Réduire ↑', 'Einklappen ↑', '收起理念 ↑'); } else { btn.innerHTML = t('閱讀設計理念 ↓', 'Read Philosophy ↓', 'コンセプトを読む ↓', 'Leer Filosofía ↓', 'Lire la philosophie ↓', 'Philosophie lesen ↓', '阅读设计理念 ↓'); } }
 
 window.addEventListener('scroll', () => { const btt = document.getElementById('btt-btn'); if(window.scrollY > 500) { btt.style.display = 'flex'; } else { btt.style.display = 'none'; } });
 

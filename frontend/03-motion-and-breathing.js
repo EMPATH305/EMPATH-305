@@ -92,7 +92,7 @@ function animateGlow(timestamp) {
 let originalTitle = document.title;
 document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
-        document.title = t('🕯️ 宇宙會為你留一盞燈...', '🕯️ A light remains for you...', '🕯️ 宇宙はあなたのために灯りを残します...', '🕯️ Una luz permanece para ti...', '🕯️ Une lumière reste pour vous...', '🕯️ Ein Licht bleibt für dich...', '🕯️ 宇宙会为你留一盏灯...');
+        document.title = t('宇宙會為你留一盞燈...', 'A light remains for you...', '宇宙はあなたのために灯りを残します...', 'Una luz permanece para ti...', 'Une lumière reste pour vous...', 'Ein Licht bleibt für dich...', '宇宙会为你留一盏灯...');
     } else {
         document.title = 'EMPATH — ' + t('歡迎回家', 'Welcome Home', 'おかえりなさい', 'Bienvenido a Casa', 'Bienvenue à la Maison', 'Willkommen Zuhause', '欢迎回家');
         setTimeout(() => { document.title = originalTitle; }, 3500); // 3.5秒後變回原標題

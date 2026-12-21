@@ -232,25 +232,25 @@ function updateSoulWeather() {
         body.classList.add('weather-release');
         if (badgeDot) badgeDot.style.background = 'var(--e)';
         setWeatherMsg(
-            '🌧️ 現正氣象：深海靜雨 — 正在為這個世界接住破碎與重量',
-            '🌧️ Soul Weather: Deep Ocean Rain — Holding weight for the world',
-            '🌧️ 魂の気象：深海の静かな雨 — 世界の重みを受け止めています',
-            '🌧️ Clima del Alma: Lluvia Profunda — Sosteniendo el peso del mundo',
-            '🌧️ Météo de l\'Âme : Pluie Profonde — Gardant le poids du monde',
-            '🌧️ Seelenwetter: Tiefseeregen — Das Gewicht der Welt haltend',
-            '🌧️ 現正气象：深海静雨 — 正在为这个世界接住破碎与重量'
+            '現正氣象：深海靜雨 — 正在為這個世界接住破碎與重量',
+            'Soul Weather: Deep Ocean Rain — Holding weight for the world',
+            '魂の気象：深海の静かな雨 — 世界の重みを受け止めています',
+            'Clima del Alma: Lluvia Profunda — Sosteniendo el peso del mundo',
+            'Météo de l\'Âme : Pluie Profonde — Gardant le poids du monde',
+            'Seelenwetter: Tiefseeregen — Das Gewicht der Welt haltend',
+            '現正气象：深海静雨 — 正在为这个世界接住破碎与重量'
         );
     } else {
         body.classList.add('weather-cosmic');
         if (badgeDot) badgeDot.style.background = 'var(--m)';
         setWeatherMsg(
-            '🌌 現正氣象：夜空微光 — 無數思念正在漫長的夜裡閃爍',
-            '🌌 Soul Weather: Cosmic Starlight — Memories shimmering in the night',
-            '🌌 魂の気象：夜空の微光 — 多くの思いが夜に輝いています',
-            '🌌 Clima del Alma: Luz Cósmica — Recuerdos resplandeciendo en la noche',
-            '🌌 Météo de l\'Âme : Lumière Cosmique — Des souvenirs scintillant dans la nuit',
-            '🌌 Seelenwetter: Kosmisches Sternenlicht — Erinnerungen schimmern in der Nacht',
-            '🌌 現正气象：夜空微光 — 无数思念正在漫长的夜里闪烁'
+            '現正氣象：夜空微光 — 無數思念正在漫長的夜裡閃爍',
+            'Soul Weather: Cosmic Starlight — Memories shimmering in the night',
+            '魂の気象：夜空の微光 — 多くの思いが夜に輝いています',
+            'Clima del Alma: Luz Cósmica — Recuerdos resplandeciendo en la noche',
+            'Météo de l\'Âme : Lumière Cosmique — Des souvenirs scintillant dans la nuit',
+            'Seelenwetter: Kosmisches Sternenlicht — Erinnerungen schimmern in der Nacht',
+            '現正气象：夜空微光 — 无数思念正在漫长的夜里闪烁'
         );
     }
 }
