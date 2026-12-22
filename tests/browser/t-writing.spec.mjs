@@ -35,6 +35,11 @@ for (const width of [375, 1440]) {
     await expect(page.locator('.echo-heart')).toHaveText('脈');
     await expect(page.locator('.echo-heart')).toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator('.echo-heart')).toHaveCSS('animation-name', 'none');
+    const pulse = () => page.locator('.echo-pulse-ring').evaluate(el => {
+      const style = getComputedStyle(el, '::after');
+      return { name: style.animationName, iterations: style.animationIterationCount, height: style.height };
+    });
+    expect(await pulse()).toEqual({ name: 't-echo-line', iterations: '1', height: '1px' });
     await expect(page.locator('.t-writing-column [style]')).toHaveCount(0);
     expect((await page.evaluate(readingAudit)).issues).toEqual([]);
     const input = page.locator('#t-input');
@@ -77,8 +82,11 @@ for (const width of [375, 1440]) {
     await expect(notice).toContainText('3 次。');
     await expect(notice).not.toContainText('✦');
     await page.evaluate(() => window.toggleHSP());
+    expect((await pulse()).name).toBe('none');
     expect((await page.evaluate(readingAudit)).issues).toEqual([]);
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.evaluate(() => window.toggleHSP());
+    expect((await pulse()).name).toBe('none');
     expect((await page.evaluate(readingAudit)).issues).toEqual([]);
     await submit.click();
     await expect.poll(() => submissions.length).toBe(1);

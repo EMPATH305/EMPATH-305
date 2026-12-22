@@ -149,6 +149,9 @@ for (const width of [375, 1440]) {
     expect(await first.locator('.sand-msg-text').evaluate(el => el.scrollHeight <= el.clientHeight+1)).toBe(true);
     await expect(first).toHaveCSS('box-shadow', 'none'); await expect(first).toHaveCSS('backdrop-filter', 'none');
     await expect(first.locator('.sand-timer-fill')).toHaveCSS('background-image', 'none');
+    await expect(first.locator('.sand-timer-bar')).toBeHidden();
+    await expect(first.locator('.sand-time-left')).toBeVisible();
+    expect(await page.locator('#room-a').evaluate(el => getComputedStyle(el, '::before').animationName)).toBe('none');
     await expect(page.locator('.content-safety-actions.reading-surface')).toHaveCount(0);
     const report = first.locator('[data-safety-copy="report"]');
     await report.click(); await expect(page.locator('[data-report-reason]').first()).toBeFocused();

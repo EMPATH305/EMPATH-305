@@ -30,8 +30,8 @@ test('room release assets and cache use the package version', () => {
   }
 });
 
-test('E M P only retain runtime visibility inline styles', () => {
-  for (const room of ['e', 'm', 'p']) {
+test('E M P T H only retain runtime visibility inline styles', () => {
+  for (const room of ['e', 'm', 'p', 't', 'h']) {
     const html = read(`room-${room}.html`);
     const inline = [...html.matchAll(/\bstyle="([^"]*)"/g)].map(m => m[1]);
     assert.deepEqual(inline, ['display:none;', 'display:none;'], room);
