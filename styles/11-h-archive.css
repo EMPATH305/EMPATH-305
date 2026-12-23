@@ -70,14 +70,14 @@ body.weather-cosmic .weather-dot { background: var(--reading-m); }
 .h-return-memory:empty { display: none; }
 .h-events-wrapper { position: relative; }
 .h-events { display: flex; flex-direction: column; max-height: 280px; overflow: hidden; }
-.h-event { position: relative; padding: var(--reading-s3) 0 var(--reading-s3) var(--reading-s3); border-left: 1px solid var(--reading-line); font-size: var(--reading-body); line-height: 1.9; overflow-wrap: anywhere; }
-.h-event::before { content: ''; position: absolute; top: 32px; left: -3px; width: 5px; height: 5px; background: var(--reading-paper); border-radius: 999px; }
+.h-event { position: relative; min-width: 0; padding: var(--reading-s3) 0; border-top: 1px solid var(--reading-line); font-size: var(--reading-body); line-height: 1.9; overflow-wrap: anywhere; }
 .h-event-label, .h-event-origin { font-size: var(--reading-xs); color: var(--reading-muted); text-transform: lowercase; margin-bottom: var(--reading-s1); }
-.h-event.e-event .h-event-label, .h-event-origin { color: var(--reading-e); }
-.h-event.m-event .h-event-label, .h-event-origin { color: var(--reading-m); }
-.h-event.p-event .h-event-label, .h-event-origin { color: var(--reading-p); }
-.h-event.a-event .h-event-label, .h-event-origin { color: var(--reading-a); }
-.h-event.t-event .h-event-label, .h-event-origin { color: var(--reading-t); }
+.h-event.e-event .h-event-label { color: var(--reading-e); }
+.h-event.m-event .h-event-label { color: var(--reading-m); }
+.h-event.p-event .h-event-label { color: var(--reading-p); }
+.h-event.a-event .h-event-label { color: var(--reading-a); }
+.h-event.t-event .h-event-label { color: var(--reading-t); }
+.h-event-origin { color: var(--reading-h); }
 .h-event-text { color: var(--reading-paper); font-size: var(--reading-body); }
 .h-event-time { color: var(--reading-muted); font-size: var(--reading-xs); margin-top: var(--reading-s1); }
 .h-event-empty { color: var(--reading-muted); }

@@ -140,7 +140,7 @@ window.initTimeAndCosmic = function() {
         const years = now.getFullYear() - launchYear;
         // 延遲 3 秒後，在左下角跳出隱藏的極美吐司提示
         setTimeout(() => {
-            let msg = years === 0 ? '✦ EMPATH 誕生了，謝謝你成為第一批在這裡的靈魂 ✦' : `✦ EMPATH 今天 ${years} 歲了，謝謝你也在這裡 ✦`;
+            let msg = years === 0 ? 'EMPATH 誕生了，謝謝你成為第一批在這裡的靈魂' : `EMPATH 今天 ${years} 歲了，謝謝你也在這裡`;
             window.showToast(msg, 6000);
         }, 3000);
     }
@@ -154,7 +154,7 @@ window.initTimeAndCosmic = function() {
 window.submitFutureLetter = async function() {
     const text = document.getElementById('future-letter-input').value.trim();
     if(!text) {
-        window.showToast(t('請先寫下你想對未來自己說的話 ✦', 'Please write a message for your future self first ✦'));
+        window.showToast(t('請先寫下你想對未來自己說的話', 'Please write a message for your future self first'));
         return;
     }
     let key = safeLocalStorage.getItem('empath_soul_key');
@@ -167,7 +167,7 @@ window.submitFutureLetter = async function() {
     try {
         await soulActions.sealFutureLetter(key, text, unlockDate);
         document.getElementById('future-letter-input').value = '';
-        window.showToast('✉️ 信件已封存。三個月後，帶著鑰匙回來這裡。', 4000);
+        window.showToast('信件已封存。三個月後，帶著鑰匙回來這裡。', 4000);
     } catch(e) {
         console.error(e);
         window.showToast(t('信件暫時無法封存，內容仍留在輸入框中。', 'The letter could not be sealed yet. Your text is still here.'));
@@ -221,8 +221,8 @@ window.checkRoomAEcho = async function() {
             const total = Math.max(0, Number(snapshot.data()?.totalReleased) || 0);
             if (total > 0) setTimeout(() => {
                 window.showToast(t(
-                    `✦ 到現在，已有 ${total.toLocaleString()} 份重量被交給時間。沒有任何原文被留下。`,
-                    `✦ ${total.toLocaleString()} weights have now been given to time. None of their words were kept.`
+                    `到現在，已有 ${total.toLocaleString()} 份重量被交給時間。沒有任何原文被留下。`,
+                    `${total.toLocaleString()} weights have now been given to time. None of their words were kept.`
                 ), 8000);
             }, 4000);
             safeLocalStorage.removeItem('empath_a_submit_time');
@@ -265,7 +265,7 @@ window.checkRoomTWarmth = function() {
                         msgBox.style.cssText = 'color:var(--amber); font-size:13px; margin-top:24px; text-align:center; font-weight:bold; letter-spacing:1px; border-top:1px dashed rgba(232,168,124,0.3); padding-top:16px; animation: pulse-spark 3s infinite;';
                         document.querySelector('.t-send-panel').appendChild(msgBox);
                     }
-                    msgBox.textContent = `✦ 宇宙回聲：你上次送出的溫暖，已被陌生人共鳴了 ${Math.max(0, Number(echos) || 0)} 次。`;
+                    msgBox.textContent = `宇宙回聲：你上次送出的溫暖，已被陌生人共鳴了 ${Math.max(0, Number(echos) || 0)} 次。`;
                 }
         },
         error => console.error('Room T return echo failed:', error)
@@ -376,7 +376,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           
           const overlay = document.getElementById('global-pulse-overlay');
           const textEl = document.getElementById('pulse-text');
-          textEl.innerHTML = `✦<br>${t(`全世界第 ${currentThousand} 則傾訴，已被接住`, `The world's ${currentThousand}th message has been caught`, `世界で ${currentThousand} 番目の想いが受け止められました`, `El mensaje ${currentThousand} del mundo ha sido atrapado`, `Le ${currentThousand}ème message a été attrapé`, `Die ${currentThousand}. Nachricht wurde aufgefangen`, `全世界第 ${currentThousand} 则倾诉，已被接住`)}`;
+          textEl.innerHTML = `<br>${t(`全世界第 ${currentThousand} 則傾訴，已被接住`, `The world's ${currentThousand}th message has been caught`, `世界で ${currentThousand} 番目の想いが受け止められました`, `El mensaje ${currentThousand} del mundo ha sido atrapado`, `Le ${currentThousand}ème message a été attrapé`, `Die ${currentThousand}. Nachricht wurde aufgefangen`, `全世界第 ${currentThousand} 则倾诉，已被接住`)}`;
           
           overlay.style.opacity = '1';
           setTimeout(() => { textEl.style.opacity = '1'; textEl.style.transform = 'translateY(0)'; }, 500);

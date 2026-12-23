@@ -147,7 +147,7 @@ window.setAnalyticsConsent = async function(granted) {
     else if (window.empathAnalytics) window.empathSetAnalyticsCollectionEnabled(window.empathAnalytics, false);
     renderAnalyticsConsentControls();
     window.showToast?.(granted
-        ? t('已啟用匿名使用分析 ✦', 'Anonymous usage analytics enabled ✦')
+        ? t('已啟用匿名使用分析', 'Anonymous usage analytics enabled')
         : t('已關閉使用分析', 'Usage analytics disabled'));
 };
 
@@ -282,7 +282,7 @@ function canSubmit(action = ACTIVE_ROOM || 'site') {
     window.showToast(message);
     return false;
 }
-function playRitual(btnId, origText) { const btn = document.getElementById(btnId); if(!btn) return; translationBoundary.write(btn, t('✨ 已接住', '✨ Caught', '✨ 受け止めました', '✨ Atrapado', '✨ Attrapé', '✨ Aufgefangen', '✨ 已接住')); btn.style.pointerEvents = 'none'; btn.style.opacity = '0.6'; setTimeout(() => { const language = window.currentLang === 'en-uk' ? 'en' : window.currentLang; translationBoundary.write(btn, btn.getAttribute('data-' + language) || btn.getAttribute('data-en') || btn.getAttribute('data-zh') || origText); btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }, 3000); }
+function playRitual(btnId, origText) { const btn = document.getElementById(btnId); if(!btn) return; translationBoundary.write(btn, t('已接住', 'Caught', '受け止めました', 'Atrapado', 'Attrapé', 'Aufgefangen', '已接住')); btn.style.pointerEvents = 'none'; btn.style.opacity = '0.6'; setTimeout(() => { const language = window.currentLang === 'en-uk' ? 'en' : window.currentLang; translationBoundary.write(btn, btn.getAttribute('data-' + language) || btn.getAttribute('data-en') || btn.getAttribute('data-zh') || origText); btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }, 3000); }
 
 function updateCountersUI() {
     try {
@@ -334,37 +334,37 @@ function updateSoulWeather() {
         body.classList.add('weather-warmth');
         if (badgeDot) badgeDot.style.background = 'var(--gold)';
         setWeatherMsg(
-            '✦ 現正氣象：琥珀暖光 — 許多靈魂正在此處溫柔交會',
-            '✦ Soul Weather: Amber Warmth — Souls intersecting warmly',
-            '✦ 魂の気象：琥珀色の温もり — 多くの魂が優しく交わっています',
-            '✦ Clima del Alma: Calidez Ámbar — Almas cruzándose cálidamente',
-            '✦ Météo de l\'Âme : Chaleur d\'Ambre — Les âmes se croisent chaleureusement',
-            '✦ Seelenwetter: Bernsteinwärme — Seelen überschneiden sich warm',
-            '✦ 現正气象：琥珀暖光 — 许多灵魂正在此处温柔交会'
+            '現正氣象：琥珀暖光 — 許多靈魂正在此處溫柔交會',
+            'Soul Weather: Amber Warmth — Souls intersecting warmly',
+            '魂の気象：琥珀色の温もり — 多くの魂が優しく交わっています',
+            'Clima del Alma: Calidez Ámbar — Almas cruzándose cálidamente',
+            'Météo de l\'Âme : Chaleur d\'Ambre — Les âmes se croisent chaleureusement',
+            'Seelenwetter: Bernsteinwärme — Seelen überschneiden sich warm',
+            '現正气象：琥珀暖光 — 许多灵魂正在此处温柔交会'
         );
     } else if (releasePower > warmthPower && releasePower >= cosmicPower) {
         body.classList.add('weather-release');
         if (badgeDot) badgeDot.style.background = 'var(--e)';
         setWeatherMsg(
-            '🌧️ 現正氣象：深海靜雨 — 正在為這個世界接住破碎與重量',
-            '🌧️ Soul Weather: Deep Ocean Rain — Holding weight for the world',
-            '🌧️ 魂の気象：深海の静かな雨 — 世界の重みを受け止めています',
-            '🌧️ Clima del Alma: Lluvia Profunda — Sosteniendo el peso del mundo',
-            '🌧️ Météo de l\'Âme : Pluie Profonde — Gardant le poids du monde',
-            '🌧️ Seelenwetter: Tiefseeregen — Das Gewicht der Welt haltend',
-            '🌧️ 現正气象：深海静雨 — 正在为这个世界接住破碎与重量'
+            '現正氣象：深海靜雨 — 正在為這個世界接住破碎與重量',
+            'Soul Weather: Deep Ocean Rain — Holding weight for the world',
+            '魂の気象：深海の静かな雨 — 世界の重みを受け止めています',
+            'Clima del Alma: Lluvia Profunda — Sosteniendo el peso del mundo',
+            'Météo de l\'Âme : Pluie Profonde — Gardant le poids du monde',
+            'Seelenwetter: Tiefseeregen — Das Gewicht der Welt haltend',
+            '現正气象：深海静雨 — 正在为这个世界接住破碎与重量'
         );
     } else {
         body.classList.add('weather-cosmic');
         if (badgeDot) badgeDot.style.background = 'var(--m)';
         setWeatherMsg(
-            '🌌 現正氣象：夜空微光 — 無數思念正在漫長的夜裡閃爍',
-            '🌌 Soul Weather: Cosmic Starlight — Memories shimmering in the night',
-            '🌌 魂の気象：夜空の微光 — 多くの思いが夜に輝いています',
-            '🌌 Clima del Alma: Luz Cósmica — Recuerdos resplandeciendo en la noche',
-            '🌌 Météo de l\'Âme : Lumière Cosmique — Des souvenirs scintillant dans la nuit',
-            '🌌 Seelenwetter: Kosmisches Sternenlicht — Erinnerungen schimmern in der Nacht',
-            '🌌 現正气象：夜空微光 — 无数思念正在漫长的夜里闪烁'
+            '現正氣象：夜空微光 — 無數思念正在漫長的夜裡閃爍',
+            'Soul Weather: Cosmic Starlight — Memories shimmering in the night',
+            '魂の気象：夜空の微光 — 多くの思いが夜に輝いています',
+            'Clima del Alma: Luz Cósmica — Recuerdos resplandeciendo en la noche',
+            'Météo de l\'Âme : Lumière Cosmique — Des souvenirs scintillant dans la nuit',
+            'Seelenwetter: Kosmisches Sternenlicht — Erinnerungen schimmern in der Nacht',
+            '現正气象：夜空微光 — 无数思念正在漫长的夜里闪烁'
         );
     }
 }
@@ -463,7 +463,7 @@ function animateGlow(timestamp) {
 let originalTitle = document.title;
 document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
-        document.title = t('🕯️ 宇宙會為你留一盞燈...', '🕯️ A light remains for you...', '🕯️ 宇宙はあなたのために灯りを残します...', '🕯️ Una luz permanece para ti...', '🕯️ Une lumière reste pour vous...', '🕯️ Ein Licht bleibt für dich...', '🕯️ 宇宙会为你留一盏灯...');
+        document.title = t('宇宙會為你留一盞燈...', 'A light remains for you...', '宇宙はあなたのために灯りを残します...', 'Una luz permanece para ti...', 'Une lumière reste pour vous...', 'Ein Licht bleibt für dich...', '宇宙会为你留一盏灯...');
     } else {
         document.title = 'EMPATH — ' + t('歡迎回家', 'Welcome Home', 'おかえりなさい', 'Bienvenido a Casa', 'Bienvenue à la Maison', 'Willkommen Zuhause', '欢迎回家');
         setTimeout(() => { document.title = originalTitle; }, 3500); // 3.5秒後變回原標題
@@ -792,18 +792,18 @@ window.switchLang = function(lang, options = {}) {
       .catch(error => console.warn('Google Translate unavailable:', error));
   }
 
-  if (!silent) window.showToast(t('已切換語言 ✦', 'Language Switched ✨', '言語を切り替えました ✦', 'Idioma Cambiado ✨', 'Langue changée ✨', 'Sprache geändert ✨', '已切换语言 ✦', 'Мову змінено ✦', 'Język zmieniony ✦'));
+  if (!silent) window.showToast(t('已切換語言', 'Language Switched', '言語を切り替えました', 'Idioma Cambiado', 'Langue changée', 'Sprache geändert', '已切换语言', 'Мову змінено', 'Język zmieniony'));
 }
 
 function updateDynamicTexts() {
   if(document.getElementById('p-healed-count')) { const healed = window.pHealedTotal || globalCounts.p || 0; document.getElementById('p-healed-count').textContent = t( `已有 ${healed} 道裂紋，以金修補。`, `${healed} cracks mended with gold.`, `${healed} 個のひび割れが金で修復されました。`, `${healed} grietas reparadas con oro.`, `${healed} fissures réparées avec de l'or.`, `${healed} Risse mit Gold geflickt.`, `已有 ${healed} 道裂纹，以金修补。` ); }
-  document.querySelectorAll('.shard-healed-tag').forEach(el => el.innerHTML = t('✦ 已修補', '✦ Healed', '✦ 修復済', '✦ Reparado', '✦ Réparé', '✦ Geheilt', '✦ 已修补'));
+  document.querySelectorAll('.shard-healed-tag').forEach(el => el.innerHTML = t('已修補', 'Healed', '修復済', 'Reparado', 'Réparé', 'Geheilt', '已修补'));
   document.querySelectorAll('.e-msg-anon').forEach(el => el.textContent = t('匿名 · ANONYMOUS', 'ANONYMOUS', '匿名 · ANONYMOUS', 'ANÓNIMO', 'ANONYME', 'ANONYM', '匿名 · ANONYMOUS'));
   document.querySelectorAll('.sand-timer-label').forEach(el => el.textContent = t('消散中', 'DISSOLVING', '消散中', 'DISOLVIENDO', 'DISSOLUTION', 'AUFLÖSEND', '消散中'));
   const toggleBtn = document.getElementById('timeline-toggle-btn');
   if(toggleBtn) { const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true'; toggleBtn.innerHTML = isExpanded ? t('收起旅程 ↑', 'Collapse ↑', '折りたたむ ↑', 'Ocultar ↑', 'Réduire ↑', 'Einklappen ↑', '收起旅程 ↑') : t('展開完整旅程 ↓', 'Show Full Journey ↓', 'すべての旅を見る ↓', 'Ver Viaje Completo ↓', 'Voir le parcours complet ↓', 'Gesamte Reise anzeigen ↓', '展开完整旅程 ↓'); }
   const quotesBtn = document.getElementById('hero-quotes-toggle');
-  if(quotesBtn) { const isExpandedQuotes = document.getElementById('hero-quotes').classList.contains('show-quotes'); quotesBtn.innerHTML = isExpandedQuotes ? t('📖 收起理念 ↑', '📖 Collapse ↑', '📖 閉じる ↑', '📖 Ocultar ↑', '📖 Réduire ↑', '📖 Einklappen ↑', '📖 收起理念 ↑') : t('📖 閱讀設計理念 ↓', '📖 Read Philosophy ↓', '📖 コンセプトを読む ↓', '📖 Leer Filosofía ↓', '📖 Lire la philosophie ↓', '📖 Philosophie lesen ↓', '📖 阅读设计理念 ↓'); }
+  if(quotesBtn) { const isExpandedQuotes = document.getElementById('hero-quotes').classList.contains('show-quotes'); quotesBtn.innerHTML = isExpandedQuotes ? t('收起理念 ↑', 'Collapse ↑', '閉じる ↑', 'Ocultar ↑', 'Réduire ↑', 'Einklappen ↑', '收起理念 ↑') : t('閱讀設計理念 ↓', 'Read Philosophy ↓', 'コンセプトを読む ↓', 'Leer Filosofía ↓', 'Lire la philosophie ↓', 'Philosophie lesen ↓', '阅读设计理念 ↓'); }
 }
 
 function formatTimeLeft(secs){
@@ -856,7 +856,7 @@ window.toggleTimeline = function() {
     ? t('收起旅程 ↑', 'Collapse ↑', '折りたたむ ↑', 'Ocultar ↑', 'Réduire ↑', 'Einklappen ↑', '收起旅程 ↑')
     : t('展開完整旅程 ↓', 'Show Full Journey ↓', 'すべての旅を見る ↓', 'Ver Viaje Completo ↓', 'Voir le parcours complet ↓', 'Gesamte Reise anzeigen ↓', '展开完整旅程 ↓');
 }
-window.toggleHeroQuotes = function() { const el = document.getElementById('hero-quotes'); const btn = document.getElementById('hero-quotes-toggle'); el.classList.toggle('show-quotes'); if(el.classList.contains('show-quotes')){ btn.innerHTML = t('📖 收起理念 ↑', '📖 Collapse ↑', '📖 閉じる ↑', '📖 Ocultar ↑', '📖 Réduire ↑', '📖 Einklappen ↑', '📖 收起理念 ↑'); } else { btn.innerHTML = t('📖 閱讀設計理念 ↓', '📖 Read Philosophy ↓', '📖 コンセプトを読む ↓', '📖 Leer Filosofía ↓', '📖 Lire la philosophie ↓', '📖 Philosophie lesen ↓', '📖 阅读设计理念 ↓'); } }
+window.toggleHeroQuotes = function() { const el = document.getElementById('hero-quotes'); const btn = document.getElementById('hero-quotes-toggle'); el.classList.toggle('show-quotes'); if(el.classList.contains('show-quotes')){ btn.innerHTML = t('收起理念 ↑', 'Collapse ↑', '閉じる ↑', 'Ocultar ↑', 'Réduire ↑', 'Einklappen ↑', '收起理念 ↑'); } else { btn.innerHTML = t('閱讀設計理念 ↓', 'Read Philosophy ↓', 'コンセプトを読む ↓', 'Leer Filosofía ↓', 'Lire la philosophie ↓', 'Philosophie lesen ↓', '阅读设计理念 ↓'); } }
 
 window.addEventListener('scroll', () => { const btt = document.getElementById('btt-btn'); if(window.scrollY > 500) { btt.style.display = 'flex'; } else { btt.style.display = 'none'; } });
 
@@ -1094,9 +1094,9 @@ window.toggleAudio = function() {
         masterGain.gain.setValueAtTime(0, now);
         masterGain.gain.linearRampToValueAtTime(1, now + 2);
         
-        btn.innerHTML = `🔊<span class="audio-text">${t(' 聲音', ' Audio', ' 音声', ' Audio', ' Audio', ' Audio', ' 声音')}</span>`;
+        btn.innerHTML = `<span class="audio-text">${t(' 聲音', ' Audio', ' 音声', ' Audio', ' Audio', ' Audio', ' 声音')}</span>`;
         btn.classList.add('active');
-        window.showToast(t('🔊 療癒聲景已開啟', '🔊 Soundscape On', '🔊 環境音オン', '🔊 Sonido Activado', '🔊 Son Activé', '🔊 Ton An', '🔊 环境声景已开启'));
+        window.showToast(t('療癒聲景已開啟', 'Soundscape On', '環境音オン', 'Sonido Activado', 'Son Activé', 'Ton An', '环境声景已开启'));
     } else {
         // 聲音漸出 (Fade-out)：花 2 秒鐘像沉入海底般消失
         masterGain.gain.cancelScheduledValues(now);
@@ -1105,9 +1105,9 @@ window.toggleAudio = function() {
         
         setTimeout(() => { if(!isAudioEnabled) audioCtx.suspend(); }, 2100);
         
-        btn.innerHTML = `🔇<span class="audio-text">${t(' 聲音', ' Audio', ' 音声', ' Audio', ' Audio', ' Audio', ' 声音')}</span>`;
+        btn.innerHTML = `<span class="audio-text">${t(' 聲音', ' Audio', ' 音声', ' Audio', ' Audio', ' Audio', ' 声音')}</span>`;
         btn.classList.remove('active');
-        window.showToast(t('🔇 聲音已緩緩關閉', '🔇 Audio Faded Out', '🔇 音声オフ', '🔇 Sonido Desactivado', '🔇 Son Désactivé', '🔇 Ton Aus', '🔇 声音已关闭'));
+        window.showToast(t('聲音已緩緩關閉', 'Audio Faded Out', '音声オフ', 'Sonido Desactivado', 'Son Désactivé', 'Ton Aus', '声音已关闭'));
     }
 }
 
@@ -1630,7 +1630,7 @@ function createPShardCard(record) {
     preserveOriginalText(text, typeof data.text === 'string' ? data.text : '');
     const healedTag = document.createElement('div');
     healedTag.className = 'shard-healed-tag';
-    healedTag.textContent = `✦ ${t('已修補', 'Healed', '修復済', 'Reparado', 'Réparé', 'Geheilt', '已修补')}`;
+    healedTag.textContent = `${t('已修補', 'Healed', '修復済', 'Reparado', 'Réparé', 'Geheilt', '已修补')}`;
     const glow = document.createElement('div');
     glow.className = 'shard-glow';
     const actions = window.EmpathSafety?.createContentActions('shards', id, () => {
@@ -1665,7 +1665,7 @@ function createPShardCard(record) {
             }
             if (typeof window.playChime === 'function') window.playChime();
             logJourney('p', data.text);
-            window.showToast(t('以金修補，裂縫成為了光 ✦', 'Mended with gold ✦', '金で修復しました ✦', 'Reparado con oro ✦', 'Réparé avec de l\'or ✦', 'Mit Gold geflickt ✦', '以金修补，裂缝成为了光 ✦'));
+            window.showToast(t('以金修補，裂縫成為了光', 'Mended with gold', '金で修復しました', 'Reparado con oro', 'Réparé avec de l\'or', 'Mit Gold geflickt', '以金修补，裂缝成为了光'));
         } catch (error) {
             if (isDuplicateRoomReaction(error)) {
                 roomPShards.markHealed(id, false);
@@ -1710,7 +1710,7 @@ function createTWarmthItem(record) {
     const echoButton = document.createElement('button'); echoButton.type = 'button'; echoButton.className = 'echo-btn'; echoButton.id = `btn-${id}`;
     echoButton.setAttribute('aria-label', t('為這則溫暖送出共鳴', 'Send an echo for this message', 'このメッセージに共鳴を送る', 'Enviar un eco para este mensaje', 'Envoyer un écho pour ce message', 'Ein Echo für diese Nachricht senden', '为这则温暖送出共鸣'));
     if (safeLocalStorage.getItem('echoed_'+id)) echoButton.classList.add('pulsed');
-    const heart = document.createElement('span'); heart.className = 'heart'; heart.textContent = '🕯️';
+    const heart = document.createElement('span'); heart.className = 'heart'; heart.textContent = '念';
     echoButton.append(heart, document.createTextNode(' Echo Pulse '));
     const actions = window.EmpathSafety?.createContentActions('warmth', id, () => {
         roomTFeed.remove(id);
@@ -1723,7 +1723,7 @@ function createTWarmthItem(record) {
         this.classList.add('pulsed'); safeLocalStorage.setItem('echoed_'+id, 'true');
         try {
             await reactToRoomContent('warmth', id);
-            window.showToast('✦ Echo Pulse Sent'); window.triggerHeartbeat();
+            window.showToast('Echo Pulse Sent'); window.triggerHeartbeat();
             if (typeof window.createEchoRipple === 'function') window.createEchoRipple(e);
             if (typeof window.playChime === 'function') window.playChime();
         } catch (error) {
@@ -1962,48 +1962,48 @@ window.addEventListener('pageshow', event => {
     if (event.persisted) subscribeRealtimeData();
 });
 
-window.toggleHSP = function() { const body = document.body; const btn = document.getElementById('hsp-btn'); body.classList.toggle('hsp-mode'); if(body.classList.contains('hsp-mode')) { btn.classList.add('active'); safeLocalStorage.setItem('empath_hsp_mode', 'true'); if (typeof audioCtx !== 'undefined' && isAudioEnabled) window.toggleAudio(); isAnimating = false; if(starsRafId) cancelAnimationFrame(starsRafId); if(sandRafId) cancelAnimationFrame(sandRafId); window.showToast(t('👁️ 已開啟降噪模式：降低對比與暫停閃爍', '👁️ Calm mode activated', '👁️ 静寂モードをオンにしました', '👁️ Modo Calma activado', '👁️ Mode Calme activé', '👁️ Ruhemodus aktiviert', '👁️ 已开启降噪模式：降低对比与暂停闪烁')); } else { btn.classList.remove('active'); safeLocalStorage.setItem('empath_hsp_mode', 'false'); isAnimating = true; if(typeof window.drawStars === 'function') window.drawStars(); if(typeof window.drawSand === 'function') window.drawSand(); window.showToast(t('已關閉降噪模式', 'Calm mode deactivated', '静寂モードをオフにしました', 'Modo Calma desactivado', 'Mode Calme désactivé', 'Ruhemodus deaktiviert', '已关闭降噪模式')); } }
+window.toggleHSP = function() { const body = document.body; const btn = document.getElementById('hsp-btn'); body.classList.toggle('hsp-mode'); if(body.classList.contains('hsp-mode')) { btn.classList.add('active'); safeLocalStorage.setItem('empath_hsp_mode', 'true'); if (typeof audioCtx !== 'undefined' && isAudioEnabled) window.toggleAudio(); isAnimating = false; if(starsRafId) cancelAnimationFrame(starsRafId); if(sandRafId) cancelAnimationFrame(sandRafId); window.showToast(t('已開啟降噪模式：降低對比與暫停閃爍', 'Calm mode activated', '静寂モードをオンにしました', 'Modo Calma activado', 'Mode Calme activé', 'Ruhemodus aktiviert', '已开启降噪模式：降低对比与暂停闪烁')); } else { btn.classList.remove('active'); safeLocalStorage.setItem('empath_hsp_mode', 'false'); isAnimating = true; if(typeof window.drawStars === 'function') window.drawStars(); if(typeof window.drawSand === 'function') window.drawSand(); window.showToast(t('已關閉降噪模式', 'Calm mode deactivated', '静寂モードをオフにしました', 'Modo Calma desactivado', 'Mode Calme désactivé', 'Ruhemodus deaktiviert', '已关闭降噪模式')); } }
 
 // 提早載入語音庫，避免第一次點擊沒聲音
 if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
 
-window.speakText = function(text) { 
-    if ('speechSynthesis' in window) { 
-        window.speechSynthesis.cancel(); 
-        const utterance = new SpeechSynthesisUtterance(text); 
-        const langs = { 'zh': 'zh-TW', 'zh-cn': 'zh-CN', 'en': 'en-US', 'en-uk': 'en-GB', 'ja': 'ja-JP', 'es': 'es-ES', 'fr': 'fr-FR', 'de': 'de-DE' }; 
-        utterance.lang = langs[window.currentLang] || 'zh-TW'; 
-        
+window.speakText = function(text) {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        const langs = { 'zh': 'zh-TW', 'zh-cn': 'zh-CN', 'en': 'en-US', 'en-uk': 'en-GB', 'ja': 'ja-JP', 'es': 'es-ES', 'fr': 'fr-FR', 'de': 'de-DE' };
+        utterance.lang = langs[window.currentLang] || 'zh-TW';
+
         // 降低語速與音調，聽起來更有溫度
-        utterance.rate = 0.85; 
-        utterance.pitch = 0.95; 
+        utterance.rate = 0.85;
+        utterance.pitch = 0.95;
 
         // 強制尋找手機/電腦裡的高級(Premium)或自然人聲
         const voices = window.speechSynthesis.getVoices();
         const bestVoice = voices.find(v => v.lang.includes(utterance.lang) && (v.name.includes('Premium') || v.name.includes('Enhanced') || v.name.includes('Google') || v.name.includes('Mei-Jia')));
         if (bestVoice) utterance.voice = bestVoice;
 
-        window.speechSynthesis.speak(utterance); 
-        window.showToast(t('🔉 語音導航朗讀中...', '🔉 Reading...', '🔉 読み上げ中...', '🔉 Leyendo...', '🔉 Lecture...', '🔉 Lesen...', '🔉 语音导航朗读中...')); 
-    } 
+        window.speechSynthesis.speak(utterance);
+        window.showToast(t('語音導航朗讀中...', 'Reading...', '読み上げ中...', 'Leyendo...', 'Lecture...', 'Lesen...', '语音导航朗读中...'));
+    }
 };
 
 window.triggerHeartbeat = function() { if ('vibrate' in navigator) { navigator.vibrate([40, 120, 40]); } };
 
-window.shareSite = function() { 
+window.shareSite = function() {
     const text = t(
-        '我發現了一個很溫暖的地方，可以在數位時代安放情緒。來這裡看看吧：', 
-        'I found a beautiful emotional sanctuary. Come take a look:', 
-        '温かい場所を見つけました。ここで感情を休めてみませんか：', 
-        'Encontré un hermoso santuario emocional. Ven a echar un vistazo:', 
-        'J\'ai trouvé un magnifique sanctuaire émotionnel.', 
-        'Ich habe ein wunderschönes emotionales Heiligtum gefunden.', 
+        '我發現了一個很溫暖的地方，可以在數位時代安放情緒。來這裡看看吧：',
+        'I found a beautiful emotional sanctuary. Come take a look:',
+        '温かい場所を見つけました。ここで感情を休めてみませんか：',
+        'Encontré un hermoso santuario emocional. Ven a echar un vistazo:',
+        'J\'ai trouvé un magnifique sanctuaire émotionnel.',
+        'Ich habe ein wunderschönes emotionales Heiligtum gefunden.',
         '我发现了一个很温暖的地方，可以在数字时代安放情绪。来这里看看吧：'
-    ); 
-    
-    if (navigator.share) { 
-        navigator.share({ title: 'EMPATH', text: text, url: window.location.href }).catch(console.error); 
-    } else { 
+    );
+
+    if (navigator.share) {
+        navigator.share({ title: 'EMPATH', text: text, url: window.location.href }).catch(console.error);
+    } else {
         // 絕對安全的備用剪貼簿方案
         try {
             const textArea = document.createElement("textarea");
@@ -2012,13 +2012,13 @@ window.shareSite = function() {
             textArea.select();
             document.execCommand("copy");
             textArea.remove();
-            window.showToast(t('網址已複製！快去傳給需要的人吧 ✦', 'Link copied! Pass it to someone in need ✦', 'リンクをコピーしました！', '¡Enlace copiado!', 'Lien copié !', 'Link kopiert!', '网址已复制！快去传给需要的人吧 ✦')); 
+            window.showToast(t('網址已複製！快去傳給需要的人吧', 'Link copied! Pass it to someone in need', 'リンクをコピーしました！', '¡Enlace copiado!', 'Lien copié !', 'Link kopiert!', '网址已复制！快去传给需要的人吧'));
         } catch (err) {
-            window.showToast('複製失敗，請手動分享網址 ✦');
+            window.showToast('複製失敗，請手動分享網址');
         }
-    } 
+    }
 };
-  
+
 window.openShareCard = function(customQuote) {
     document.getElementById('sc-e').textContent = state.eCount;
     document.getElementById('sc-m').textContent = state.mCount;
@@ -2052,15 +2052,15 @@ window.shareFortuneAsCard = function() {
     window.closeFortune?.();
     window.setTimeout(() => window.openShareCard(cleaned), 180);
 };
-  window.downloadShareCard = async function() { 
+  window.downloadShareCard = async function() {
        if(window.empathAnalytics) window.empathLogEvent(window.empathAnalytics, 'generate_soul_card');
-  const btn = document.getElementById('download-card-btn'); 
-    const originalText = btn.textContent; 
-    btn.textContent = t('圖片生成中 ⏳','Generating... ⏳','生成中 ⏳','Generando... ⏳','Génération... ⏳','Wird generiert... ⏳','图片生成中 ⏳'); 
+  const btn = document.getElementById('download-card-btn');
+    const originalText = btn.textContent;
+    btn.textContent = t('圖片生成中','Generating...','生成中','Generando...','Génération...','Wird generiert...','图片生成中');
 
     // ✨ 動態載入 html2canvas
-    if (typeof window.html2canvas === 'undefined') { 
-        window.showToast(t('圖片生成引擎載入中... ✦','Loading engine...','エンジンを読み込み中...','Cargando motor...','Chargement du moteur...','Lade Engine...','图片生成引擎载入中... ✦'));
+    if (typeof window.html2canvas === 'undefined') {
+        window.showToast(t('圖片生成引擎載入中...','Loading engine...','エンジンを読み込み中...','Cargando motor...','Chargement du moteur...','Lade Engine...','图片生成引擎载入中...'));
         try {
             await new Promise((resolve, reject) => {
                 const script = document.createElement('script');
@@ -2072,52 +2072,52 @@ window.shareFortuneAsCard = function() {
         } catch (err) {
             console.error("html2canvas 載入失敗:", err);
             btn.textContent = originalText;
-            window.showToast(t('載入失敗 ✦', 'Load failed', '失敗しました', 'Fallo al cargar', 'Échec', 'Fehlgeschlagen', '载入失败 ✦'));
+            window.showToast(t('載入失敗', 'Load failed', '失敗しました', 'Fallo al cargar', 'Échec', 'Fehlgeschlagen', '载入失败'));
             return;
         }
-    } 
+    }
 
-    const card = document.getElementById('wrapped-card-content'); 
+    const card = document.getElementById('wrapped-card-content');
     try {
         const canvas = await window.html2canvas(card, { backgroundColor: '#0a111a', scale: 2 });
-        const imgData = canvas.toDataURL('image/png'); 
-        card.style.display = 'none'; 
-        
-        let existingImg = document.getElementById('generated-card-img'); 
-        if(existingImg) existingImg.remove(); 
-        
-        const imgEl = document.createElement('img'); 
-        imgEl.src = imgData; 
-        imgEl.id = 'generated-card-img'; 
-        imgEl.style.cssText = 'width:100%; max-width:320px; border-radius:4px; box-shadow:0 10px 40px rgba(0,0,0,0.8);'; 
-        card.parentNode.insertBefore(imgEl, document.querySelector('.share-modal-actions')); 
-        btn.style.display = 'none'; 
-        
-        let hint = document.getElementById('save-hint'); 
-        if(!hint) { 
-            hint = document.createElement('p'); 
-            hint.id = 'save-hint'; 
-            hint.style.cssText = 'color:var(--gold); font-size:12px; margin-bottom:16px; font-weight:bold;'; 
-            document.querySelector('.share-modal-actions').prepend(hint); 
-        } 
-        hint.textContent = t('✨ 圖片已洗出！請「長按上方圖片」儲存或分享', '✨ Image generated! Long press to save.', '✨ 画像が生成されました！長押しで保存', '✨ ¡Imagen generada! Mantén presionado para guardar.', '✨ Image générée ! Appui long pour enregistrer.', '✨ Bild generiert! Langes Drücken zum Speichern.', '✨ 图片已洗出！请「长按上方图片」储存或分享'); 
-        hint.style.display = 'block'; 
-        window.showToast(t('圖片已生成！請長按儲存 ✦', 'Success! Long press to save', '成功しました！', '¡Éxito!', 'Succès !', 'Erfolg!', '图片已成功生成！请长按储存 ✦')); 
-        
-    } catch(err) { 
+        const imgData = canvas.toDataURL('image/png');
+        card.style.display = 'none';
+
+        let existingImg = document.getElementById('generated-card-img');
+        if(existingImg) existingImg.remove();
+
+        const imgEl = document.createElement('img');
+        imgEl.src = imgData;
+        imgEl.id = 'generated-card-img';
+        imgEl.style.cssText = 'width:100%; max-width:320px; border-radius:4px; box-shadow:0 10px 40px rgba(0,0,0,0.8);';
+        card.parentNode.insertBefore(imgEl, document.querySelector('.share-modal-actions'));
+        btn.style.display = 'none';
+
+        let hint = document.getElementById('save-hint');
+        if(!hint) {
+            hint = document.createElement('p');
+            hint.id = 'save-hint';
+            hint.style.cssText = 'color:var(--gold); font-size:12px; margin-bottom:16px; font-weight:bold;';
+            document.querySelector('.share-modal-actions').prepend(hint);
+        }
+        hint.textContent = t('圖片已洗出！請「長按上方圖片」儲存或分享', 'Image generated! Long press to save.', '画像が生成されました！長押しで保存', '¡Imagen generada! Mantén presionado para guardar.', 'Image générée ! Appui long pour enregistrer.', 'Bild generiert! Langes Drücken zum Speichern.', '图片已洗出！请「长按上方图片」储存或分享');
+        hint.style.display = 'block';
+        window.showToast(t('圖片已生成！請長按儲存', 'Success! Long press to save', '成功しました！', '¡Éxito!', 'Succès !', 'Erfolg!', '图片已成功生成！请长按储存'));
+
+    } catch(err) {
         console.error("生成錯誤:", err);
-        btn.textContent = originalText; 
-        window.showToast('生成失敗'); 
-    } 
+        btn.textContent = originalText;
+        window.showToast('生成失敗');
+    }
 }
-  
-window.closeShareModal = function() { const modal = document.getElementById('share-modal'); modal.classList.remove('show'); deactivateEmpathDialog(modal); setTimeout(() => { document.getElementById('wrapped-card-content').style.display = 'block'; const img = document.getElementById('generated-card-img'); if(img) img.remove(); document.getElementById('download-card-btn').style.display = 'inline-block'; document.getElementById('download-card-btn').textContent = t('⬇️ 下載為專屬圖片檔案', '⬇️ Download Exclusive Card', '⬇️ 専用画像としてダウンロード', '⬇️ Descargar Tarjeta Exclusiva', '⬇️ Télécharger la carte', '⬇️ Exklusive Karte herunterladen', '⬇️ 下载为专属图片档案'); const hint = document.getElementById('save-hint'); if(hint) hint.style.display = 'none'; }, 400); }
-window.openPrivacy = function() { 
+
+window.closeShareModal = function() { const modal = document.getElementById('share-modal'); modal.classList.remove('show'); deactivateEmpathDialog(modal); setTimeout(() => { document.getElementById('wrapped-card-content').style.display = 'block'; const img = document.getElementById('generated-card-img'); if(img) img.remove(); document.getElementById('download-card-btn').style.display = 'inline-block'; document.getElementById('download-card-btn').textContent = t('下載為專屬圖片檔案', 'Download Exclusive Card', '専用画像としてダウンロード', 'Descargar Tarjeta Exclusiva', 'Télécharger la carte', 'Exklusive Karte herunterladen', '下载为专属图片档案'); const hint = document.getElementById('save-hint'); if(hint) hint.style.display = 'none'; }, 400); }
+window.openPrivacy = function() {
     const modal = document.getElementById('privacy-modal');
     modal.classList.add('show');
     activateEmpathDialog(modal, document.getElementById('privacy-close-btn'));
 }
-window.closePrivacy = function() { 
+window.closePrivacy = function() {
     const modal = document.getElementById('privacy-modal');
     modal.classList.remove('show');
     deactivateEmpathDialog(modal);
@@ -2190,7 +2190,7 @@ document.addEventListener('keydown', (e) => {
         }
     }
 });
-  
+
 window.showToast = function(msg, dur=2400){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), dur); }
 function nowStr(){ const d = new Date(); return d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0'); }
 
@@ -2246,10 +2246,10 @@ window.createSoulKey = async function() {
     safeLocalStorage.setItem('empath_soul_key', soulKey);
     await autoBackupToCloud();
     updateSyncUI();
-    window.showToast(t('靈魂鑰匙已生成，請妥善保存 ✦', 'Key generated — keep it somewhere safe ✦', '鍵が生成されました ✦', '¡Llave generada!', 'Clé générée !', 'Schlüssel generiert!', '灵魂钥匙已生成，请妥善保存 ✦'));
+    window.showToast(t('靈魂鑰匙已生成，請妥善保存', 'Key generated — keep it somewhere safe', '鍵が生成されました', '¡Llave generada!', 'Clé générée !', 'Schlüssel generiert!', '灵魂钥匙已生成，请妥善保存'));
     return soulKey;
 }
-window.copySoulKey = function() { const key = safeLocalStorage.getItem('empath_soul_key'); if (key) { navigator.clipboard.writeText(key).then(() => { const btn = document.getElementById('copy-key-btn'); const originalText = btn.innerHTML; btn.innerHTML = t('✓ 已複製', '✓ Copied', '✓ コピー済', '✓ Copiado', '✓ Copié', '✓ Kopiert', '✓ 已复制'); btn.style.color = '#fff'; btn.style.borderColor = '#fff'; window.showToast(t('🗝️ 鑰匙已複製到剪貼簿', '🗝️ Key copied', '🗝️ キーをコピーしました', '🗝️ Llave copiada', '🗝️ Clé copiée', '🗝️ Schlüssel kopiert', '🗝️ 钥匙已复制到剪贴板')); setTimeout(() => { btn.innerHTML = originalText; btn.style.color = 'var(--gold)'; btn.style.borderColor = 'var(--gold)'; }, 2000); }).catch(err => { window.showToast('複製失敗 / Copy failed'); }); } }
+window.copySoulKey = function() { const key = safeLocalStorage.getItem('empath_soul_key'); if (key) { navigator.clipboard.writeText(key).then(() => { const btn = document.getElementById('copy-key-btn'); const originalText = btn.innerHTML; btn.innerHTML = t('✓ 已複製', '✓ Copied', '✓ コピー済', '✓ Copiado', '✓ Copié', '✓ Kopiert', '✓ 已复制'); btn.style.color = '#fff'; btn.style.borderColor = '#fff'; window.showToast(t('鑰匙已複製到剪貼簿', 'Key copied', 'キーをコピーしました', 'Llave copiada', 'Clé copiée', 'Schlüssel kopiert', '钥匙已复制到剪贴板')); setTimeout(() => { btn.innerHTML = originalText; btn.style.color = 'var(--gold)'; btn.style.borderColor = 'var(--gold)'; }, 2000); }).catch(err => { window.showToast('複製失敗 / Copy failed'); }); } }
 window.loadExistingSoulKey = async function() {
     const input = document.getElementById('sync-key-input');
     const key = input?.value.trim().toUpperCase() || '';
@@ -2274,7 +2274,7 @@ window.loadExistingSoulKey = async function() {
             return;
         }
         updateSyncUI();
-        window.showToast(t('足跡已安全合併，沒有覆蓋本機紀錄 ✦', 'Footprints merged without replacing this device ✦', '足跡が安全に統合されました ✦', 'Huellas combinadas con seguridad ✦', 'Empreintes fusionnées en sécurité ✦', 'Spuren wurden sicher zusammengeführt ✦', '足迹已安全合并，没有覆盖本机记录 ✦'));
+        window.showToast(t('足跡已安全合併，沒有覆蓋本機紀錄', 'Footprints merged without replacing this device', '足跡が安全に統合されました', 'Huellas combinadas con seguridad', 'Empreintes fusionnées en sécurité', 'Spuren wurden sicher zusammengeführt', '足迹已安全合并，没有覆盖本机记录'));
         input.value='';
     } catch(err) {
         console.error("發生錯誤:", err);
@@ -2331,7 +2331,7 @@ window.submitE = async function(){
             window.storeSessionEcho?.(text);
             window.empathContrastMoment?.();
             playRitual('e-submit-btn', origText);
-            window.showToast(t('信已裝進瓶子，開始漂流 ✦', 'Your letter is drifting now ✦', '手紙は瓶に入り、漂い始めました ✦', 'Tu carta ya está a la deriva ✦', 'Votre lettre dérive maintenant ✦', 'Dein Brief treibt jetzt davon ✦', '信已装进瓶子，开始漂流 ✦'));
+            window.showToast(t('信已裝進瓶子，開始漂流', 'Your letter is drifting now', '手紙は瓶に入り、漂い始めました', 'Tu carta ya está a la deriva', 'Votre lettre dérive maintenant', 'Dein Brief treibt jetzt davon', '信已装进瓶子，开始漂流'));
             queueTonightEcho('e');
             return;
         }
@@ -2375,7 +2375,7 @@ window.submitE = async function(){
             let showText = text.length > 30 ? text.substring(0, 30) + '...' : text;
             const received = document.createElement('span');
             received.style.cssText = 'font-size:12px; opacity:0.6; margin-top:16px; display:block; letter-spacing:4px;';
-            received.textContent = '宇宙收到了 ✦';
+            received.textContent = '宇宙收到了';
             starText.append(document.createTextNode(`「 ${showText} 」`), document.createElement('br'), received);
             starText.style.textAlign = 'center';
             starText.style.lineHeight = '2';
@@ -2428,7 +2428,7 @@ window.submitE = async function(){
             }, 5500);
 
             if(window.empathAnalytics) window.empathLogEvent(window.empathAnalytics, 'fathers_day_egg_triggered');
-            window.showToast("已化作星光，溫柔升空 ✦"); 
+            window.showToast("已化作星光，溫柔升空");
         } else {
             // 正常情況：播放原本的下墜動畫與提示
             playRitual('e-submit-btn', origText); 
@@ -2749,7 +2749,7 @@ roomM?.addEventListener('click', async e => {
             } 
             const prompt = document.createElement('span');
             prompt.style.cssText = 'font-size:10px;color:var(--gold);margin-top:10px;display:block;';
-            prompt.textContent = `✦ ${t('再次點擊以共鳴點亮', 'Click again to resonate', 'もう一度クリックして共鳴', 'Haz clic de nuevo para resonar', 'Cliquez à nouveau pour résonner', 'Klicken Sie erneut, um mitzuschwingen', '再次点击以共鸣点亮')}`;
+            prompt.textContent = `${t('再次點擊以共鳴點亮', 'Click again to resonate', 'もう一度クリックして共鳴', 'Haz clic de nuevo para resonar', 'Cliquez à nouveau pour résonner', 'Klicken Sie erneut, um mitzuschwingen', '再次点击以共鸣点亮')}`;
             const actions = window.EmpathSafety?.createContentActions('stars', star.id, () => {
                 roomMStars.remove(star.id);
                 window.starMessages = roomMStars.getStars();
@@ -2789,7 +2789,7 @@ roomM?.addEventListener('click', async e => {
             }
 
             roomMStars.applyReaction(star.id, reaction);
-            window.showToast(t('這顆思念更亮了 ✦', 'Resonated ✦', '星が輝きました ✦', 'Resonó ✦', 'A résonné ✦', 'Hat mitgeschwungen ✦', '这颗思念更亮了 ✦'));
+            window.showToast(t('這顆思念更亮了', 'Resonated', '星が輝きました', 'Resonó', 'A résonné', 'Hat mitgeschwungen', '这颗思念更亮了'));
             window.triggerHeartbeat();
 
             // 🎧 觸發 3D 空間水晶音
@@ -2804,7 +2804,7 @@ roomM?.addEventListener('click', async e => {
     } 
 });
   
-window.submitM = async function(){ const input = document.getElementById('m-input'); let text = input.value.trim(); if(!text || !canSubmit()) return; text = prepareSubmittedText(text); try { const origText = document.getElementById('m-submit-btn').innerHTML; await createRoomContent('m', { text }); input.value=''; logJourney('m', text); playRitual('m-submit-btn', origText); window.empathContrastMoment?.(); window.showToast(t('你的思念成為了一顆星 ✦', 'Added to the sky ✦', '星になりました ✦', 'Añadido al cielo ✦', 'Ajouté au ciel ✦', 'Zum Himmel hinzugefügt ✦', '你的思念成为了一颗星 ✦')); queueTonightEcho('m'); } catch(error) { showRoomSubmissionError(error); } }
+window.submitM = async function(){ const input = document.getElementById('m-input'); let text = input.value.trim(); if(!text || !canSubmit()) return; text = prepareSubmittedText(text); try { const origText = document.getElementById('m-submit-btn').innerHTML; await createRoomContent('m', { text }); input.value=''; logJourney('m', text); playRitual('m-submit-btn', origText); window.empathContrastMoment?.(); window.showToast(t('你的思念成為了一顆星', 'Added to the sky', '星になりました', 'Añadido al cielo', 'Ajouté au ciel', 'Zum Himmel hinzugefügt', '你的思念成为了一颗星')); queueTonightEcho('m'); } catch(error) { showRoomSubmissionError(error); } }
 
 const roomPCanvas = createRoomPCanvas({
     document,
@@ -2851,13 +2851,13 @@ window.enableGravity = async function() {
             if (permission === 'granted') {
                 window.addEventListener('deviceorientation', handleOrientation);
                 document.getElementById('gravity-btn').style.display = 'none';
-                window.showToast(t('📳 重力已開啟，請輕輕傾斜手機', 'Gravity on. Tilt your phone.', '重力センサーをオンにしました', 'Gravedad activada', 'Gravité activée', 'Schwerkraft an', '📳 重力已开启'));
+                window.showToast(t('重力已開啟，請輕輕傾斜手機', 'Gravity on. Tilt your phone.', '重力センサーをオンにしました', 'Gravedad activada', 'Gravité activée', 'Schwerkraft an', '重力已开启'));
             }
         } catch (error) { console.error(error); }
     } else {
         window.addEventListener('deviceorientation', handleOrientation);
         document.getElementById('gravity-btn').style.display = 'none';
-        window.showToast(t('📳 重力已開啟，請輕輕傾斜手機', 'Gravity on. Tilt your phone.', '重力センサーをオンにしました', 'Gravedad activada', 'Gravité activée', 'Schwerkraft an', '📳 重力已开启'));
+        window.showToast(t('重力已開啟，請輕輕傾斜手機', 'Gravity on. Tilt your phone.', '重力センサーをオンにしました', 'Gravedad activada', 'Gravité activée', 'Schwerkraft an', '重力已开启'));
     }
 }
 
@@ -2885,7 +2885,7 @@ window.enableBlow = async function() {
         micDataArray = new Uint8Array(micAnalyser.frequencyBinCount);
         
         document.getElementById('blow-btn').style.display = 'none';
-        window.showToast(t('🌬️ 吹息感測已開啟，請對著麥克風輕輕吹氣', 'Breath sensor on. Blow gently.', '息を吹きかけてください', 'Sensor de soplo activado', 'Capteur de souffle activé', 'Blassensor an', '🌬️ 吹息感测已开启，请对著麦克风轻轻吹气'));
+        window.showToast(t('吹息感測已開啟，請對著麥克風輕輕吹氣', 'Breath sensor on. Blow gently.', '息を吹きかけてください', 'Sensor de soplo activado', 'Capteur de souffle activé', 'Blassensor an', '吹息感测已开启，请对著麦克风轻轻吹气'));
     } catch (err) {
         console.error(err);
         window.showToast(t('無法取得麥克風權限', 'Microphone access denied', 'マイクの権限がありません', 'Permiso denegado', 'Accès refusé', 'Zugriff verweigert', '无法取得麦克风权限'));
@@ -3087,7 +3087,7 @@ window.submitA = async function(){
         if (unnamedOption) unnamedOption.checked = true;
         logJourney('a', text); playRitual('a-submit-btn', origText);
         window.empathContrastMoment?.();
-        window.showToast('放入沙畫 ✦');
+        window.showToast('放入沙畫');
         queueTonightEcho('a');
     } catch(error) { showRoomSubmissionError(error); }
 }
@@ -3139,7 +3139,7 @@ function setupRoomPresence(roomKey, inputId) {
     // 動態插入微光標籤
     let sparkEl = document.createElement('div'); 
     sparkEl.className = 'presence-spark'; 
-    sparkEl.innerHTML = `<span class="spark-icon">✦</span><span data-zh="此刻，世界某處也有人正與你一起傾吐..." data-en="Someone else is typing right now..." data-ja="誰かが今、入力をしています..." data-es="Alguien más está escribiendo ahora..." data-fr="Quelqu'un d'autre écrit en ce moment..." data-de="Jemand anderes tippt gerade..." data-zh-cn="此刻，世界某处也有人正与你一起倾吐...">此刻，世界某處也有人正與你一起傾吐...</span>`;
+    sparkEl.innerHTML = `<span class="spark-icon"></span><span data-zh="此刻，世界某處也有人正與你一起傾吐..." data-en="Someone else is typing right now..." data-ja="誰かが今、入力をしています..." data-es="Alguien más está escribiendo ahora..." data-fr="Quelqu'un d'autre écrit en ce moment..." data-de="Jemand anderes tippt gerade..." data-zh-cn="此刻，世界某处也有人正与你一起倾吐...">此刻，世界某處也有人正與你一起傾吐...</span>`;
     inputBox.parentNode.insertBefore(sparkEl, inputBox.nextSibling);
 
     const presenceRef = doc(db, 'presence', roomKey); 
@@ -3464,7 +3464,7 @@ window.initTimeAndCosmic = function() {
         const years = now.getFullYear() - launchYear;
         // 延遲 3 秒後，在左下角跳出隱藏的極美吐司提示
         setTimeout(() => {
-            let msg = years === 0 ? '✦ EMPATH 誕生了，謝謝你成為第一批在這裡的靈魂 ✦' : `✦ EMPATH 今天 ${years} 歲了，謝謝你也在這裡 ✦`;
+            let msg = years === 0 ? 'EMPATH 誕生了，謝謝你成為第一批在這裡的靈魂' : `EMPATH 今天 ${years} 歲了，謝謝你也在這裡`;
             window.showToast(msg, 6000);
         }, 3000);
     }
@@ -3478,7 +3478,7 @@ window.initTimeAndCosmic = function() {
 window.submitFutureLetter = async function() {
     const text = document.getElementById('future-letter-input').value.trim();
     if(!text) {
-        window.showToast(t('請先寫下你想對未來自己說的話 ✦', 'Please write a message for your future self first ✦'));
+        window.showToast(t('請先寫下你想對未來自己說的話', 'Please write a message for your future self first'));
         return;
     }
     let key = safeLocalStorage.getItem('empath_soul_key');
@@ -3491,7 +3491,7 @@ window.submitFutureLetter = async function() {
     try {
         await soulActions.sealFutureLetter(key, text, unlockDate);
         document.getElementById('future-letter-input').value = '';
-        window.showToast('✉️ 信件已封存。三個月後，帶著鑰匙回來這裡。', 4000);
+        window.showToast('信件已封存。三個月後，帶著鑰匙回來這裡。', 4000);
     } catch(e) {
         console.error(e);
         window.showToast(t('信件暫時無法封存，內容仍留在輸入框中。', 'The letter could not be sealed yet. Your text is still here.'));
@@ -3545,8 +3545,8 @@ window.checkRoomAEcho = async function() {
             const total = Math.max(0, Number(snapshot.data()?.totalReleased) || 0);
             if (total > 0) setTimeout(() => {
                 window.showToast(t(
-                    `✦ 到現在，已有 ${total.toLocaleString()} 份重量被交給時間。沒有任何原文被留下。`,
-                    `✦ ${total.toLocaleString()} weights have now been given to time. None of their words were kept.`
+                    `到現在，已有 ${total.toLocaleString()} 份重量被交給時間。沒有任何原文被留下。`,
+                    `${total.toLocaleString()} weights have now been given to time. None of their words were kept.`
                 ), 8000);
             }, 4000);
             safeLocalStorage.removeItem('empath_a_submit_time');
@@ -3589,7 +3589,7 @@ window.checkRoomTWarmth = function() {
                         msgBox.style.cssText = 'color:var(--amber); font-size:13px; margin-top:24px; text-align:center; font-weight:bold; letter-spacing:1px; border-top:1px dashed rgba(232,168,124,0.3); padding-top:16px; animation: pulse-spark 3s infinite;';
                         document.querySelector('.t-send-panel').appendChild(msgBox);
                     }
-                    msgBox.textContent = `✦ 宇宙回聲：你上次送出的溫暖，已被陌生人共鳴了 ${Math.max(0, Number(echos) || 0)} 次。`;
+                    msgBox.textContent = `宇宙回聲：你上次送出的溫暖，已被陌生人共鳴了 ${Math.max(0, Number(echos) || 0)} 次。`;
                 }
         },
         error => console.error('Room T return echo failed:', error)
@@ -3700,7 +3700,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           
           const overlay = document.getElementById('global-pulse-overlay');
           const textEl = document.getElementById('pulse-text');
-          textEl.innerHTML = `✦<br>${t(`全世界第 ${currentThousand} 則傾訴，已被接住`, `The world's ${currentThousand}th message has been caught`, `世界で ${currentThousand} 番目の想いが受け止められました`, `El mensaje ${currentThousand} del mundo ha sido atrapado`, `Le ${currentThousand}ème message a été attrapé`, `Die ${currentThousand}. Nachricht wurde aufgefangen`, `全世界第 ${currentThousand} 则倾诉，已被接住`)}`;
+          textEl.innerHTML = `<br>${t(`全世界第 ${currentThousand} 則傾訴，已被接住`, `The world's ${currentThousand}th message has been caught`, `世界で ${currentThousand} 番目の想いが受け止められました`, `El mensaje ${currentThousand} del mundo ha sido atrapado`, `Le ${currentThousand}ème message a été attrapé`, `Die ${currentThousand}. Nachricht wurde aufgefangen`, `全世界第 ${currentThousand} 则倾诉，已被接住`)}`;
           
           overlay.style.opacity = '1';
           setTimeout(() => { textEl.style.opacity = '1'; textEl.style.transform = 'translateY(0)'; }, 500);

@@ -52,10 +52,10 @@ window.createSoulKey = async function() {
     safeLocalStorage.setItem('empath_soul_key', soulKey);
     await autoBackupToCloud();
     updateSyncUI();
-    window.showToast(t('靈魂鑰匙已生成，請妥善保存 ✦', 'Key generated — keep it somewhere safe ✦', '鍵が生成されました ✦', '¡Llave generada!', 'Clé générée !', 'Schlüssel generiert!', '灵魂钥匙已生成，请妥善保存 ✦'));
+    window.showToast(t('靈魂鑰匙已生成，請妥善保存', 'Key generated — keep it somewhere safe', '鍵が生成されました', '¡Llave generada!', 'Clé générée !', 'Schlüssel generiert!', '灵魂钥匙已生成，请妥善保存'));
     return soulKey;
 }
-window.copySoulKey = function() { const key = safeLocalStorage.getItem('empath_soul_key'); if (key) { navigator.clipboard.writeText(key).then(() => { const btn = document.getElementById('copy-key-btn'); const originalText = btn.innerHTML; btn.innerHTML = t('✓ 已複製', '✓ Copied', '✓ コピー済', '✓ Copiado', '✓ Copié', '✓ Kopiert', '✓ 已复制'); btn.style.color = '#fff'; btn.style.borderColor = '#fff'; window.showToast(t('🗝️ 鑰匙已複製到剪貼簿', '🗝️ Key copied', '🗝️ キーをコピーしました', '🗝️ Llave copiada', '🗝️ Clé copiée', '🗝️ Schlüssel kopiert', '🗝️ 钥匙已复制到剪贴板')); setTimeout(() => { btn.innerHTML = originalText; btn.style.color = 'var(--gold)'; btn.style.borderColor = 'var(--gold)'; }, 2000); }).catch(err => { window.showToast('複製失敗 / Copy failed'); }); } }
+window.copySoulKey = function() { const key = safeLocalStorage.getItem('empath_soul_key'); if (key) { navigator.clipboard.writeText(key).then(() => { const btn = document.getElementById('copy-key-btn'); const originalText = btn.innerHTML; btn.innerHTML = t('✓ 已複製', '✓ Copied', '✓ コピー済', '✓ Copiado', '✓ Copié', '✓ Kopiert', '✓ 已复制'); btn.style.color = '#fff'; btn.style.borderColor = '#fff'; window.showToast(t('鑰匙已複製到剪貼簿', 'Key copied', 'キーをコピーしました', 'Llave copiada', 'Clé copiée', 'Schlüssel kopiert', '钥匙已复制到剪贴板')); setTimeout(() => { btn.innerHTML = originalText; btn.style.color = 'var(--gold)'; btn.style.borderColor = 'var(--gold)'; }, 2000); }).catch(err => { window.showToast('複製失敗 / Copy failed'); }); } }
 window.loadExistingSoulKey = async function() {
     const input = document.getElementById('sync-key-input');
     const key = input?.value.trim().toUpperCase() || '';
@@ -80,7 +80,7 @@ window.loadExistingSoulKey = async function() {
             return;
         }
         updateSyncUI();
-        window.showToast(t('足跡已安全合併，沒有覆蓋本機紀錄 ✦', 'Footprints merged without replacing this device ✦', '足跡が安全に統合されました ✦', 'Huellas combinadas con seguridad ✦', 'Empreintes fusionnées en sécurité ✦', 'Spuren wurden sicher zusammengeführt ✦', '足迹已安全合并，没有覆盖本机记录 ✦'));
+        window.showToast(t('足跡已安全合併，沒有覆蓋本機紀錄', 'Footprints merged without replacing this device', '足跡が安全に統合されました', 'Huellas combinadas con seguridad', 'Empreintes fusionnées en sécurité', 'Spuren wurden sicher zusammengeführt', '足迹已安全合并，没有覆盖本机记录'));
         input.value='';
     } catch(err) {
         console.error("發生錯誤:", err);

@@ -33,7 +33,7 @@ window.submitE = async function(){
             window.storeSessionEcho?.(text);
             window.empathContrastMoment?.();
             playRitual('e-submit-btn', origText);
-            window.showToast(t('信已裝進瓶子，開始漂流 ✦', 'Your letter is drifting now ✦', '手紙は瓶に入り、漂い始めました ✦', 'Tu carta ya está a la deriva ✦', 'Votre lettre dérive maintenant ✦', 'Dein Brief treibt jetzt davon ✦', '信已装进瓶子，开始漂流 ✦'));
+            window.showToast(t('信已裝進瓶子，開始漂流', 'Your letter is drifting now', '手紙は瓶に入り、漂い始めました', 'Tu carta ya está a la deriva', 'Votre lettre dérive maintenant', 'Dein Brief treibt jetzt davon', '信已装进瓶子，开始漂流'));
             queueTonightEcho('e');
             return;
         }
@@ -77,7 +77,7 @@ window.submitE = async function(){
             let showText = text.length > 30 ? text.substring(0, 30) + '...' : text;
             const received = document.createElement('span');
             received.style.cssText = 'font-size:12px; opacity:0.6; margin-top:16px; display:block; letter-spacing:4px;';
-            received.textContent = '宇宙收到了 ✦';
+            received.textContent = '宇宙收到了';
             starText.append(document.createTextNode(`「 ${showText} 」`), document.createElement('br'), received);
             starText.style.textAlign = 'center';
             starText.style.lineHeight = '2';
@@ -130,7 +130,7 @@ window.submitE = async function(){
             }, 5500);
 
             if(window.empathAnalytics) window.empathLogEvent(window.empathAnalytics, 'fathers_day_egg_triggered');
-            window.showToast("已化作星光，溫柔升空 ✦"); 
+            window.showToast("已化作星光，溫柔升空");
         } else {
             // 正常情況：播放原本的下墜動畫與提示
             playRitual('e-submit-btn', origText); 

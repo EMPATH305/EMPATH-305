@@ -1,0 +1,128 @@
+/* P vessel: a single, static line motif alongside the reading area. */
+.p-vessel::before { content: ""; position: absolute; top: 0; right: 0; width: 100px; height: 42px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 42'%3E%3Cpath d='M100 1H53L44 10H31L21 20M44 10L48 18L39 27M31 10L25 4' fill='none' stroke='%23C9A24A' stroke-opacity='.6' stroke-width='1'/%3E%3C/svg%3E") no-repeat top right; }
+
+/* E ink is a static layer until a successful submission starts the existing ritual. */
+.e-writing-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 28% 48%, rgba(143, 163, 184, .06), transparent 65%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.hsp-mode) .e-writing-surface:has(#e-submit-btn[style*="pointer-events: none"])::before {
+    animation: e-ink-release 1s ease-out 1;
+  }
+}
+@keyframes e-ink-release {
+  from { transform: scale(.94); }
+  to { transform: scale(1); }
+}
+
+/* Room dialog layout and fixed presentation, moved from the HTML. */
+html.empath-room-page .wrapped-card { position: relative; width: 90%; max-width: 360px; padding: var(--home-s6) var(--home-s4); background: #0D1B2A; color: var(--home-paper); border: 0; border-radius: var(--home-radius); text-align: left; }
+html.empath-room-page .wrapped-title { font-family: var(--home-font); color: var(--home-paper); font-size: 24px; font-weight: 400; letter-spacing: .02em; line-height: 1.5; }
+html.empath-room-page .creator-card-layout { max-width: 500px; padding: 40px 32px; }
+.creator-heading-layout { margin-bottom: var(--home-s3); }
+.creator-copy-layout { font: var(--home-body)/1.9 var(--home-font); color: var(--home-paper); letter-spacing: .02em; max-height: 400px; overflow-y: auto; padding-right: var(--home-s1); }
+.creator-entry-layout { margin-bottom: var(--home-s3); padding-bottom: var(--home-s3); border-bottom: 1px solid var(--home-line); }
+.creator-date-layout { font-size: var(--home-xs); color: var(--home-muted); margin-bottom: var(--home-s1); font-weight: 400; letter-spacing: .02em; }
+.creator-last-entry-layout { margin-bottom: var(--home-s3); }
+.creator-contact-layout { margin-top: var(--home-s4); padding-top: var(--home-s3); border-top: 1px solid var(--home-line); }
+.creator-contact-text-layout { font-size: var(--home-sm); color: var(--home-muted); letter-spacing: .02em; }
+.creator-link-layout { color: var(--home-paper); text-decoration: underline; text-underline-offset: .2em; display: inline-block; margin-top: var(--home-s1); }
+html.empath-room-page .privacy-card-layout { max-width: 480px; padding: 40px 32px; }
+.privacy-heading-layout { margin-bottom: var(--home-s3); }
+.privacy-copy-layout { font: var(--home-sm)/1.9 var(--home-font); color: var(--home-paper); letter-spacing: .02em; }
+.privacy-intro-layout { color: var(--home-paper); font-weight: 400; margin-bottom: var(--home-s2); }
+.privacy-list-layout { margin-left: 20px; margin-bottom: var(--home-s3); color: var(--home-paper); }
+.privacy-item-layout { margin-bottom: 12px; }
+.modal-close-layout { margin-top: var(--home-s4); }
+
+/* Shared room card and whisper controls; display remains owned by the existing JS. */
+html.empath-room-page #sc-quote-box {
+  margin: var(--home-s2) 0 var(--home-s3);
+  padding: var(--home-s2) 0;
+  border-block: 1px solid var(--home-line);
+  font: var(--home-sm)/1.9 var(--home-font);
+  color: var(--home-paper);
+  letter-spacing: .02em;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.share-card-address {
+  margin-top: var(--home-s2);
+  font: var(--home-xs)/1.6 var(--home-font);
+  color: var(--home-muted);
+  letter-spacing: .02em;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+html.empath-room-page :where(.share-modal, .fortune-modal, .tonight-echo-actions) .close-modal-btn {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 12px var(--home-s3);
+  border: 1px solid var(--home-line);
+  border-radius: var(--home-radius);
+  background: #0D1B2A;
+  color: var(--home-paper);
+  font: var(--home-sm)/1.6 var(--home-font);
+  letter-spacing: .02em;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition: border-color .2s ease;
+}
+html.empath-room-page :where(.share-modal, .fortune-modal, .tonight-echo-actions) .close-modal-btn:hover { border-color: var(--home-paper); }
+html.empath-room-page :where(.share-modal, .fortune-modal, .tonight-echo-actions) .close-modal-btn:focus-visible { outline: 2px solid var(--home-paper); outline-offset: 4px; }
+html.empath-room-page .fortune-text {
+  max-width: min(80%, 40rem);
+  color: var(--home-paper);
+  font: 20px/1.9 var(--home-font);
+  letter-spacing: .02em;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+html.empath-room-page .fortune-text .f-quote { color: var(--home-paper); font-size: 24px; margin: 0 var(--home-s1); }
+html.empath-room-page .fortune-hint {
+  margin-top: var(--home-s4);
+  color: var(--home-muted);
+  font: var(--home-xs)/1.6 var(--home-font);
+  letter-spacing: .02em;
+}
+html.empath-room-page .breathe-close-hint { margin-top: 120px; }
+.fortune-share-actions { margin-top: var(--home-s3); position: relative; z-index: 2; }
+
+/* Maintenance display is controlled by the existing connection error handler. */
+html.empath-room-page #empath-safe-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  padding: var(--home-s3);
+  background: #0D1B2A;
+  color: var(--home-paper);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  font-family: var(--home-font);
+  overflow-y: auto;
+}
+html.empath-room-page #empath-safe-mode h2 { font-size: 24px; line-height: 1.5; letter-spacing: .02em; margin-bottom: var(--home-s2); }
+html.empath-room-page #empath-safe-mode p { font-size: var(--home-sm); color: var(--home-muted); line-height: 1.9; letter-spacing: .02em; margin-bottom: var(--home-s4); }
+html.empath-room-page #empath-safe-mode button { min-height: 44px; padding: 12px var(--home-s3); background: transparent; border: 1px solid var(--home-line); color: var(--home-paper); border-radius: var(--home-radius); cursor: pointer; font: var(--home-sm)/1.6 var(--home-font); letter-spacing: .02em; }
+html.empath-room-page .csslight-ribbon {
+  position: absolute;
+  top: 88px;
+  right: var(--home-gutter);
+  z-index: 1;
+  max-width: 100px;
+  min-height: 44px;
+  padding: var(--home-s1);
+  background: #0D1B2A;
+  color: var(--home-paper);
+  font: var(--home-xs)/1.4 var(--home-font);
+  letter-spacing: .02em;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

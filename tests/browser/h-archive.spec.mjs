@@ -26,6 +26,12 @@ for(const width of [375,1440]){
   await expect(page.locator('.emotion-date.has-entry').first()).toBeFocused();
   await expect(page.locator('.emotion-date.has-entry').first()).toHaveAttribute('aria-label',/沉重/);
   await expect(page.locator('.h-event-text')).toHaveCount(5);
+  await expect(page.locator('.h-event-origin')).toHaveCSS('color', 'rgb(233, 223, 204)');
+  for (const [room, color] of Object.entries({ e: 'rgb(143, 163, 184)', m: 'rgb(169, 155, 201)', p: 'rgb(201, 162, 74)', a: 'rgb(127, 163, 154)', t: 'rgb(217, 138, 102)' })) {
+    await expect(page.locator(`.${room}-event .h-event-label`)).toHaveCSS('color', color);
+  }
+  await expect(page.locator('.h-event').first()).toHaveCSS('border-top-width', '1px');
+  await expect(page.locator('.h-event').first()).toHaveCSS('border-left-width', '0px');
   await expect(page.locator('#h-detail-panel')).toBeHidden();
   await page.locator('.h-details-toggle').click();
   await expect(page.locator('#h-detail-panel')).toBeVisible();
@@ -77,3 +83,24 @@ for(const width of [375,1440]){
   if(width<900){await nav.locator('#hamburger-btn').focus();await page.keyboard.press('Enter');await expect(nav.locator('#hamburger-btn')).toHaveAttribute('aria-expanded','false');await expect(nav.locator('#hamburger-btn')).toBeFocused();}
  });
 }
+
+// The archive and its long controls must remain usable on a narrow phone.
+test('H archive controls and six calendar colors fit a 320px viewport', async ({page}, info) => {
+  test.skip(!info.project.metadata.exactWidthAudit, 'Exact-width audit runs once per browser engine.');
+  await page.setViewportSize({width:320,height:740});
+  await prepare(page);
+  await page.clock.setFixedTime(new Date('2026-06-15T12:00:00Z'));
+  await page.goto('/room-h.html');
+  await page.waitForFunction(() => typeof window.switchLang === 'function');
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('.h-details-toggle').click();
+  await page.locator('#timeline-toggle-btn').click();
+  const colors = await page.locator('.emotion-date.has-entry').evaluateAll(elements => new Set(elements.map(el => getComputedStyle(el).backgroundColor)).size);
+  expect(colors).toBe(6);
+  for (const language of ['zh', 'en', 'de']) {
+    await page.evaluate(lang => window.switchLang(lang), language);
+    expect((await page.evaluate(readingAudit)).issues).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+  await info.attach('h-archive-320.png', {body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+});

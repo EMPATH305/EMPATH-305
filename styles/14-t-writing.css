@@ -22,7 +22,12 @@
 .t-writing-column #t-submit-btn { display: block; width: 100%; min-height: 48px; margin-top: var(--reading-s4); padding: var(--reading-s2); color: var(--reading-paper); background: var(--reading-bg); border: 1px solid var(--reading-accent); border-radius: var(--reading-radius); font-size: var(--reading-sm); font-weight: 400; line-height: 1.7; white-space: normal; overflow-wrap: anywhere; }
 .t-writing-column #t-submit-btn:hover { background: #192638; }
 .t-writing-column #t-submit-btn:disabled { cursor: wait; color: var(--reading-muted); }
-.t-writing-column .echo-pulse-ring { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: var(--reading-s4) 0; border: 1px solid var(--reading-accent); border-radius: var(--reading-radius); }
+.t-writing-column .echo-pulse-ring { display: flex; align-items: center; gap: var(--reading-s2); width: min(240px, 100%); min-height: 48px; margin: var(--reading-s4) 0; }
+.t-writing-column .echo-pulse-ring::after { content: ''; flex: 1; height: 1px; background: var(--reading-accent); transform-origin: left; }
+@keyframes t-echo-line { 0%, 100% { transform: scaleX(1); } 45% { transform: scaleX(.65); } }
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.hsp-mode) .t-writing-column .echo-pulse-ring::after { animation: t-echo-line 1.2s ease-out 1; }
+}
 .t-writing-column .echo-heart { color: var(--reading-accent); font-size: 28px; line-height: 1; }
 .t-writing-column .echo-label { color: var(--reading-accent); font-size: var(--reading-sm); margin: 0 0 var(--reading-s2); }
 .t-writing-column .t-echo-copy { color: var(--reading-muted); font-size: var(--reading-body); line-height: 1.9; margin: 0; }

@@ -2,12 +2,12 @@
 (() => {
   const STORAGE_KEY = 'empath_daily_checkins_v1';
   const MOODS = {
-    heavy: { icon: '🌧️', label: '很沉重', room: 'e', title: 'E 房 · 情緒黑洞', copy: '不必整理好才開口。先把重量放在這裡。' },
-    confused: { icon: '🌫️', label: '有點混亂', room: 'p', title: 'P 房 · 金繼之室', copy: '裂痕不等於結束，也可能是重新理解自己的入口。' },
-    missing: { icon: '🌙', label: '想念某個人', room: 'm', title: 'M 房 · 思念星海', copy: '讓沒有寄出的思念，成為一顆可以安放的星。' },
-    stuck: { icon: '🩹', label: '有件事過不去', room: 'a', title: 'A 房 · 流沙之境', copy: '有些事不必帶到永遠。看著它慢慢離開。' },
-    company: { icon: '🕯️', label: '想被陪一下', room: 'h', title: 'H 房 · 回家', copy: '不需要做任何事。先回到一個不必偽裝的地方。' },
-    okay: { icon: '✦', label: '今天還不錯', room: 't', title: 'T 房 · 溫度交換所', copy: '把此刻多出來的一點光，留給另一個夜晚。' }
+    heavy: { icon: '雨', label: '很沉重', room: 'e', title: 'E 房 · 情緒黑洞', copy: '不必整理好才開口。先把重量放在這裡。' },
+    confused: { icon: '霧', label: '有點混亂', room: 'p', title: 'P 房 · 金繼之室', copy: '裂痕不等於結束，也可能是重新理解自己的入口。' },
+    missing: { icon: '月', label: '想念某個人', room: 'm', title: 'M 房 · 思念星海', copy: '讓沒有寄出的思念，成為一顆可以安放的星。' },
+    stuck: { icon: '結', label: '有件事過不去', room: 'a', title: 'A 房 · 流沙之境', copy: '有些事不必帶到永遠。看著它慢慢離開。' },
+    company: { icon: '伴', label: '想被陪一下', room: 'h', title: 'H 房 · 回家', copy: '不需要做任何事。先回到一個不必偽裝的地方。' },
+    okay: { icon: '晴', label: '今天還不錯', room: 't', title: 'T 房 · 溫度交換所', copy: '把此刻多出來的一點光，留給另一個夜晚。' }
   };
   const ECHO_COPY = {
     e: '你不需要現在就整理好它。能說出來，已經讓重量有了出口。',

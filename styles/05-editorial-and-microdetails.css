@@ -1,137 +1,92 @@
 /* ===== EMPATH 精裝詩集系統：最終視覺覆蓋層 ===== */
 :root {
-    --space-1: 8px !important;
-    --space-2: 16px !important;
-    --space-3: 24px !important;
-    --space-4: 32px !important;
-    --space-5: 40px !important;
-    --space-6: 48px !important;
-    --space-8: 64px !important;
-    --space-10: 80px !important;
-    --space-12: 96px !important;
-    --space-16: 128px !important;
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+    --space-6: 48px;
+    --space-8: 64px;
+    --space-10: 80px;
+    --space-12: 96px;
+    --space-16: 128px;
 }
-
 /* 01 — 8px 間距節奏 */
-.room:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    padding: 128px 48px 96px !important;
-}
-.room-tag:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    margin-bottom: 16px !important;
-}
-.room-title-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    gap: 16px !important;
-    margin-bottom: 32px !important;
-    padding-bottom: 24px !important;
-}
-.desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    gap: 16px !important;
-    margin-bottom: 64px !important;
-}
-.room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    padding: 0 0 0 24px !important;
-}
-
-
-
 
 /* 02 — 精裝詩集字體層次 */
 body {
-    font-family: 'Noto Sans TC', sans-serif !important;
-    font-weight: 300 !important;
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 300;
 }
-.room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-.wrapped-title {
-    font-family: 'Cormorant Garamond', 'Noto Serif TC', serif !important;
-}
-.room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    font-size: clamp(40px, 4.5vw, 56px) !important;
-    font-weight: 300 !important;
-    line-height: 1.15 !important;
-    letter-spacing: 0.06em !important;
-}
-.room-tag:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    font-size: 11px !important;
-    font-weight: 500 !important;
-    line-height: 1.4 !important;
-    letter-spacing: 0.32em !important;
-    text-transform: uppercase !important;
-}
-.room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    font-size: 15px !important;
-    font-weight: 300 !important;
-    line-height: 2.1 !important;
-    letter-spacing: 0.04em !important;
+
+.wrapped-title:not(:where(html.empath-room-page *)) {
+    font-family: 'Noto Serif TC', serif;
 }
 
 .char-count,
 [id$="-char"]:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    font-family: 'Cormorant Garamond', 'Noto Sans TC', sans-serif !important;
-    font-size: 11px !important;
-    font-weight: 400 !important;
-    line-height: 1.5 !important;
-    letter-spacing: 0.16em !important;
-    color: rgba(232,230,225,0.38) !important;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: .02em;
+    color: rgba(232,230,225,0.38);
 }
 .p-step-label:not(:where(.reading-surface, .reading-surface *)) {
-    font-size: 13px !important;
-    font-weight: 500 !important;
-    line-height: 1.6 !important;
-    letter-spacing: 0.22em !important;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: .02em;
 }
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .action-btn:not(:where(.reading-surface, .reading-surface *)) {
-    font-family: 'Noto Sans TC', sans-serif !important;
-    font-size: 12px !important;
-    font-weight: 400 !important;
-    line-height: 1 !important;
-    letter-spacing: 0.2em !important;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: .02em;
 }
 
 /* 03 — 克制的線條與器物邊角 */
 .onboarding-box,
 .ob-btn,
-.star-tooltip,
 .a-warning-mask,
 .action-btn:not(:where(.reading-surface, .reading-surface *)),
-.wrapped-card,
-.close-modal-btn,
+.wrapped-card:not(:where(html.empath-room-page *)),
+.close-modal-btn:not(:where(html.empath-room-page .share-modal *, html.empath-room-page .fortune-modal *, html.empath-room-page .tonight-echo-actions *)),
 .toast {
-    border-radius: 2px !important;
+    border-radius: 2px;
 }
 
-
 .onboarding-box,
-.wrapped-card {
-    border: 1px solid rgba(232,230,225,0.08) !important;
-    background: rgba(255,255,255,0.015) !important;
-    box-shadow: none !important;
+.wrapped-card:not(:where(html.empath-room-page *)) {
+    border: 1px solid rgba(232,230,225,0.08);
+    background: rgba(255,255,255,0.015);
+
 }
 .input-area:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    border: none !important;
-    border-bottom: 1px solid rgba(232,230,225,0.14) !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
+    border: none;
+    border-bottom: 1px solid rgba(232,230,225,0.14);
+    border-radius: 0;
+
 }
 
 /* 04 — 沈靜一致的 UI 動態 */
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .action-btn:not(:where(.reading-surface, .reading-surface *)),
 .ob-btn {
-    transition:
-        color 320ms ease,
+    transition: color 320ms ease,
         background-color 320ms ease,
         border-color 320ms ease,
         opacity 320ms ease,
-        transform 320ms cubic-bezier(.22,.61,.36,1) !important;
+        transform 320ms cubic-bezier(.22,.61,.36,1);
 }
-
 
 .send-btn:hover:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 .action-btn:hover:not(:where(.reading-surface, .reading-surface *)) {
-    transform: translateY(-1px) !important;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.18) !important;
+    transform: translateY(-1px);
+
 }
 
 /* 05 — 三個高密度區域的章節留白 */
@@ -139,23 +94,10 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
 
 /* P：茶碗、進度與碎片牆分章 */
 
-
-
-
-
 /* H：全網、個人足跡與同步各自成章 */
 
 /* 手機：保留章節感，不犧牲可用性 */
 @media (max-width: 768px) {
-    .room:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-        padding: 96px 24px 64px !important;
-    }
-    .room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-        font-size: clamp(36px, 11vw, 48px) !important;
-    }
-    .desc-wrap:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-        margin-bottom: 48px !important;
-    }
 
 }
 
@@ -164,10 +106,10 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
     *,
     *::before,
     *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
+        scroll-behavior: auto!important;
+        transition-duration: 0.01ms!important;
+        animation-duration: 0.01ms!important;
+        animation-iteration-count: 1!important;
     }
 }
 
@@ -176,58 +118,53 @@ textarea:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
 /* ===== EMPATH CINEMATIC INTERACTION SYSTEM ===== */
 /* 1 — 房間內容依序展開 */
 body.aw-ready .room .aw-stage {
-    opacity:0 !important;
-    transform:translate3d(0,30px,0) !important;
-    filter:blur(3px) !important;
-    transition:opacity 900ms cubic-bezier(.23,1,.32,1),
+    opacity: 0;
+    transform: translate3d(0,30px,0);
+    filter: none;
+    transition: opacity 900ms cubic-bezier(.23,1,.32,1),
                transform 900ms cubic-bezier(.23,1,.32,1),
-               filter 900ms cubic-bezier(.23,1,.32,1) !important;
-    transition-delay:var(--aw-delay,0ms) !important;
-    will-change:opacity,transform,filter !important;
+               filter 900ms cubic-bezier(.23,1,.32,1);
+    transition-delay: var(--aw-delay,0ms);
+    will-change: opacity,transform,filter;
 }
 body.aw-ready .room .aw-stage.aw-in {
-    opacity:1 !important;
-    transform:translate3d(0,0,0) !important;
-    filter:blur(0) !important;
+    opacity: 1;
+    transform: translate3d(0,0,0);
+    filter: none;
 }
 
 /* 2 — Hero 背景字視差 */
 
 /* 3 — 磁性按鈕 */
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    --magnetic-x:0px;
-    --magnetic-y:0px;
-    transform:translate3d(var(--magnetic-x),var(--magnetic-y),0) !important;
-    transition:transform 650ms cubic-bezier(.23,1,.32,1),
+    --magnetic-x: 0px;
+    --magnetic-y: 0px;
+    transform: translate3d(var(--magnetic-x),var(--magnetic-y),0);
+    transition: transform 650ms cubic-bezier(.23,1,.32,1),
                color 320ms ease,background-color 320ms ease,
-               border-color 320ms ease,box-shadow 400ms ease !important;
-    will-change:transform !important;
+               border-color 320ms ease,box-shadow 400ms ease;
+    will-change: transform;
 }
 .send-btn.is-magnetic:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    transition:transform 90ms linear,color 320ms ease,
+    transition: transform 90ms linear,color 320ms ease,
                background-color 320ms ease,border-color 320ms ease,
-               box-shadow 400ms ease !important;
+               box-shadow 400ms ease;
+}
+/* 4 — 標題逐字浮現 */
+
+.aw-title-char {
+    display: inline-block!important;
+    opacity: 0;
+    transform: translate3d(0,.85em,0) rotate(2deg);
+    filter: none;
+    transition: opacity 700ms cubic-bezier(.23,1,.32,1),
+               transform 850ms cubic-bezier(.23,1,.32,1),
+               filter 700ms ease;
+    transition-delay: calc(var(--char-index,0) * 50ms + 100ms);
+    will-change: opacity,transform,filter;
 }
 
-/* 4 — 標題逐字浮現 */
-.room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)) { overflow:hidden !important; }
-.aw-title-char {
-    display:inline-block !important;
-    opacity:0 !important;
-    transform:translate3d(0,.85em,0) rotate(2deg) !important;
-    filter:blur(4px) !important;
-    transition:opacity 700ms cubic-bezier(.23,1,.32,1),
-               transform 850ms cubic-bezier(.23,1,.32,1),
-               filter 700ms ease !important;
-    transition-delay:calc(var(--char-index,0) * 50ms + 100ms) !important;
-    will-change:opacity,transform,filter !important;
-}
-.room-title.aw-title-in .aw-title-char:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    opacity:1 !important;
-    transform:translate3d(0,0,0) rotate(0) !important;
-    filter:blur(0) !important;
-}
-.aw-title-char.is-space { width:.3em !important; }
+.aw-title-char.is-space { width: .3em; }
 
 /* 5 — 精緻游標 */
 @media (pointer:fine) and (min-width:769px) {
@@ -235,242 +172,230 @@ body.aw-ready .room .aw-stage.aw-in {
 html.aw-custom-cursor body,
 html.aw-custom-cursor a,
 html.aw-custom-cursor button,
-html.aw-custom-cursor [role="button"] { cursor:none !important; }
+html.aw-custom-cursor [role="button"] { cursor: none; }
     html.aw-custom-cursor input,html.aw-custom-cursor textarea,
-    html.aw-custom-cursor [contenteditable="true"] { cursor:text !important; }
+    html.aw-custom-cursor [contenteditable="true"] { cursor: text; }
     #cursor-glow {
-        width:6px !important;height:6px !important;
-        background:rgba(255,255,255,.92) !important;
-        border:1px solid transparent !important;
-        border-radius:50% !important;
-        box-shadow:0 0 8px rgba(255,255,255,.25) !important;
-        mix-blend-mode:difference !important;
-        z-index:10000000 !important;
-        transition:width 600ms cubic-bezier(.23,1,.32,1),
+        width: 6px;height: 6px;
+        background: rgba(255,255,255,.92);
+        border: 1px solid transparent;
+        border-radius: 50%;
+
+        mix-blend-mode: difference;
+        z-index: 10000000;
+        transition: width 600ms cubic-bezier(.23,1,.32,1),
                    height 600ms cubic-bezier(.23,1,.32,1),
                    background-color 450ms cubic-bezier(.23,1,.32,1),
                    border-color 450ms cubic-bezier(.23,1,.32,1),
-                   box-shadow 450ms ease,opacity 300ms ease !important;
+                   box-shadow 450ms ease,opacity 300ms ease;
     }
     #cursor-glow.is-interactive {
-        width:40px !important;height:40px !important;
-        background:rgba(255,255,255,.01) !important;
-        border-color:rgba(255,255,255,.72) !important;
-        box-shadow:0 0 24px rgba(255,255,255,.08),
-                   inset 0 0 16px rgba(255,255,255,.04) !important;
+        width: 40px;height: 40px;
+        background: rgba(255,255,255,.01);
+        border-color: rgba(255,255,255,.72);
+
     }
     #cursor-glow.is-pressing {
-        width:30px !important;height:30px !important;
-        background:rgba(201,168,76,.16) !important;
-        border-color:rgba(201,168,76,.9) !important;
+        width: 30px;height: 30px;
+        background: rgba(201,168,76,.16);
+        border-color: rgba(201,168,76,.9);
     }
 }
 
 /* 6 — 極淡噪點 */
 .aw-site-noise {
-    position:fixed !important;inset:-50% !important;
-    width:200% !important;height:200% !important;
-    pointer-events:none !important;user-select:none !important;
-    z-index:9998 !important;opacity:.03 !important;
-    mix-blend-mode:soft-light !important;
-    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.72'/%3E%3C/svg%3E") !important;
-    animation:awNoiseShift .22s steps(2) infinite !important;
+    position: fixed;inset: -50%;
+    width: 200%;height: 200%;
+    pointer-events: none;user-select: none;
+    z-index: 9998;opacity: .03;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.72'/%3E%3C/svg%3E");
+    animation: none;
 }
 @keyframes awNoiseShift {
-    0%{transform:translate3d(0,0,0)}
-    25%{transform:translate3d(1%,-1%,0)}
-    50%{transform:translate3d(-1%,1%,0)}
-    75%{transform:translate3d(1%,1%,0)}
-    100%{transform:translate3d(-1%,-1%,0)}
+    0%{transform: translate3d(0,0,0);}
+    25%{transform: translate3d(1%,-1%,0);}
+    50%{transform: translate3d(-1%,1%,0);}
+    75%{transform: translate3d(1%,1%,0);}
+    100%{transform: translate3d(-1%,-1%,0);}
 }
 @media (max-width:768px) {
 
-    #cursor-glow{display:none !important}
-    .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) {--magnetic-x:0px !important;--magnetic-y:0px !important}
+    #cursor-glow{display: none!important;}
+    .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) {--magnetic-x: 0px;--magnetic-y: 0px;}
 }
 @media (prefers-reduced-motion:reduce) {
     body.aw-ready .room .aw-stage,.aw-title-char {
-        opacity:1 !important;transform:none !important;filter:none !important;
-        transition:none !important;
+        opacity: 1!important;transform: none!important;filter: none!important;
+        transition: none!important;
     }
 
     .send-btn {
-        --magnetic-x:0px !important;--magnetic-y:0px !important;
-        transition:none !important;
+        --magnetic-x: 0px!important;--magnetic-y: 0px!important;
+        transition: none!important;
     }
-    .aw-site-noise{animation:none !important}
+    .aw-site-noise{animation: none!important;}
 }
 
 /* ===== EMPATH LUXURY MICRODETAILS · LEVEL 2 ===== */
 
 /* 1 — 房間背景字母呼吸 */
 .room .room-letter:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    animation: luxRoomBreath 6s ease-in-out infinite !important;
-    will-change: opacity !important;
+    animation: none;
+    will-change: opacity;
 }
 @keyframes luxRoomBreath {
-    0%,100% { opacity:.05; }
-    50% { opacity:.09; }
+    0%,100% { opacity: .05; }
+    50% { opacity: .09; }
 }
 
 /* 2 — 送出按鈕液態漣漪 */
 .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    position:relative !important;
-    overflow:hidden !important;
-    isolation:isolate !important;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
 }
 .send-btn > *:not(.lux-btn-ripple):not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    position:relative !important;
-    z-index:2 !important;
+    position: relative;
+    z-index: 2;
 }
 .lux-btn-ripple {
-    position:absolute !important;
-    width:12px !important;
-    height:12px !important;
-    left:var(--ripple-x,50%) !important;
-    top:var(--ripple-y,50%) !important;
-    border-radius:50% !important;
-    background:var(--ripple-color,currentColor) !important;
-    opacity:.4;
-    pointer-events:none !important;
-    z-index:1 !important;
-    transform:translate(-50%,-50%) scale(0);
-    animation:luxLiquidRipple 600ms cubic-bezier(.2,.7,.25,1) forwards !important;
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    left: var(--ripple-x,50%);
+    top: var(--ripple-y,50%);
+    border-radius: 50%;
+    background: var(--ripple-color,currentColor);
+    opacity: .4;
+    pointer-events: none;
+    z-index: 1;
+    transform: translate(-50%,-50%) scale(0);
+    animation: luxLiquidRipple 600ms cubic-bezier(.2,.7,.25,1) forwards;
 }
 @keyframes luxLiquidRipple {
-    to { opacity:0; transform:translate(-50%,-50%) scale(var(--ripple-scale,20)); }
+    to { opacity: 0; transform: translate(-50%,-50%) scale(var(--ripple-scale,20)); }
 }
 
 /* 3 — 留言逐則被接收 */
 
-
 @keyframes luxFeedReceive {
-    to { opacity:1; transform:translate3d(0,0,0); }
+    to { opacity: 1; transform: translate3d(0,0,0); }
 }
 
 /* 4 — 房間轉場光幕 */
 .lux-room-curtain {
-    position:fixed !important;
-    inset:0 !important;
-    z-index:9999998 !important;
-    pointer-events:none !important;
-    opacity:0 !important;
-    background:
-      radial-gradient(circle at 50% 50%,rgba(27,42,74,.5),transparent 58%),
-      #050a10 !important;
-    transition:opacity 300ms cubic-bezier(.23,1,.32,1) !important;
+    position: fixed;
+    inset: 0;
+    z-index: 9999998;
+    pointer-events: none;
+    opacity: 0;
+    background: #0D1B2A;
+    transition: opacity 300ms cubic-bezier(.23,1,.32,1);
 }
 .lux-room-curtain.is-entering {
-    opacity:1 !important;
-    transition-duration:100ms !important;
+    opacity: 1;
+    transition-duration: 100ms;
 }
 .lux-room-curtain.is-leaving {
-    opacity:0 !important;
-    transition-duration:300ms !important;
+    opacity: 0;
+    transition-duration: 300ms;
 }
 
 /* 5 — 輸入文字能量線 */
-.lux-input-host { position:relative !important; }
+.lux-input-host { position: relative; }
 .lux-input-spark {
-    position:absolute !important;
-    pointer-events:none !important;
-    left:var(--spark-left,0px) !important;
-    top:var(--spark-top,0px) !important;
-    width:var(--spark-width,100px) !important;
-    height:1px !important;
-    overflow:visible !important;
-    opacity:0 !important;
-    transition:opacity 500ms ease !important;
-    z-index:5 !important;
+    position: absolute;
+    pointer-events: none;
+    left: var(--spark-left,0px);
+    top: var(--spark-top,0px);
+    width: var(--spark-width,100px);
+    height: 1px;
+    overflow: visible;
+    opacity: 0;
+    transition: opacity 500ms ease;
+    z-index: 5;
 }
 .lux-input-spark::after {
-    content:'' !important;
-    position:absolute !important;
-    top:-2px !important;
-    left:0;
-    width:5px !important;
-    height:5px !important;
-    border-radius:50% !important;
-    background:var(--input-energy,var(--gold)) !important;
-    box-shadow:0 0 7px var(--input-energy,var(--gold)),
-               0 0 16px color-mix(in srgb,var(--input-energy,var(--gold)) 55%,transparent) !important;
-    animation:luxInputCurrent 3.2s ease-in-out infinite !important;
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--input-energy,var(--gold));
+
+    animation: none;
 }
-.lux-input-host.has-input-energy .lux-input-spark { opacity:.85 !important; }
+.lux-input-host.has-input-energy .lux-input-spark { opacity: .85; }
 @keyframes luxInputCurrent {
-    0% { left:0; opacity:0; transform:scale(.65); }
-    15% { opacity:1; }
-    85% { opacity:1; }
-    100% { left:calc(100% - 5px); opacity:0; transform:scale(1); }
+    0% { left: 0; opacity: 0; transform: scale(.65); }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { left: calc(100% - 5px); opacity: 0; transform: scale(1); }
 }
 
 /* 6 — 計數器機械滾動 */
 .lux-counter {
-    display:inline-block !important;
-    font-variant-numeric:tabular-nums !important;
-    transform-origin:50% 50% !important;
+    display: inline-block!important;
+    font-variant-numeric: tabular-nums;
+    transform-origin: 50% 50%;
 }
 .lux-counter.is-rolling {
-    animation:luxCounterRoll 360ms cubic-bezier(.23,1,.32,1) !important;
+    animation: luxCounterRoll 360ms cubic-bezier(.23,1,.32,1);
 }
 @keyframes luxCounterRoll {
-    0% { opacity:.45; transform:translate3d(0,.45em,0) rotateX(-38deg); filter:blur(2px); }
-    100% { opacity:1; transform:translate3d(0,0,0) rotateX(0); filter:blur(0); }
+    0% { opacity: .45; transform: translate3d(0,.45em,0) rotateX(-38deg); filter: none; }
+    100% { opacity: 1; transform: translate3d(0,0,0) rotateX(0); filter: none; }
 }
-
 /* 7 — 房間儀式分界 */
-.room:not(:where(.reading-room, .reading-surface, .reading-surface *)) { position:relative !important; }
-.lux-room-boundary {
-    position:absolute !important;
-    top:0 !important;
-    left:clamp(24px,6vw,96px) !important;
-    right:clamp(24px,6vw,96px) !important;
-    height:1px !important;
-    pointer-events:none !important;
-    z-index:6 !important;
-    background:rgba(201,168,76,.15) !important;
-    box-shadow:
-      0 -5px 18px rgba(201,168,76,.12),
-      0 -18px 48px rgba(201,168,76,.07) !important;
-}
 
+.lux-room-boundary {
+    position: absolute;
+    top: 0;
+    left: clamp(24px,6vw,96px);
+    right: clamp(24px,6vw,96px);
+    height: 1px;
+    pointer-events: none;
+    z-index: 6;
+    background: rgba(201,168,76,.15);
+
+}
 /* 8 — HSP 像把世界音量慢慢調小 */
 body,
-body .room:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 body nav:not(:where(.home-surface, .home-surface *)):not(:where(.reading-room, .reading-surface, .reading-surface *)),
-body .room-desc:not(:where(.reading-room, .reading-surface, .reading-surface *)),
-body .room-title:not(:where(.reading-room, .reading-surface, .reading-surface *)),
 body .send-btn:not(:where(.reading-room, .reading-surface, .reading-surface *)) {
-    transition-duration:1.5s !important;
-    transition-timing-function:cubic-bezier(.23,1,.32,1) !important;
+    transition-duration: 1.5s;
+    transition-timing-function: cubic-bezier(.23,1,.32,1);
 }
 .lux-hsp-veil {
-    position:fixed !important;
-    inset:0 !important;
-    z-index:9997 !important;
-    pointer-events:none !important;
-    opacity:0 !important;
-    background:rgba(4,8,12,.22) !important;
-    backdrop-filter:saturate(1) contrast(1) !important;
-    transition:opacity 1.5s cubic-bezier(.23,1,.32,1),
-               backdrop-filter 1.5s cubic-bezier(.23,1,.32,1) !important;
+    position: fixed;
+    inset: 0;
+    z-index: 9997;
+    pointer-events: none;
+    opacity: 0!important;
+    background: rgba(4,8,12,.22)!important;
+
+    transition: opacity 1.5s cubic-bezier(.23,1,.32,1),
+               backdrop-filter 1.5s cubic-bezier(.23,1,.32,1);
 }
 body.hsp-mode .lux-hsp-veil {
-    opacity:1 !important;
-    backdrop-filter:saturate(.68) contrast(.84) brightness(.9) !important;
+    opacity: 1!important;
+
 }
 body.hsp-transitioning * {
-    animation-play-state:running !important;
+    animation-play-state: running!important;
 }
 body.hsp-mode:not(.hsp-transitioning) * {
-    animation-play-state:paused !important;
+    animation-play-state: paused!important;
 }
 
 @media (prefers-reduced-motion:reduce) {
     .room .room-letter,.lux-input-spark::after,.lux-feed-item,.lux-counter.is-rolling {
-        animation:none !important;
+        animation: none!important;
     }
-    .lux-feed-item { opacity:1 !important; transform:none !important; }
-    .lux-room-curtain { display:none !important; }
-    .lux-hsp-veil { transition:none !important; }
+    .lux-feed-item { opacity: 1!important; transform: none!important; }
+    .lux-room-curtain { display: none!important; }
+    .lux-hsp-veil { transition: none!important; }
 }
