@@ -39,7 +39,7 @@ npm run test:browser -- --project=desktop-webkit --project=mobile-webkit
 - 測試隔離正式 Firestore／Functions；不代表正式投稿、App Check 或真實網路切換已通過。
 - 感測器權限以測試替身驗證拒絕與接受流程，沒有證明真實傾斜或吹氣可用。
 - 頁面恢復的既有案例包含合成 pageshow／visibility 事件；不能據此宣稱真實 BFCache 或作業系統背景回收已驗收。
-- 一般介面案例停用 Service Worker；`service-worker.spec.mjs` 另在兩種桌機引擎啟用真實 Worker，使用本機子路徑、實際公開檔案與隔離測試頁，驗證安裝、離線頁面、快取保留、更新不重載與安裝失敗。舊 Worker 為最小測試替身，並非完整舊版網站；不能代替真實 iOS 主畫面更新驗收。
+- 一般介面案例停用 Service Worker；`service-worker.spec.mjs` 另在兩種桌機引擎啟用真實 Worker，使用本機子路徑、實際公開檔案與隔離測試頁，驗證安裝、離線頁面、快取保留、更新不重載與安裝失敗。基本案例使用最小舊 Worker；升級案例另使用固定提交 `a45780fbf81d2424875dabd36cbb1afb888a74fa` 的真實 24.16.0 Worker 與公開檔案，測試失敗後重試、草稿保留、舊 HTTP 快取繞過及七頁離線回應。測試禁止執行應用腳本，不代表正式後端、完整應用生命週期或真實 iOS 主畫面已驗收。
 - 翻譯保護的專項測試模擬已觀察到的延遲 FONT 寫入。真實 Google 引擎、網路與不同版本仍需觀察。
 
 參考：[Playwright WebKit 說明](https://playwright.dev/docs/browsers#webkit)、[裝置模擬範圍](https://playwright.dev/docs/emulation)。
@@ -60,6 +60,7 @@ npm run test:browser -- --project=desktop-webkit --project=mobile-webkit
 只跑隔離的真實 Worker 案例：
 
 ```sh
+git fetch --depth=1 origin a45780fbf81d2424875dabd36cbb1afb888a74fa
 npm run test:browser -- tests/browser/service-worker.spec.mjs --project=desktop-chromium --project=desktop-webkit
 ```
 
