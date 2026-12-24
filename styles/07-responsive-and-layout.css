@@ -446,3 +446,7 @@ html.empath-inapp-facebook .room { overflow-x: hidden!important; }
   .empath-inapp-tip-actions { width: 210px; flex-direction: row; }
   html.empath-inapp body.empath-inapp-tip-open { --empath-inapp-tip-reserve: 104px; }
 }
+
+/* Keep the optional browser hint clear of active writing and the keyboard. */
+html.empath-inapp body.empath-inapp-tip-open:has(:is(input, textarea, [contenteditable="true"]):focus) { --empath-inapp-tip-reserve: 0px; }
+html.empath-inapp body:has(:is(input, textarea, [contenteditable="true"]):focus) .empath-inapp-tip { visibility: hidden; opacity: 0; pointer-events: none; transition: none; }
