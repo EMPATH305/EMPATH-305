@@ -1,6 +1,6 @@
 # 瀏覽器驗收與實機清單
 
-更新：2026-12-19。網站基準：v24.14。實機狀態：尚未執行；使用者選擇稍後測試。
+更新：2026-12-24。PR #94 測試目標：v24.17.0；正式站仍為 v24.16.0。使用者已回報前一輪指定操作全部正常，但未提供裝置與 OS／App 版本；不將該回報延伸為新版 PWA 或 App 鍵盤驗收。
 
 ## 自動化範圍
 
@@ -39,12 +39,32 @@ npm run test:browser -- --project=desktop-webkit --project=mobile-webkit
 - 測試隔離正式 Firestore／Functions；不代表正式投稿、App Check 或真實網路切換已通過。
 - 感測器權限以測試替身驗證拒絕與接受流程，沒有證明真實傾斜或吹氣可用。
 - 頁面恢復的既有案例包含合成 pageshow／visibility 事件；不能據此宣稱真實 BFCache 或作業系統背景回收已驗收。
-- Service Worker 在瀏覽器測試中停用；實際安裝、離線快取與版本更新仍屬實機範圍。
+- 一般介面案例停用 Service Worker；`service-worker.spec.mjs` 另在兩種桌機引擎啟用真實 Worker，使用本機子路徑、實際公開檔案與隔離測試頁，驗證安裝、離線頁面、快取保留、更新不重載與安裝失敗。基本案例使用最小舊 Worker；升級案例另使用固定提交 `a45780fbf81d2424875dabd36cbb1afb888a74fa` 的真實 24.16.0 Worker 與公開檔案，測試失敗後重試、草稿保留、舊 HTTP 快取繞過及七頁離線回應。測試禁止執行應用腳本，不代表正式後端、完整應用生命週期或真實 iOS 主畫面已驗收。
 - 翻譯保護的專項測試模擬已觀察到的延遲 FONT 寫入。真實 Google 引擎、網路與不同版本仍需觀察。
 
 參考：[Playwright WebKit 說明](https://playwright.dev/docs/browsers#webkit)、[裝置模擬範圍](https://playwright.dev/docs/emulation)。
 
 ## 稍後可做的短版實機檢查
+
+### PR #94 新增驗收
+
+以下須在可供手機存取的 **24.17.0 測試環境**執行；正式站 24.16.0 不能證明這批修改已通過。PR 保留草稿，不因準備驗收而自動合併或部署。
+
+1. LINE 與 Instagram 各開啟 E 房，輸入未送出的草稿；提示卡應在輸入時隱藏，收起鍵盤並離開欄位後恢復。
+2. 關閉提示卡，確認草稿仍在、輸入與選單可操作，該次工作階段不再次顯示已關閉的提示卡。
+3. iPhone 已加入主畫面的舊版切換到測試新版，確認更新後可正常進入首頁與各房間；開啟中的未送出草稿不應被強制重載清空。
+4. 新版完成快取後斷網，重開已快取的公開頁面；記錄可讀範圍與錯誤。離線頁面可讀不代表可離線投稿，也不代表外部服務可用。
+
+每項記錄裝置、iOS／App 版本、測試版本、日期與結果。實機尚未執行的項目仍標示「未測」。
+
+只跑隔離的真實 Worker 案例：
+
+```sh
+git fetch --depth=1 origin a45780fbf81d2424875dabd36cbb1afb888a74fa
+npm run test:browser -- tests/browser/service-worker.spec.mjs --project=desktop-chromium --project=desktop-webkit
+```
+
+### 前一輪操作清單（保留供重測）
 
 先以 Safari 開啟 [正式網站](https://empath305.github.io/EMPATH-305/)，再於 Instagram 或 LINE 內開啟同一網址。保留現有網站資料；以下文字測試可用「排版測試」，不必投稿。
 
@@ -62,7 +82,8 @@ npm run test:browser -- --project=desktop-webkit --project=mobile-webkit
 
 | 裝置／OS／瀏覽器版本 | 日期 | 項目 | 結果 | 重現步驟或備註 |
 | --- | --- | --- | --- | --- |
-| 待提供 | 待測 | Safari 1–6 | 未測 | 使用者選擇稍後進行。 |
+| 未提供 | 未提供 | 前一輪指定操作 | 使用者回報全部正常 | 未逐項提供裝置紀錄；不推定新版、其他瀏覽器或未指定功能已驗收。 |
+| 待提供 | 待測 | Safari 1–6 的逐項紀錄 | 待補紀錄 | 保留上列使用者回報，不要求重複測試已確認的相同版本與操作。 |
 | 待提供 | 待測 | Instagram／LINE 1–6 | 未測 | 不以 Chromium User-Agent 測試代替。 |
 | 待提供 | 待測 | 真實傾斜／麥克風權限與效果 | 未測 | 需實際裝置確認。 |
 | 待提供 | 待測 | 正式投稿／App Check／離線更新 | 未測 | 自動化未操作正式資料。 |

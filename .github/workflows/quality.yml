@@ -23,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch pinned 24.16.0 shell for upgrade acceptance
+        run: git fetch --depth=1 origin a45780fbf81d2424875dabd36cbb1afb888a74fa
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -41,6 +43,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch pinned 24.16.0 shell for upgrade acceptance
+        run: git fetch --depth=1 origin a45780fbf81d2424875dabd36cbb1afb888a74fa
       - uses: actions/setup-node@v4
         with:
           node-version: 22

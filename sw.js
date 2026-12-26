@@ -1,84 +1,98 @@
-const CACHE_NAME = 'empath-cache-v24.16.0'; // Shared realtime subscription lifecycle
+const CACHE_NAME = 'empath-cache-v24.17.0';
+const CACHE_PREFIX = 'empath-cache-v';
+const STATIC_ASSETS = [
+    './',
+    './index.html',
+    './styles.css',
+    './firebase-app.js',
+    './firebase-client.mjs',
+    './browser-runtime.mjs',
+    './room-e-canvas.mjs',
+    './room-e-controller.mjs',
+    './room-e-feed.mjs',
+    './room-m-model.mjs',
+    './room-m-layout.mjs',
+    './room-t-feed.mjs',
+    './room-p-model.mjs',
+    './room-p-canvas.mjs',
+    './soul-crypto.mjs',
+    './soul-model.mjs',
+    './soul-view.mjs',
+    './soul-actions.mjs',
+    './soul-sync-controller.mjs',
+    './soul-backup-service.mjs',
+    './storage-resilience.mjs',
+    './private-weather.mjs',
+    './private-weather-model.mjs',
+    './submission-service.mjs',
+    './realtime-lifecycle.mjs',
+    './room-a-expiry.mjs',
+    './translation-boundary.mjs',
+    './collective-calendar.js',
+    './safety-guard.js',
+    './interactions.js',
+    './room-router.js',
+    './room-e.html',
+    './room-m.html',
+    './room-p.html',
+    './room-a.html',
+    './room-t.html',
+    './room-h.html',
+    './og-image.png',
+    './manifest.json',
+    './icon-192.png',
+    './icon-512.png',
+    './icon-maskable-512.png'
+];
+const scopeURL = new URL(self.registration.scope);
+const assetURLs = new Set(STATIC_ASSETS.map(path => new URL(path, scopeURL).href));
 
-self.addEventListener('install', (event) => {
-    self.skipWaiting(); // 強制立即更新守護者
-    event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => {
-            return cache.addAll([
-                './',
-                './index.html',
-                './styles.css',
-                './firebase-app.js',
-                './firebase-client.mjs',
-                './browser-runtime.mjs',
-                './room-e-canvas.mjs',
-                './room-e-controller.mjs',
-                './room-e-feed.mjs',
-                './room-m-model.mjs',
-                './room-m-layout.mjs',
-                './room-t-feed.mjs',
-                './room-p-model.mjs',
-                './room-p-canvas.mjs',
-                './soul-crypto.mjs',
-                './soul-model.mjs',
-                './soul-view.mjs',
-                './soul-actions.mjs',
-                './soul-sync-controller.mjs',
-                './soul-backup-service.mjs',
-                './storage-resilience.mjs',
-                './private-weather.mjs',
-                './private-weather-model.mjs',
-                './submission-service.mjs',
-                './realtime-lifecycle.mjs',
-                './room-a-expiry.mjs',
-                './translation-boundary.mjs',
-                './collective-calendar.js',
-                './safety-guard.js',
-                './interactions.js',
-                './room-router.js',
-                './room-e.html',
-                './room-m.html',
-                './room-p.html',
-                './room-a.html',
-                './room-t.html',
-                './room-h.html',
-                './og-image.png',
-                './manifest.json',
-                './icon-192.png',
-                './icon-512.png',
-                './icon-maskable-512.png'
-            ]);
-        })
-    );
+self.addEventListener('install', event => {
+    event.waitUntil((async () => {
+        const cache = await caches.open(CACHE_NAME);
+        // A new release must not populate its cache from stale HTTP-cache bytes.
+        await cache.addAll([...assetURLs].map(url => new Request(url, { cache: 'reload' })));
+        await self.skipWaiting();
+    })());
 });
 
-self.addEventListener('activate', (event) => {
-    // 清除舊版的快取，確保拿到最新畫面
-    event.waitUntil(
-        Promise.all([
-            caches.keys().then((cacheNames) => Promise.all(
-                cacheNames.map((cacheName) => cacheName !== CACHE_NAME ? caches.delete(cacheName) : Promise.resolve())
-            )),
-            self.clients.claim()
-        ])
-    );
+self.addEventListener('activate', event => {
+    event.waitUntil((async () => {
+        const names = await caches.keys();
+        await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME)
+            .map(name => caches.delete(name)));
+        await self.clients.claim();
+    })());
 });
 
-// 網路優先 (Network First) 策略：適合還要持續更新的產品
-self.addEventListener('fetch', (event) => {
+self.addEventListener('fetch', event => {
     if (event.request.method !== 'GET') return;
-    event.respondWith(
-        fetch(event.request).then((response) => {
-            if (response && response.ok && event.request.mode === 'navigate') {
+    const url = new URL(event.request.url);
+    if (url.origin !== scopeURL.origin) return;
+    url.search = ''; url.hash = '';
+    // Only the known public app shell belongs in this worker's offline fallback.
+    if (!assetURLs.has(url.href)) return;
+
+    event.respondWith((async () => {
+        let response;
+        try {
+            response = await fetch(event.request);
+            if (response.ok && event.request.mode === 'navigate') {
                 const copy = response.clone();
-                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                event.waitUntil(caches.open(CACHE_NAME)
+                    .then(cache => cache.put(event.request, copy)).catch(() => {}));
             }
-            return response;
-        }).catch(async () => {
-            if (event.request.mode === 'navigate') {
-                return (await caches.match(event.request, { ignoreSearch: true })) || (await caches.match('./index.html')) || (await caches.match('./'));
-            }
-            return caches.match(event.request, { ignoreSearch: true });
-        })
-    );
+            if (response.status < 500) return response;
+        } catch (error) {
+            // Offline: use this release only, never another app's cache.
+        }
+        try {
+            const cache = await caches.open(CACHE_NAME);
+            const cached = await cache.match(event.request, { ignoreSearch: true });
+            if (cached) return cached;
+        } catch (error) {
+            // Storage can be unavailable in an embedded/private browser.
+        }
+        return response || Response.error();
+    })());
 });
