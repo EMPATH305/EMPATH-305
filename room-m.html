@@ -389,31 +389,59 @@ try {
 <script type="text/javascript">
   (() => {
     let translateLoadPromise = null;
+    let finishLoading = null;
+    const translatorReady = () => {
+      const select = document.querySelector('.goog-te-combo');
+      return !!select && select.options.length > 1;
+    };
 
     window.googleTranslateElementInit = function() {
         new google.translate.TranslateElement({
             pageLanguage: 'zh-TW',
             autoDisplay: false
         }, 'google_translate_element');
-        window.dispatchEvent(new Event('empath:google-translate-ready'));
+        // The constructor returns before the language options are inserted.
+        // Resolving here loses the visitor's first language selection.
+        finishLoading?.();
     };
 
     window.ensureGoogleTranslate = function() {
-      if (window.google?.translate?.TranslateElement && document.querySelector('.goog-te-combo')) {
-        return Promise.resolve();
-      }
       if (translateLoadPromise) return translateLoadPromise;
+      if (translatorReady()) return Promise.resolve();
 
       translateLoadPromise = new Promise((resolve, reject) => {
-        window.addEventListener('empath:google-translate-ready', resolve, { once: true });
+        let observer;
+        let timeout;
+        const cleanup = () => {
+          observer?.disconnect();
+          window.clearTimeout(timeout);
+          finishLoading = null;
+        };
+        const ready = () => {
+          if (!translatorReady()) return;
+          cleanup();
+          resolve();
+        };
+        const fail = () => {
+          cleanup();
+          translateLoadPromise = null;
+          reject(new Error('Google Translate failed to become ready'));
+        };
+        finishLoading = ready;
+        observer = new MutationObserver(ready);
+        observer.observe(document.getElementById('google_translate_element'), { childList: true, subtree: true });
+        timeout = window.setTimeout(fail, 15000);
+        if (window.google?.translate?.TranslateElement) {
+          if (!document.querySelector('.goog-te-combo')) window.googleTranslateElementInit();
+          ready();
+          return;
+        }
+        document.querySelector('script[data-empath-google-translate]')?.remove();
         const script = document.createElement('script');
         script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
         script.async = true;
         script.dataset.empathGoogleTranslate = 'true';
-        script.onerror = () => {
-          translateLoadPromise = null;
-          reject(new Error('Google Translate failed to load'));
-        };
+        script.onerror = fail;
         document.head.appendChild(script);
       });
       return translateLoadPromise;

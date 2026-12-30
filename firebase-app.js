@@ -784,9 +784,7 @@ window.switchLang = function(lang, options = {}) {
       }
   };
 
-  if (document.querySelector('.goog-te-combo')) {
-    syncGoogleTranslation();
-  } else if (lang !== 'zh' && typeof window.ensureGoogleTranslate === 'function') {
+  if ((lang !== 'zh' || document.querySelector('.goog-te-combo')) && typeof window.ensureGoogleTranslate === 'function') {
     window.ensureGoogleTranslate()
       .then(() => window.setTimeout(syncGoogleTranslation, 0))
       .catch(error => console.warn('Google Translate unavailable:', error));
