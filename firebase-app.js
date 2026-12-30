@@ -784,9 +784,7 @@ window.switchLang = function(lang, options = {}) {
       }
   };
 
-  if (document.querySelector('.goog-te-combo')) {
-    syncGoogleTranslation();
-  } else if (lang !== 'zh' && typeof window.ensureGoogleTranslate === 'function') {
+  if ((lang !== 'zh' || document.querySelector('.goog-te-combo')) && typeof window.ensureGoogleTranslate === 'function') {
     window.ensureGoogleTranslate()
       .then(() => window.setTimeout(syncGoogleTranslation, 0))
       .catch(error => console.warn('Google Translate unavailable:', error));
@@ -952,9 +950,14 @@ function initReturnMemory() {
     const lastRoom = safeLocalStorage.getItem('empath_last_room');
     if (previousVisit && primaryEntry && ['e','m','p','a','t','h'].includes(lastRoom)) {
         primaryEntry.href = `room-${lastRoom}.html`;
-        primaryEntry.textContent = t(`繼續上次的 Room ${lastRoom.toUpperCase()}`, `Continue Room ${lastRoom.toUpperCase()}`);
-        primaryEntry.removeAttribute('data-zh');
-        primaryEntry.removeAttribute('data-en');
+        const room = lastRoom.toUpperCase();
+        setReturnMemoryTranslations(primaryEntry, {
+            zh: `繼續上次的 Room ${room}`, en: `Continue Room ${room}`,
+            'zh-cn': `继续上次的 Room ${room}`, ja: `部屋 ${room} の続きを見る`,
+            fr: `Reprendre la salle ${room}`, de: `Raum ${room} fortsetzen`,
+            es: `Continuar en la sala ${room}`, uk: `Повернутися до кімнати ${room}`,
+            pl: `Wróć do pokoju ${room}`
+        });
     }
 
     const heroMemory = document.getElementById('return-memory');
