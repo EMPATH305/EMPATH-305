@@ -93,3 +93,12 @@ test('a stalled widget times out and can finish on a later attempt', async () =>
   const retry = h.context.ensureGoogleTranslate();
   h.insert(['zh-TW', 'fr']); await retry;
 });
+
+test('room identifiers are excluded from machine translation on all pages', () => {
+  for (const page of pages) {
+    const html = readFileSync(new URL(`../${page}`, import.meta.url), 'utf8');
+    for (const slot of ['nav-letters', 'footer-letters']) {
+      assert.match(html, new RegExp(`class="${slot} notranslate" translate="no"`), page);
+    }
+  }
+});
